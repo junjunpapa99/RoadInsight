@@ -6,7 +6,7 @@ async function main(){
  const root=path.resolve(__dirname,'..'),key=secretValue(process.env.CALS_API_KEY),file=path.join(root,'data/data.json'),bytes=fs.readFileSync(file),before=sha(bytes),data=JSON.parse(bytes),at=new Date().toISOString();
  require('./approved-data.cjs').verifyApprovedData(root,data);
  const mode=process.argv[2]||'full',gate=requestGate({interval:750,limit:3010}),collections=[];
- for(const [service,phase]of [[source,undefined],[constructionSource,'0'],[constructionSource,'1']])collections.push(await collectCals(key,{mode,gate,service,phase,onPage:p=>console.log(JSON.stringify({calsPage:p}))}));
+ for(const service of [source,constructionSource])collections.push(await collectCals(key,{mode,gate,service,onPage:p=>console.log(JSON.stringify({calsPage:p}))}));
  const reviews=collections.map(c=>createCalsReview(c,data,before,at)),review={...reviews[0],records:reviews.flatMap(r=>r.records)};review.recordCount=review.records.length;review.coverage={allPagesCollected:collections.every(c=>c.allPagesCollected),sources:reviews.map(r=>r.coverage),sampleOnly:mode==='sample'};
  if(mode==='full')await enrichForCollection(review,{root,secrets:[key]});
  if(sha(fs.readFileSync(file))!==before)throw Error('BASE_DATA_CHANGED');

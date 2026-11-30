@@ -42,6 +42,7 @@ test('CALS construction list verifies completion filter, preserves separate sour
  }
  await assert.rejects(()=>collectCals(key,{service:constructionSource,phase:'0',gate:gate(),fetcher:async(url,o)=>{const r=await fetcher(url,o),j=await r.json();j.body.items[0].ccwYn='1';return Response.json(j);}}),/FILTER_NOT_HONORED/);
  await assert.rejects(()=>requestPage(key,1,5,{service:{...source,endpoint:'https://example.org'},gate:gate(),fetcher}),/ENDPOINT_NOT_ALLOWED/);
+ const all=await collectCals(key,{service:constructionSource,gate:gate(),fetcher:async(url,o)=>{assert.equal(new URLSearchParams(o.body).has('searchCcwYn'),false);return fetcher(url,o);}});assert.equal(all.phase,undefined);assert.equal(all.rows.length,1);assert.equal(all.rows[0].ccwYn,null);
 });
 test('CALS workflow keeps secrets in collection only and has no schedule or data-write permission',()=>{
  const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..'),t=fs.readFileSync(path.join(root,'.github/workflows/collect-cals.yml'),'utf8');assert.ok(t.includes('secrets.CALS_API_KEY'));assert.ok(!/schedule:|contents: write|pull_request_target/.test(t));for(const m of t.matchAll(/uses:\s*(\S+)/g))assert.match(m[1],/@[a-f0-9]{40}$/);for(const f of ['validate.yml','deploy-pages.yml'])assert.ok(!fs.readFileSync(path.join(root,'.github/workflows',f),'utf8').includes('CALS_API_KEY'));

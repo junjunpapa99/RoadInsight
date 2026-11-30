@@ -24,7 +24,7 @@ function readResponse(json,{page,perPage}){
 async function requestPage(key,page,perPage,{fetcher=fetch,gate=requestGate({interval:750,limit:1003}),service=source,phase}={}){
  if(!Number.isInteger(page)||page<1||page>1000||!Number.isInteger(perPage)||perPage<1||perPage>100)throw Error('INVALID_PAGINATION');
  if(!sources.some(s=>s===service))throw Error('ENDPOINT_NOT_ALLOWED');
- if(service===constructionSource&&!['0','1'].includes(phase)||service===source&&phase!==undefined)throw Error('INVALID_SOURCE_GROUP');
+ if(service===constructionSource&&phase!==undefined&&!['0','1'].includes(phase)||service===source&&phase!==undefined)throw Error('INVALID_SOURCE_GROUP');
  await gate.next();
  // The official service supports POST. The key is never put in a URL, report or log.
  const body=new URLSearchParams({serviceKey:key,type:'json',pageNo:String(page),numOfRows:String(perPage),sortField:service===source?'cwkNm':'cno',sortOrder:'ASC',...(phase!==undefined?{searchCcwYn:phase}:{})}).toString();

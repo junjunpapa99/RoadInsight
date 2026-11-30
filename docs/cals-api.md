@@ -1,6 +1,6 @@
 # 건설CALS 도로 공사정보 연동
 
-공식 [도로 공사정보 명세](https://www.calspia.go.kr/io/openapi/gid/selectOpenApiSvcDtlView.do?apiSvcCd=CM_0000331)의 `CM_0000331`과 [공사정보 목록 명세](https://www.calspia.go.kr/io/openapi/gid/selectOpenApiSvcDtlView.do?apiSvcCd=CM_0000080)의 `CM_0000080`을 사용합니다. 후자는 진행(0)·준공(1)을 각각 조회하고 도로 분야를 검토 대상으로 구분합니다. 모든 국도 사업의 전체 역사나 다른 CALS 서비스까지 수집한다는 의미는 아닙니다.
+공식 [도로 공사정보 명세](https://www.calspia.go.kr/io/openapi/gid/selectOpenApiSvcDtlView.do?apiSvcCd=CM_0000331)의 `CM_0000331`과 [공사정보 목록 명세](https://www.calspia.go.kr/io/openapi/gid/selectOpenApiSvcDtlView.do?apiSvcCd=CM_0000080)의 `CM_0000080`을 사용합니다. 후자는 준공 조건 없이 목록 전체를 조회하고 도로 분야를 검토 대상으로 구분합니다. 모든 국도 사업의 전체 역사나 다른 CALS 서비스까지 수집한다는 의미는 아닙니다.
 
 ## 인증키와 실행
 
@@ -8,10 +8,12 @@ GitHub 저장소의 **Settings → Secrets and variables → Actions**에 `CALS_
 
 **Actions → Collect CALS road information for review → Run workflow**를 기본 브랜치에서 수동 실행합니다.
 
-- `full`: 세 조회 조건별 첫 5행으로 인증·응답을 확인한 후 전체 페이지를 수집합니다. 전체 건수·페이지 번호·페이지 크기·행 수를 대조하고 다중 페이지는 첫 페이지를 다시 확인합니다. 반복·누락·건수 변경·진행/준공 검색조건 무시·상한 초과 시 부분 결과를 성공 처리하지 않습니다.
+- `full`: 두 서비스별 첫 5행으로 인증·응답을 확인한 후 전체 페이지를 수집합니다. 전체 건수·페이지 번호·페이지 크기·행 수를 대조하고 다중 페이지는 첫 페이지를 다시 확인합니다. 반복·누락·건수 변경·상한 초과 시 부분 결과를 성공 처리하지 않습니다.
 - `sample`: 첫 5행만 확인합니다. 전체 자료보다 적으면 표본임을 명시합니다.
 
 정기 자동 실행과 자동 승인·게시 기능은 켜지 않습니다. 실행은 현재 공개된 서비스 응답에 한정되며, 신규 사업 수는 기존 데이터와 검토한 뒤 확정합니다.
+
+공사정보 목록의 진행(0)·준공(1) 조건별 실제 시험은 응답의 준공 구분과 일치 여부를 확인하지 못해 중단했습니다. 이 결과를 조건별 성공 건수로 사용하지 않습니다. 최종 수집은 해당 조건을 넣지 않고 전체 목록을 조회하며, 원문 상태 값과 그 누락 여부를 그대로 보존합니다.
 
 ## 원문과 검토
 
