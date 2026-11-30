@@ -1,6 +1,6 @@
 'use strict';
 const { sha, assertNoSecrets } = require('./security.cjs');
-const ALLOWED_HOSTS = new Set(['api.odcloud.kr', 'data.ex.co.kr']);
+const ALLOWED_HOSTS = new Set(['api.odcloud.kr', 'data.ex.co.kr', 'apis.data.go.kr']);
 function integer(x) {
   if (!/^\d+$/.test(String(x))) throw Error('INVALID_PAGINATION');
   const n = Number(x);

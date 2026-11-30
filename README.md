@@ -27,6 +27,8 @@ npm run pages
 
 수집은 **Secrets → Actions → 검토 대기 artifact** 순서입니다. 수집기에는 원본 데이터 변경·커밋·배포 기능이 없습니다. 검토 후 승인된 변경을 별도 코드 검토로 반영합니다. 자세한 설정과 승인 절차는 [GitHub 운영 안내](docs/github-setup.md)를 참고하세요.
 
+조달청 자료는 별도의 수동 작업 **Check Nara procurement APIs**에서 공사·용역 표본을 확인합니다. 같은 `DATA_GO_KR_API_KEY`를 사용하며 정기 수집과 데이터 반영은 하지 않습니다. 범위와 제한은 [조달청 API 응답 시험](docs/nara-api-check.md)에 정리했습니다.
+
 ## 파일 구성
 
 | 경로 | 역할 |

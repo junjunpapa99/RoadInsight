@@ -1,0 +1,2425 @@
+[
+  {
+    "id": "bid-construction",
+    "stage": "bid",
+    "business": "construction",
+    "name": "입찰공고 공사",
+    "datasetId": "15129394",
+    "documentation": "https://www.data.go.kr/data/15129394/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoCnstwkPPSSrch02",
+    "keywordParam": "bidNtceNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNm",
+        "description": "입찰공고명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttCd",
+        "description": "공고기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttNm",
+        "description": "공고기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttCd",
+        "description": "수요기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttNm",
+        "description": "수요기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "refNo",
+        "description": "참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnCd",
+        "description": "참가제한지역코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnNm",
+        "description": "참가제한지역명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyCd",
+        "description": "업종코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyNm",
+        "description": "업종명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceBgn",
+        "description": "추정가격시작",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceEnd",
+        "description": "추정가격종료",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntReqNo",
+        "description": "조달요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidClseExcpYn",
+        "description": "입찰마감제외여부",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "intrntnlDivCd",
+        "description": "국제입찰구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "bidPrtcptFeePaymntYn",
+      "cmmnSpldmdCorpRgnLmtYn",
+      "bidClseDt",
+      "pqEvalYn",
+      "ntceDscrptYn",
+      "rsrvtnPrceReMkngMthdNm",
+      "bidWgrnteeRcptClseDt",
+      "bidNtceNo",
+      "reNtceYn",
+      "rgstTyNm",
+      "ntceKindNm",
+      "intrbidYn",
+      "bidNtceDt",
+      "rbidPermsnYn",
+      "pqApplDocRcptMthdNm",
+      "befBidBbancNo",
+      "rgnLmtBidLocplcJdgmBssNm",
+      "govsplyAmt",
+      "indstrytyEvlRt",
+      "bfSpecRgstNo",
+      "chgDt",
+      "refNo",
+      "mainCnsttyPresmptPrce",
+      "orderPlanUntyNo",
+      "arsltCmptYn",
+      "dminsttNm",
+      "bidBeginDt",
+      "cnstrtsiteRgnNm",
+      "indstrytyLmtYn",
+      "d2bMngRgnLmtYn",
+      "rbidOpengDt",
+      "rgnDutyJntcontrctYn",
+      "bidNtceNm",
+      "ciblAplYn",
+      "mtltyAdvcPsblYn",
+      "cnstrtnAbltyEvlAmtList",
+      "dsgntCmptYn",
+      "brffcBidprcPermsnYn",
+      "cmmnSpldmdMethdNm",
+      "opengDt",
+      "bdgtAmt",
+      "prearngPrceDcsnMthdNm",
+      "rgstDt",
+      "sucsfbidMthdNm",
+      "bidQlfctRgstDt",
+      "cmmnSpldmdAgrmntClseDt",
+      "exctvNm",
+      "presmptPrce",
+      "bidGrntymnyPaymntYn",
+      "mtltyAdvcPsblYnCnstwkNm",
+      "indstrytyMfrcFldEvlYn",
+      "untyNtceNo",
+      "ntceInsttNm",
+      "bidMethdNm",
+      "pqApplDocRcptDt",
+      "arsltApplDocRcptMthdNm",
+      "arsltApplDocRcptDt",
+      "rgnDutyJntcontrctRt",
+      "dtlsBidYn",
+      "bidPrtcptLmtYn",
+      "mainCnsttyNm",
+      "mainCnsttyCnstwkPrearngAmt",
+      "cntrctCnclsMthdNm",
+      "sucsfbidLwltRate",
+      "dcmtgOprtnDt",
+      "contrctrcnstrtnGovsplyMtrlAmt",
+      "govcnstrtnGovsplyMtrlAmt"
+    ],
+    "publicFieldLabels": {
+      "bidPrtcptFeePaymntYn": "입찰참가수수료납부여부",
+      "cmmnSpldmdCorpRgnLmtYn": "공동수급업체지역제한여부",
+      "bidClseDt": "입찰마감일시",
+      "pqEvalYn": "PQ심사여부",
+      "ntceDscrptYn": "공고설명여부",
+      "rsrvtnPrceReMkngMthdNm": "예비가격재작성방법명",
+      "bidWgrnteeRcptClseDt": "입찰보증서접수마감일시",
+      "bidNtceNo": "입찰공고번호",
+      "reNtceYn": "재공고여부",
+      "rgstTyNm": "등록유형명",
+      "ntceKindNm": "공고종류명",
+      "intrbidYn": "국제입찰여부",
+      "bidNtceDt": "입찰공고일시",
+      "rbidPermsnYn": "재입찰허용여부",
+      "pqApplDocRcptMthdNm": "PQ신청서접수방법명",
+      "befBidBbancNo": "이전입찰공고번호",
+      "rgnLmtBidLocplcJdgmBssNm": "지역제한입찰소재지판단기준명",
+      "govsplyAmt": "관급금액",
+      "indstrytyEvlRt": "업종평가비율",
+      "bfSpecRgstNo": "사전규격등록번호",
+      "chgDt": "변경일시",
+      "refNo": "참조번호",
+      "mainCnsttyPresmptPrce": "주공종추정가격",
+      "orderPlanUntyNo": "발주계획통합번호",
+      "arsltCmptYn": "실적경쟁여부",
+      "dminsttNm": "수요기관명",
+      "bidBeginDt": "입찰개시일시",
+      "cnstrtsiteRgnNm": "공사현장지역명",
+      "indstrytyLmtYn": "업종제한여부",
+      "d2bMngRgnLmtYn": "방사청관리지역제한여부",
+      "rbidOpengDt": "재입찰개찰일시",
+      "rgnDutyJntcontrctYn": "지역의무공동도급여부",
+      "bidNtceNm": "입찰공고명",
+      "ciblAplYn": "건설산업법적용대상여부",
+      "mtltyAdvcPsblYn": "상호시장진출허용여부",
+      "cnstrtnAbltyEvlAmtList": "시공능력평가금액목록",
+      "dsgntCmptYn": "지명경쟁여부",
+      "brffcBidprcPermsnYn": "지사투찰허용여부",
+      "cmmnSpldmdMethdNm": "공동수급방식명",
+      "opengDt": "개찰일시",
+      "bdgtAmt": "예산금액",
+      "prearngPrceDcsnMthdNm": "예정가격결정방법명",
+      "rgstDt": "등록일시",
+      "sucsfbidMthdNm": "낙찰방법명",
+      "bidQlfctRgstDt": "입찰참가자격등록마감일시",
+      "cmmnSpldmdAgrmntClseDt": "공동수급협정마감일시",
+      "exctvNm": "집행관명",
+      "presmptPrce": "추정가격",
+      "bidGrntymnyPaymntYn": "입찰보증금납부여부",
+      "mtltyAdvcPsblYnCnstwkNm": "건설산업법적용대상공사명",
+      "indstrytyMfrcFldEvlYn": "주력분야평가여부",
+      "untyNtceNo": "통합공고번호",
+      "ntceInsttNm": "공고기관명",
+      "bidMethdNm": "입찰방식명",
+      "pqApplDocRcptDt": "PQ신청서접수일시",
+      "arsltApplDocRcptMthdNm": "실적신청서접수방법명",
+      "arsltApplDocRcptDt": "실적신청서접수일시",
+      "rgnDutyJntcontrctRt": "지역의무공동도급비율",
+      "dtlsBidYn": "내역입찰여부",
+      "bidPrtcptLmtYn": "입찰참가제한여부",
+      "mainCnsttyNm": "주공종명",
+      "mainCnsttyCnstwkPrearngAmt": "주공종공사예정금액",
+      "cntrctCnclsMthdNm": "계약체결방법명",
+      "sucsfbidLwltRate": "낙찰하한율",
+      "dcmtgOprtnDt": "설명회실시일시",
+      "contrctrcnstrtnGovsplyMtrlAmt": "도급자설치관급자재금액",
+      "govcnstrtnGovsplyMtrlAmt": "관급자설치관급자재금액"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "bid-service",
+    "stage": "bid",
+    "business": "service",
+    "name": "입찰공고 용역",
+    "datasetId": "15129394",
+    "documentation": "https://www.data.go.kr/data/15129394/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServcPPSSrch02",
+    "keywordParam": "bidNtceNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNm",
+        "description": "입찰공고명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttCd",
+        "description": "공고기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttNm",
+        "description": "공고기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttCd",
+        "description": "수요기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttNm",
+        "description": "수요기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "refNo",
+        "description": "참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnCd",
+        "description": "참가제한지역코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnNm",
+        "description": "참가제한지역명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyCd",
+        "description": "업종코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyNm",
+        "description": "업종명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceBgn",
+        "description": "추정가격시작",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceEnd",
+        "description": "추정가격종료",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntReqNo",
+        "description": "조달요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidClseExcpYn",
+        "description": "입찰마감제외여부",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "intrntnlDivCd",
+        "description": "국제입찰구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dtilPrdctClsfcNo",
+        "description": "세부품명번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "techAbltEvlRt",
+      "pubPrcrmntLrgClsfcNm",
+      "dcmtgOprtnDt",
+      "bidPrtcptFeePaymntYn",
+      "dtlsBidYn",
+      "cmmnSpldmdCorpRgnLmtYn",
+      "bidBeginDt",
+      "rbidOpengDt",
+      "dsgntCmptYn",
+      "rbidPermsnYn",
+      "prearngPrceDcsnMthdNm",
+      "ntceKindNm",
+      "brffcBidprcPermsnYn",
+      "presmptPrce",
+      "cmmnSpldmdAgrmntClseDt",
+      "befBidBbancNo",
+      "pubPrcrmntClsfcNm",
+      "bidNtceNo",
+      "rgstTyNm",
+      "intrbidYn",
+      "bidNtceDt",
+      "refNo",
+      "bidNtceNm",
+      "ntceInsttNm",
+      "dminsttNm",
+      "bidMethdNm",
+      "cntrctCnclsMthdNm",
+      "bidGrntymnyPaymntYn",
+      "ppswGnrlSrvceYn",
+      "srvceDivNm",
+      "prdctClsfcLmtYn",
+      "mnfctYn",
+      "untyNtceNo",
+      "asignBdgtAmt",
+      "bidPrtcptLmtYn",
+      "exctvNm",
+      "bidQlfctRgstDt",
+      "pubPrcrmntMidClsfcNm",
+      "pubPrcrmntClsfcNo",
+      "ntceDscrptYn",
+      "rsrvtnPrceReMkngMthdNm",
+      "infoBizYn",
+      "chgDt",
+      "arsltCmptYn",
+      "indstrytyLmtYn",
+      "sucsfbidMthdNm",
+      "cmmnSpldmdMethdNm",
+      "bfSpecRgstNo",
+      "orderPlanUntyNo",
+      "sucsfbidLwltRate",
+      "rgstDt",
+      "arsltApplDocRcptMthdNm",
+      "tpEvalYn",
+      "arsltReqstdocRcptDt",
+      "reNtceYn",
+      "tpEvalApplClseDt",
+      "pqApplDocRcptMthdNm",
+      "pqApplDocRcptDt",
+      "tpEvalApplMthdNm",
+      "pqEvalYn",
+      "opengDt",
+      "bidClseDt",
+      "bidPrceEvlRt",
+      "rgnLmtBidLocplcJdgmBssNm",
+      "rgnDutyJntcontrctRt",
+      "bidWgrnteeRcptClseDt"
+    ],
+    "publicFieldLabels": {
+      "techAbltEvlRt": "기술능력평가비율",
+      "pubPrcrmntLrgClsfcNm": "공공조달대분류명",
+      "dcmtgOprtnDt": "설명회실시일시",
+      "bidPrtcptFeePaymntYn": "입찰참가수수료납부여부",
+      "dtlsBidYn": "내역입찰여부",
+      "cmmnSpldmdCorpRgnLmtYn": "공동수급업체지역제한여부",
+      "bidBeginDt": "입찰개시일시",
+      "rbidOpengDt": "재입찰개찰일시",
+      "dsgntCmptYn": "지명경쟁여부",
+      "rbidPermsnYn": "재입찰허용여부",
+      "prearngPrceDcsnMthdNm": "예정가격결정방법명",
+      "ntceKindNm": "공고종류명",
+      "brffcBidprcPermsnYn": "지사투찰허용여부",
+      "presmptPrce": "추정가격",
+      "cmmnSpldmdAgrmntClseDt": "공동수급협정마감일시",
+      "befBidBbancNo": "이전입찰공고번호",
+      "pubPrcrmntClsfcNm": "공공조달분류명",
+      "bidNtceNo": "입찰공고번호",
+      "rgstTyNm": "등록유형명",
+      "intrbidYn": "국제입찰여부",
+      "bidNtceDt": "입찰공고일시",
+      "refNo": "참조번호",
+      "bidNtceNm": "입찰공고명",
+      "ntceInsttNm": "공고기관명",
+      "dminsttNm": "수요기관명",
+      "bidMethdNm": "입찰방식명",
+      "cntrctCnclsMthdNm": "계약체결방법명",
+      "bidGrntymnyPaymntYn": "입찰보증금납부여부",
+      "ppswGnrlSrvceYn": "조달청일반용역여부",
+      "srvceDivNm": "용역구분명",
+      "prdctClsfcLmtYn": "물품분류제한여부",
+      "mnfctYn": "제조여부",
+      "untyNtceNo": "통합공고번호",
+      "asignBdgtAmt": "배정예산금액",
+      "bidPrtcptLmtYn": "입찰참가제한여부",
+      "exctvNm": "집행관명",
+      "bidQlfctRgstDt": "입찰참가자격등록마감일시",
+      "pubPrcrmntMidClsfcNm": "공공조달중분류명",
+      "pubPrcrmntClsfcNo": "공공조달분류번호",
+      "ntceDscrptYn": "공고설명여부",
+      "rsrvtnPrceReMkngMthdNm": "예비가격재작성방법명",
+      "infoBizYn": "정보화사업여부",
+      "chgDt": "변경일시",
+      "arsltCmptYn": "실적경쟁여부",
+      "indstrytyLmtYn": "업종제한여부",
+      "sucsfbidMthdNm": "낙찰방법명",
+      "cmmnSpldmdMethdNm": "공동수급방식명",
+      "bfSpecRgstNo": "사전규격등록번호",
+      "orderPlanUntyNo": "발주계획통합번호",
+      "sucsfbidLwltRate": "낙찰하한율",
+      "rgstDt": "등록일시",
+      "arsltApplDocRcptMthdNm": "실적신청서접수방법명",
+      "tpEvalYn": "TP심사여부",
+      "arsltReqstdocRcptDt": "실적신청서접수일시",
+      "reNtceYn": "재공고여부",
+      "tpEvalApplClseDt": "TP심사신청마감일시",
+      "pqApplDocRcptMthdNm": "PQ신청서접수방법명",
+      "pqApplDocRcptDt": "PQ신청서접수일시",
+      "tpEvalApplMthdNm": "TP심사신청방법명",
+      "pqEvalYn": "PQ심사여부",
+      "opengDt": "개찰일시",
+      "bidClseDt": "입찰마감일시",
+      "bidPrceEvlRt": "입찰가격평가비율",
+      "rgnLmtBidLocplcJdgmBssNm": "지역제한입찰소재지판단기준명",
+      "rgnDutyJntcontrctRt": "지역의무공동도급비율",
+      "bidWgrnteeRcptClseDt": "입찰보증서접수마감일시"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "plan-construction",
+    "stage": "plan",
+    "business": "construction",
+    "name": "발주계획 공사",
+    "datasetId": "15129462",
+    "documentation": "https://www.data.go.kr/data/15129462/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListCnstwkPPSSrch",
+    "keywordParam": "bizNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "orderBgnYm",
+        "description": "발주시작년월",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "orderEndYm",
+        "description": "발주종료년월",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "orderInsttCd",
+        "description": "발주기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "orderInsttNm",
+        "description": "발주기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bsnsTyCd",
+        "description": "업무유형코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bsnsTyNm",
+        "description": "업무유형명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntMethd",
+        "description": "조달방식",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttLctNm",
+        "description": "기관소재지명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cnsttyDivNm",
+        "description": "공종구분명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bizNm",
+        "description": "사업명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "cnstwkMngNo",
+      "orderContrctAmt",
+      "bsnsDivNm",
+      "bsnsTyNm",
+      "orderYear",
+      "totlmngInsttNm",
+      "jrsdctnDivNm",
+      "orderInsttNm",
+      "orderMnth",
+      "bizNm",
+      "cnstwkRgnNm",
+      "cnsttyDivNm",
+      "cntrctMthdNm",
+      "orderOrd",
+      "sumOrderDolAmt",
+      "rcritRgstNo",
+      "cnstwkPrdCntnts",
+      "nticeDt",
+      "orderThtmContrctAmt",
+      "orderNtntrsAuxAmt",
+      "dtilPrdctClsfcNoNm",
+      "dsgnDocRdngPlceNm",
+      "dsgnDocRdngPrdCntnts",
+      "orderPlanUntyNo",
+      "bidNtceNoList",
+      "chgDt",
+      "prdctClsfcNo",
+      "dtilPrdctClsfcNo",
+      "prdctClsfcNoNm",
+      "ntceNticeYn",
+      "orderEtcAmt",
+      "sumOrderAmt",
+      "deptNm",
+      "agrmntYn"
+    ],
+    "publicFieldLabels": {
+      "cnstwkMngNo": "공사관리번호",
+      "orderContrctAmt": "발주도급금액",
+      "bsnsDivNm": "업무구분명",
+      "bsnsTyNm": "업무유형명",
+      "orderYear": "발주년도",
+      "totlmngInsttNm": "총괄기관명",
+      "jrsdctnDivNm": "소관구분명",
+      "orderInsttNm": "발주기관명",
+      "orderMnth": "발주월",
+      "bizNm": "사업명",
+      "cnstwkRgnNm": "공사지역명",
+      "cnsttyDivNm": "공종구분명",
+      "cntrctMthdNm": "계약방법명",
+      "orderOrd": "발주차수",
+      "sumOrderDolAmt": "합계발주미화금액",
+      "rcritRgstNo": "모집등록번호",
+      "cnstwkPrdCntnts": "공사기간내용",
+      "nticeDt": "게시일시",
+      "orderThtmContrctAmt": "발주금차도급금액",
+      "orderNtntrsAuxAmt": "발주국고보조금액",
+      "dtilPrdctClsfcNoNm": "세부품명",
+      "dsgnDocRdngPlceNm": "설계문서열람장소명",
+      "dsgnDocRdngPrdCntnts": "설계문서열람기간내용",
+      "orderPlanUntyNo": "발주계획통합번호",
+      "bidNtceNoList": "입찰공고번호목록",
+      "chgDt": "변경일시",
+      "prdctClsfcNo": "물품분류번호",
+      "dtilPrdctClsfcNo": "세부품명번호",
+      "prdctClsfcNoNm": "품명",
+      "ntceNticeYn": "공고게시여부",
+      "orderEtcAmt": "발주기타금액",
+      "sumOrderAmt": "합계발주금액",
+      "deptNm": "부서명",
+      "agrmntYn": "협정여부"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "plan-service",
+    "stage": "plan",
+    "business": "service",
+    "name": "발주계획 용역",
+    "datasetId": "15129462",
+    "documentation": "https://www.data.go.kr/data/15129462/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListServcPPSSrch",
+    "keywordParam": "bizNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "orderBgnYm",
+        "description": "발주시작년월",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "orderEndYm",
+        "description": "발주종료년월",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "orderInsttCd",
+        "description": "발주기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "orderInsttNm",
+        "description": "발주기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bsnsTyCd",
+        "description": "업무유형코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bsnsTyNm",
+        "description": "업무유형명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntMethd",
+        "description": "조달방식",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttLctNm",
+        "description": "기관소재지명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cnsttyDivNm",
+        "description": "공종구분명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bizNm",
+        "description": "사업명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "orderContrctAmt",
+      "bsnsDivNm",
+      "bsnsTyNm",
+      "orderYear",
+      "totlmngInsttNm",
+      "jrsdctnDivNm",
+      "orderInsttNm",
+      "orderMnth",
+      "bizNm",
+      "cnstwkRgnNm",
+      "cnsttyDivNm",
+      "cntrctMthdNm",
+      "orderEtcAmt",
+      "sumOrderAmt",
+      "deptNm",
+      "agrmntYn",
+      "prdctClsfcNo",
+      "dtilPrdctClsfcNo",
+      "prdctClsfcNoNm",
+      "ntceNticeYn",
+      "cnstwkMngNo",
+      "orderOrd",
+      "sumOrderDolAmt",
+      "rcritRgstNo",
+      "dtilPrdctClsfcNoNm",
+      "dsgnDocRdngPlceNm",
+      "dsgnDocRdngPrdCntnts",
+      "orderPlanUntyNo",
+      "bidNtceNoList",
+      "chgDt",
+      "cnstwkPrdCntnts",
+      "nticeDt",
+      "orderThtmContrctAmt",
+      "orderNtntrsAuxAmt"
+    ],
+    "publicFieldLabels": {
+      "orderContrctAmt": "발주도급금액",
+      "bsnsDivNm": "업무구분명",
+      "bsnsTyNm": "업무유형명",
+      "orderYear": "발주년도",
+      "totlmngInsttNm": "총괄기관명",
+      "jrsdctnDivNm": "소관구분명",
+      "orderInsttNm": "발주기관명",
+      "orderMnth": "발주월",
+      "bizNm": "사업명",
+      "cnstwkRgnNm": "공사지역명",
+      "cnsttyDivNm": "공종구분명",
+      "cntrctMthdNm": "계약방법명",
+      "orderEtcAmt": "발주기타금액",
+      "sumOrderAmt": "합계발주금액",
+      "deptNm": "부서명",
+      "agrmntYn": "협정여부",
+      "prdctClsfcNo": "물품분류번호",
+      "dtilPrdctClsfcNo": "세부품명번호",
+      "prdctClsfcNoNm": "품명",
+      "ntceNticeYn": "공고게시여부",
+      "cnstwkMngNo": "공사관리번호",
+      "orderOrd": "발주차수",
+      "sumOrderDolAmt": "합계발주미화금액",
+      "rcritRgstNo": "모집등록번호",
+      "dtilPrdctClsfcNoNm": "세부품명",
+      "dsgnDocRdngPlceNm": "설계문서열람장소명",
+      "dsgnDocRdngPrdCntnts": "설계문서열람기간내용",
+      "orderPlanUntyNo": "발주계획통합번호",
+      "bidNtceNoList": "입찰공고번호목록",
+      "chgDt": "변경일시",
+      "cnstwkPrdCntnts": "공사기간내용",
+      "nticeDt": "게시일시",
+      "orderThtmContrctAmt": "발주금차도급금액",
+      "orderNtntrsAuxAmt": "발주국고보조금액"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "spec-construction",
+    "stage": "spec",
+    "business": "construction",
+    "name": "사전규격 공사",
+    "datasetId": "15129437",
+    "documentation": "https://www.data.go.kr/data/15129437/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoCnstwkPPSSrch",
+    "keywordParam": "prdctClsfcNoNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bfSpecRgstNo",
+        "description": "사전규격등록번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "refNo",
+        "description": "참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttCd",
+        "description": "공고기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttNm",
+        "description": "공고기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttCd",
+        "description": "수요기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttNm",
+        "description": "수요기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prdctClsfcNoNm",
+        "description": "품명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "bidNtceNoList",
+      "bsnsDivNm",
+      "refNo",
+      "prdctClsfcNoNm",
+      "orderInsttNm",
+      "rlDminsttNm",
+      "asignBdgtAmt",
+      "rcptDt",
+      "opninRgstClseDt",
+      "swBizObjYn",
+      "dlvrTmlmtDt",
+      "bfSpecRgstNo",
+      "rgstDt",
+      "chgDt"
+    ],
+    "publicFieldLabels": {
+      "bidNtceNoList": "입찰공고번호목록",
+      "bsnsDivNm": "업무구분명",
+      "refNo": "참조번호",
+      "prdctClsfcNoNm": "품명",
+      "orderInsttNm": "발주기관명",
+      "rlDminsttNm": "실수요기관명",
+      "asignBdgtAmt": "배정예산금액",
+      "rcptDt": "접수일시",
+      "opninRgstClseDt": "의견등록마감일시",
+      "swBizObjYn": "SW사업대상여부",
+      "dlvrTmlmtDt": "납품기한일시",
+      "bfSpecRgstNo": "사전규격등록번호",
+      "rgstDt": "등록일시",
+      "chgDt": "변경일시"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "spec-service",
+    "stage": "spec",
+    "business": "service",
+    "name": "사전규격 용역",
+    "datasetId": "15129437",
+    "documentation": "https://www.data.go.kr/data/15129437/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServcPPSSrch",
+    "keywordParam": "prdctClsfcNoNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bfSpecRgstNo",
+        "description": "사전규격등록번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "refNo",
+        "description": "참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttCd",
+        "description": "공고기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttNm",
+        "description": "공고기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttCd",
+        "description": "수요기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttNm",
+        "description": "수요기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prdctClsfcNoNm",
+        "description": "품명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "swBizObjYn",
+        "description": "SW사업대상여부",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dtilPrdctClsfcNo",
+        "description": "세부품명번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "bidNtceNoList",
+      "bsnsDivNm",
+      "refNo",
+      "prdctClsfcNoNm",
+      "orderInsttNm",
+      "rlDminsttNm",
+      "asignBdgtAmt",
+      "rcptDt",
+      "opninRgstClseDt",
+      "swBizObjYn",
+      "dlvrTmlmtDt",
+      "bfSpecRgstNo",
+      "rgstDt",
+      "chgDt"
+    ],
+    "publicFieldLabels": {
+      "bidNtceNoList": "입찰공고번호목록",
+      "bsnsDivNm": "업무구분명",
+      "refNo": "참조번호",
+      "prdctClsfcNoNm": "품명",
+      "orderInsttNm": "발주기관명",
+      "rlDminsttNm": "실수요기관명",
+      "asignBdgtAmt": "배정예산금액",
+      "rcptDt": "접수일시",
+      "opninRgstClseDt": "의견등록마감일시",
+      "swBizObjYn": "SW사업대상여부",
+      "dlvrTmlmtDt": "납품기한일시",
+      "bfSpecRgstNo": "사전규격등록번호",
+      "rgstDt": "등록일시",
+      "chgDt": "변경일시"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "award-construction",
+    "stage": "award",
+    "business": "construction",
+    "name": "낙찰 공사",
+    "datasetId": "15129397",
+    "documentation": "https://www.data.go.kr/data/15129397/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/as/ScsbidInfoService/getScsbidListSttusCnstwkPPSSrch",
+    "keywordParam": "bidNtceNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNo",
+        "description": "입찰공고번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNm",
+        "description": "입찰공고명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttCd",
+        "description": "공고기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttNm",
+        "description": "공고기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttCd",
+        "description": "수요기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttNm",
+        "description": "수요기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "refNo",
+        "description": "참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnCd",
+        "description": "참가제한지역코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnNm",
+        "description": "참가제한지역명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyCd",
+        "description": "업종코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyNm",
+        "description": "업종명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceBgn",
+        "description": "추정가격시작",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceEnd",
+        "description": "추정가격종료",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dtilPrdctClsfcNo",
+        "description": "세부품명번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "masYn",
+        "description": "다수공급경쟁자여부",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntReqNo",
+        "description": "조달요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "intrntnlDivCd",
+        "description": "국제구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "linkInsttNm",
+      "bidNtceNo",
+      "bidClsfcNo",
+      "rbidNo",
+      "bidNtceNm",
+      "bidwinnrNm",
+      "bidwinnrBizno",
+      "sucsfbidAmt",
+      "sucsfbidRate",
+      "rlOpengDt",
+      "dminsttNm",
+      "rgstDt",
+      "fnlSucsfDate"
+    ],
+    "publicFieldLabels": {
+      "linkInsttNm": "연계기관명",
+      "bidNtceNo": "입찰공고번호",
+      "bidClsfcNo": "입찰분류번호",
+      "rbidNo": "재입찰번호",
+      "bidNtceNm": "입찰공고명",
+      "bidwinnrNm": "최종낙찰업체명",
+      "bidwinnrBizno": "최종낙찰업체사업자등록번호",
+      "sucsfbidAmt": "최종낙찰금액",
+      "sucsfbidRate": "최종낙찰률",
+      "rlOpengDt": "실개찰일시",
+      "dminsttNm": "수요기관명",
+      "rgstDt": "등록일시",
+      "fnlSucsfDate": "최종낙찰일자"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "award-service",
+    "stage": "award",
+    "business": "service",
+    "name": "낙찰 용역",
+    "datasetId": "15129397",
+    "documentation": "https://www.data.go.kr/data/15129397/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/as/ScsbidInfoService/getScsbidListSttusServcPPSSrch",
+    "keywordParam": "bidNtceNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDt",
+        "description": "조회시작일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDt",
+        "description": "조회종료일시",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNo",
+        "description": "입찰공고번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNm",
+        "description": "입찰공고명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttCd",
+        "description": "공고기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceInsttNm",
+        "description": "공고기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttCd",
+        "description": "수요기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dminsttNm",
+        "description": "수요기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "refNo",
+        "description": "참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnCd",
+        "description": "참가제한지역코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prtcptLmtRgnNm",
+        "description": "참가제한지역명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyCd",
+        "description": "업종코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "indstrytyNm",
+        "description": "업종명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceBgn",
+        "description": "추정가격시작",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "presmptPrceEnd",
+        "description": "추정가격종료",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dtilPrdctClsfcNo",
+        "description": "세부품명번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "masYn",
+        "description": "다수공급경쟁자여부",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntReqNo",
+        "description": "조달요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "intrntnlDivCd",
+        "description": "국제구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "linkInsttNm",
+      "bidNtceNo",
+      "bidClsfcNo",
+      "rbidNo",
+      "bidNtceNm",
+      "bidwinnrNm",
+      "bidwinnrBizno",
+      "sucsfbidAmt",
+      "sucsfbidRate",
+      "rlOpengDt",
+      "dminsttNm",
+      "rgstDt",
+      "fnlSucsfDate"
+    ],
+    "publicFieldLabels": {
+      "linkInsttNm": "연계기관명",
+      "bidNtceNo": "입찰공고번호",
+      "bidClsfcNo": "입찰분류번호",
+      "rbidNo": "재입찰번호",
+      "bidNtceNm": "입찰공고명",
+      "bidwinnrNm": "최종낙찰업체명",
+      "bidwinnrBizno": "최종낙찰업체사업자등록번호",
+      "sucsfbidAmt": "최종낙찰금액",
+      "sucsfbidRate": "최종낙찰률",
+      "rlOpengDt": "실개찰일시",
+      "dminsttNm": "수요기관명",
+      "rgstDt": "등록일시",
+      "fnlSucsfDate": "최종낙찰일자"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "contract-construction",
+    "stage": "contract",
+    "business": "construction",
+    "name": "계약 공사",
+    "datasetId": "15129427",
+    "documentation": "https://www.data.go.kr/data/15129427/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/CntrctInfoService/getCntrctInfoListCnstwkPPSSrch",
+    "keywordParam": "cnstwkNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDate",
+        "description": "조회시작일자",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDate",
+        "description": "조회종료일자",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttDivCd",
+        "description": "기관구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttClsfcCd",
+        "description": "기관분류코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttCd",
+        "description": "기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttNm",
+        "description": "기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cnsttyNm",
+        "description": "공종명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cnstwkNm",
+        "description": "공사명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cntrctMthdCd",
+        "description": "계약방법코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cntrctDivCd",
+        "description": "계약구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "reqNo",
+        "description": "요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceNo",
+        "description": "공고번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dcsnCntrctNo",
+        "description": "확정계약번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cntrctRefNo",
+        "description": "계약참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "d2bMngPrearngAmt",
+      "rgstDt",
+      "untyCntrctNo",
+      "cnstwkNm",
+      "cmmnCntrctYn",
+      "lngtrmCtnuDivNm",
+      "cntrctCnclsDate",
+      "cntrctPrd",
+      "baseLawNm",
+      "totCntrctAmt",
+      "thtmCntrctAmt",
+      "grntymnyRate",
+      "reqNo",
+      "ntceNo",
+      "cntrctInsttNm",
+      "cntrctInsttJrsdctnDivNm",
+      "cntrctInsttChrgDeptNm",
+      "d2bMngCntrctSttusNm",
+      "d2bMngBidMthdNm",
+      "d2bMngCnstwkNo",
+      "bsnsDivNm",
+      "dcsnCntrctNo",
+      "cntrctRefNo",
+      "cntrctCnclsMthdNm",
+      "prcesChangeAplBssNm",
+      "pubPrcrmntLrgClsfcNm",
+      "pubPrcrmntMidClsfcNm",
+      "pubPrcrmntClsfcNo",
+      "pubPrcrmntClsfcNm",
+      "cntrctDate",
+      "chgDt",
+      "dfrcmpnstRt",
+      "cbgnDate",
+      "thtmCcmpltDate",
+      "ttalCcmpltDate"
+    ],
+    "publicFieldLabels": {
+      "d2bMngPrearngAmt": "방사청관리예정금액",
+      "rgstDt": "등록일시",
+      "untyCntrctNo": "통합계약번호",
+      "cnstwkNm": "공사명",
+      "cmmnCntrctYn": "공동계약여부",
+      "lngtrmCtnuDivNm": "장기계속구분명",
+      "cntrctCnclsDate": "계약체결일자",
+      "cntrctPrd": "계약기간",
+      "baseLawNm": "근거법률명",
+      "totCntrctAmt": "총계약금액",
+      "thtmCntrctAmt": "금차계약금액",
+      "grntymnyRate": "보증금률",
+      "reqNo": "요청번호",
+      "ntceNo": "공고번호",
+      "cntrctInsttNm": "계약기관명",
+      "cntrctInsttJrsdctnDivNm": "계약기관소관구분명",
+      "cntrctInsttChrgDeptNm": "계약기관담당부서명",
+      "d2bMngCntrctSttusNm": "방사청관리계약상태명",
+      "d2bMngBidMthdNm": "방사청관리입찰방법명",
+      "d2bMngCnstwkNo": "방사청관리공사번호",
+      "bsnsDivNm": "업무구분명",
+      "dcsnCntrctNo": "확정계약번호",
+      "cntrctRefNo": "계약참조번호",
+      "cntrctCnclsMthdNm": "계약체결방법명",
+      "prcesChangeAplBssNm": "물가변동적용기준명",
+      "pubPrcrmntLrgClsfcNm": "공공조달대분류명",
+      "pubPrcrmntMidClsfcNm": "공공조달중분류명",
+      "pubPrcrmntClsfcNo": "공공조달분류번호",
+      "pubPrcrmntClsfcNm": "공공조달분류명",
+      "cntrctDate": "계약일자",
+      "chgDt": "변경일시",
+      "dfrcmpnstRt": "지체상금율",
+      "cbgnDate": "착공일자",
+      "thtmCcmpltDate": "금차준공일자",
+      "ttalCcmpltDate": "총준공일자"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "contract-service",
+    "stage": "contract",
+    "business": "service",
+    "name": "계약 용역",
+    "datasetId": "15129427",
+    "documentation": "https://www.data.go.kr/data/15129427/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/CntrctInfoService/getCntrctInfoListServcPPSSrch",
+    "keywordParam": "cntrctNm",
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryBgnDate",
+        "description": "조회시작일자",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "inqryEndDate",
+        "description": "조회종료일자",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttDivCd",
+        "description": "기관구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttClsfcCd",
+        "description": "기관분류코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttCd",
+        "description": "기관코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "insttNm",
+        "description": "기관명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cnsttyNm",
+        "description": "공종명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cntrctNm",
+        "description": "용역명",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cntrctMthdCd",
+        "description": "계약방법코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cntrctDivCd",
+        "description": "계약구분코드",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "reqNo",
+        "description": "요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "ntceNo",
+        "description": "공고번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "dcsnCntrctNo",
+        "description": "확정계약번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "cntrctRefNo",
+        "description": "계약참조번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "thtmScmpltDate",
+      "wbgnDate",
+      "dfrcmpnstRt",
+      "untyCntrctNo",
+      "cntrctNm",
+      "cmmnCntrctYn",
+      "lngtrmCtnuDivNm",
+      "cntrctCnclsDate",
+      "cntrctPrd",
+      "baseLawNm",
+      "totCntrctAmt",
+      "thtmCntrctAmt",
+      "grntymnyRate",
+      "reqNo",
+      "ntceNo",
+      "cntrctInsttNm",
+      "cntrctInsttJrsdctnDivNm",
+      "cntrctInsttChrgDeptNm",
+      "cntrctCnclsMthdNm",
+      "rgstDt",
+      "chgDt",
+      "ttalScmpltDate",
+      "bsnsDivNm",
+      "dcsnCntrctNo",
+      "cntrctRefNo",
+      "pubPrcrmntLrgClsfcNm",
+      "pubPrcrmntMidClsfcNm",
+      "pubPrcrmntClsfcNo",
+      "pubPrcrmntClsfcNm",
+      "cntrctDate",
+      "infoBizYn"
+    ],
+    "publicFieldLabels": {
+      "thtmScmpltDate": "금차완수일자",
+      "wbgnDate": "착수일자",
+      "dfrcmpnstRt": "지체상금율",
+      "untyCntrctNo": "통합계약번호",
+      "cntrctNm": "용역명",
+      "cmmnCntrctYn": "공동계약여부",
+      "lngtrmCtnuDivNm": "장기계속구분명",
+      "cntrctCnclsDate": "계약체결일자",
+      "cntrctPrd": "계약기간",
+      "baseLawNm": "근거법률명",
+      "totCntrctAmt": "총계약금액",
+      "thtmCntrctAmt": "금차계약금액",
+      "grntymnyRate": "보증금률",
+      "reqNo": "요청번호",
+      "ntceNo": "공고번호",
+      "cntrctInsttNm": "계약기관명",
+      "cntrctInsttJrsdctnDivNm": "계약기관소관구분명",
+      "cntrctInsttChrgDeptNm": "계약기관담당부서명",
+      "cntrctCnclsMthdNm": "계약체결방법명",
+      "rgstDt": "등록일시",
+      "chgDt": "변경일시",
+      "ttalScmpltDate": "총완수일자",
+      "bsnsDivNm": "업무구분명",
+      "dcsnCntrctNo": "확정계약번호",
+      "cntrctRefNo": "계약참조번호",
+      "pubPrcrmntLrgClsfcNm": "공공조달대분류명",
+      "pubPrcrmntMidClsfcNm": "공공조달중분류명",
+      "pubPrcrmntClsfcNo": "공공조달분류번호",
+      "pubPrcrmntClsfcNm": "공공조달분류명",
+      "cntrctDate": "계약일자",
+      "infoBizYn": "정보화사업여부"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "integrated-construction",
+    "stage": "integrated",
+    "business": "construction",
+    "name": "계약과정통합 공사",
+    "datasetId": "15129459",
+    "documentation": "https://www.data.go.kr/data/15129459/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenCnstwk",
+    "keywordParam": null,
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNo",
+        "description": "입찰공고번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceOrd",
+        "description": "입찰공고차수",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bfSpecRgstNo",
+        "description": "사전규격등록번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "orderPlanNo",
+        "description": "발주계획번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntReqNo",
+        "description": "조달요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "orderBizNm",
+      "orderPlanNo",
+      "orderPlanUntyNo",
+      "orderInsttNm",
+      "orderYm",
+      "prcrmntMethdNm",
+      "cntrctCnclsMthdNm",
+      "bfSpecRgstNo",
+      "bfSpecBizNm",
+      "bfSpecDminsttNm",
+      "bfSpecNtceInsttNm",
+      "opninRgstClseDt",
+      "bidNtceNo",
+      "prcrmntReqNo",
+      "bidNtceNm",
+      "bidDminsttNm",
+      "bidMthdNm",
+      "bidNtceDt"
+    ],
+    "publicFieldLabels": {
+      "orderBizNm": "발주사업명",
+      "orderPlanNo": "발주계획번호",
+      "orderPlanUntyNo": "발주계획통합번호",
+      "orderInsttNm": "발주기관명",
+      "orderYm": "발주년월",
+      "prcrmntMethdNm": "조달방식명",
+      "cntrctCnclsMthdNm": "계약체결방법명",
+      "bfSpecRgstNo": "사전규격등록번호",
+      "bfSpecBizNm": "사전규격사업명",
+      "bfSpecDminsttNm": "사전규격수요기관명",
+      "bfSpecNtceInsttNm": "사전규격공고기관명",
+      "opninRgstClseDt": "의견등록마감일시",
+      "bidNtceNo": "입찰공고번호",
+      "prcrmntReqNo": "조달요청번호",
+      "bidNtceNm": "입찰공고명",
+      "bidDminsttNm": "입찰수요기관명",
+      "bidMthdNm": "입찰방법명",
+      "bidNtceDt": "입찰공고일시"
+    },
+    "checkedDateKST": "2026-11-30"
+  },
+  {
+    "id": "integrated-service",
+    "stage": "integrated",
+    "business": "service",
+    "name": "계약과정통합 용역",
+    "datasetId": "15129459",
+    "documentation": "https://www.data.go.kr/data/15129459/openapi.do",
+    "endpoint": "https://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenServc",
+    "keywordParam": null,
+    "parameters": [
+      {
+        "name": "serviceKey",
+        "description": "공공데이터포털에서 받은 인증키",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "pageNo",
+        "description": "페이지번호",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "numOfRows",
+        "description": "한 페이지 결과 수",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "inqryDiv",
+        "description": "조회구분",
+        "type": "string",
+        "required": true,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceNo",
+        "description": "입찰공고번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bidNtceOrd",
+        "description": "입찰공고차수",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "bfSpecRgstNo",
+        "description": "사전규격등록번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "orderPlanNo",
+        "description": "발주계획번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "prcrmntReqNo",
+        "description": "조달요청번호",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      },
+      {
+        "name": "type",
+        "description": "타입",
+        "type": "string",
+        "required": false,
+        "in": "query"
+      }
+    ],
+    "publicFields": [
+      "orderBizNm",
+      "orderPlanNo",
+      "orderPlanUntyNo",
+      "orderInsttNm",
+      "orderYm",
+      "prcrmntMethdNm",
+      "cntrctCnclsMthdNm",
+      "bfSpecRgstNo",
+      "bfSpecBizNm",
+      "bfSpecDminsttNm",
+      "bfSpecNtceInsttNm",
+      "opninRgstClseDt",
+      "bidNtceNo",
+      "prcrmntReqNo",
+      "bidNtceNm",
+      "bidDminsttNm",
+      "bidMthdNm",
+      "bidNtceDt"
+    ],
+    "publicFieldLabels": {
+      "orderBizNm": "발주사업명",
+      "orderPlanNo": "발주계획번호",
+      "orderPlanUntyNo": "발주계획통합번호",
+      "orderInsttNm": "발주기관명",
+      "orderYm": "발주년월",
+      "prcrmntMethdNm": "조달방식명",
+      "cntrctCnclsMthdNm": "계약체결방법명",
+      "bfSpecRgstNo": "사전규격등록번호",
+      "bfSpecBizNm": "사전규격사업명",
+      "bfSpecDminsttNm": "사전규격수요기관명",
+      "bfSpecNtceInsttNm": "사전규격공고기관명",
+      "opninRgstClseDt": "의견등록마감일시",
+      "bidNtceNo": "입찰공고번호",
+      "prcrmntReqNo": "조달요청번호",
+      "bidNtceNm": "입찰공고명",
+      "bidDminsttNm": "입찰수요기관명",
+      "bidMthdNm": "입찰방법명",
+      "bidNtceDt": "입찰공고일시"
+    },
+    "checkedDateKST": "2026-11-30"
+  }
+]
