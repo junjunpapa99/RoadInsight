@@ -27,7 +27,7 @@ npm run pages
 
 수집은 **Secrets → Actions → 검토 대기 → 본인 컴퓨터의 관리자 검토·승인 → 게시 검증** 순서입니다. 수집기는 원본을 바꾸지 않습니다. `관리자 실행.cmd`로 자료 승인·환경설정·데이터 품질관리를 엽니다. 공개 조회 화면에서는 관리자 기능을 제공하지 않습니다. [관리자 운영 안내](docs/admin-review.md)와 [GitHub 운영 안내](docs/github-setup.md)를 참고하세요.
 
-조달청 자료는 별도의 수동 작업 **Check Nara procurement APIs**에서 공사·용역 표본을 확인합니다. 같은 `DATA_GO_KR_API_KEY`를 사용하며 정기 수집과 데이터 반영은 하지 않습니다. 범위와 제한은 [조달청 API 응답 시험](docs/nara-api-check.md)에 정리했습니다.
+조달청 자료는 수동 작업 **Collect Nara road queries for review**에서 최근 완료된 한국 날짜 7일·‘도로’ 검색 조건의 전체 페이지를 수집합니다. 발주계획은 조회 종료일의 발주년월 조건도 적용합니다. 기존 **Check Nara procurement APIs**는 첫 5행 표본 시험으로 남겨 구분합니다. 같은 `DATA_GO_KR_API_KEY`를 사용하며 정기 수집과 자동 데이터 반영은 하지 않습니다. [조달청 전체 페이지 수집](docs/nara-full-collection.md)과 [표본 시험](docs/nara-api-check.md)을 참고하세요.
 
 새 출처 행 후보의 위치는 별도 지도 키 없이 Nominatim·OSRM으로 보완해 검토 대기에 저장합니다. 원문 시·종점, 불명확 지명, 공구 범위, 공개 서버 한도와 캐시 복구 규칙은 [좌표·경로 자동 검토 안내](docs/automatic-geo-review.md)를 참고하세요.
 

@@ -9,10 +9,11 @@ function period(endDate){
  const start=new Date(+date-6*86400000).toISOString().slice(0,10);
  return {timeZone:'Asia/Seoul',startDate:start,endDate,begin:start.replaceAll('-','')+'0000',end:endDate.replaceAll('-','')+'2359',orderMonth:endDate.slice(0,7).replace('-','')};
 }
-function buildUrl(source,key,range,{keyword='도로',bid}={}){
+function buildUrl(source,key,range,{keyword='도로',bid,page=1,perPage=5}={}){
  if(!sources.some(x=>x.id===source.id&&x.endpoint===source.endpoint))throw Error('ENDPOINT_NOT_ALLOWED');
+ if(!Number.isInteger(page)||page<1||page>1000||!Number.isInteger(perPage)||perPage<1||perPage>100)throw Error('INVALID_PAGINATION');
  const url=new URL(source.endpoint);
- for(const [k,v] of Object.entries({serviceKey:key,pageNo:'1',numOfRows:'5',type:'json'}))url.searchParams.set(k,v);
+ for(const [k,v] of Object.entries({serviceKey:key,pageNo:String(page),numOfRows:String(perPage),type:'json'}))url.searchParams.set(k,v);
  if(source.stage==='integrated'){
   if(!bid||!bid.bidNtceNo||!/^[a-z0-9-]+$/i.test(bid.bidNtceNo))throw Error('VERIFIED_BID_REQUIRED');
   url.searchParams.set('inqryDiv','1');url.searchParams.set('bidNtceNo',bid.bidNtceNo);
@@ -31,7 +32,7 @@ function buildUrl(source,key,range,{keyword='도로',bid}={}){
  if([...url.searchParams.keys()].some(x=>!allowed.has(x)))throw Error('UNDOCUMENTED_PARAMETER');
  return url;
 }
-function readResponse(json){
+function readResponse(json,{page=1,perPage=5}={}){
  const response=json&&json.response;
  const code=String(response?.header?.resultCode??'');
  if(!['00','0'].includes(code)){
@@ -41,12 +42,12 @@ function readResponse(json){
  }
  const body=response.body;
  if(!body||!/^\d+$/.test(String(body.totalCount)))throw Error('NARA_BODY_INVALID');
- const total=Number(body.totalCount);let items=body.items;
+ const total=Number(body.totalCount);if(!Number.isSafeInteger(total)||total<0||total>100000)throw Error('NARA_BODY_INVALID');let items=body.items;
  if(items&&typeof items==='object'&&!Array.isArray(items)&&'item' in items)items=items.item;
  if(total===0&&(items===null||items===undefined||items===''))items=[];
  if(items&&!Array.isArray(items)&&typeof items==='object')items=[items];
- if(!Array.isArray(items)||items.length>5||items.some(x=>!x||typeof x!=='object'||Array.isArray(x))||items.length>total)throw Error('NARA_BODY_INVALID');
- if((body.pageNo!==undefined&&Number(body.pageNo)!==1)||(body.numOfRows!==undefined&&Number(body.numOfRows)!==5))throw Error('PAGINATION_NOT_HONORED');
+ if(!Array.isArray(items)||items.length>perPage||items.some(x=>!x||typeof x!=='object'||Array.isArray(x))||items.length>total)throw Error('NARA_BODY_INVALID');
+ if((body.pageNo!==undefined&&Number(body.pageNo)!==page)||(body.numOfRows!==undefined&&Number(body.numOfRows)!==perPage))throw Error('PAGINATION_NOT_HONORED');
  if(total>0&&!items.length)throw Error('NARA_BODY_INVALID');
  return {providerCode:code,totalCount:total,rows:items};
 }
