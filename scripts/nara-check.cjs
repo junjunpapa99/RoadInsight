@@ -3,6 +3,8 @@ const fs=require('node:fs'),path=require('node:path');
 const sources=require('../config/nara-sources.json');
 const {period,checkSource}=require('./collection/nara.cjs');
 const {secretValue,assertNoSecrets,sha}=require('./collection/security.cjs');
+const {createNaraReview}=require('./collection/review.cjs');
+const {enrichForCollection}=require('./collection/geo-review.cjs');
 const root=path.resolve(__dirname,'..');
 async function main(){
  const key=secretValue(process.env.DATA_GO_KR_API_KEY),range=period(process.argv[2]||'2026-11-29');
@@ -29,8 +31,13 @@ async function main(){
  if(sha(fs.readFileSync(canonical))!==before)throw Error('BASE_DATA_CHANGED');
  const report={formatVersion:1,testedAt:at,period:range,mode:'bounded-sample-check',apiRequests:requests,canonicalDataChanged:false,baseDataSha256:before,
   services:6,operations:results.length,succeeded:results.filter(x=>x.ok).length,results};
+ const review=createNaraReview(results,JSON.parse(fs.readFileSync(canonical)),before,at);
+ await enrichForCollection(review,{root,initialize:process.env.GEO_INITIALIZE_STATE==='true',secrets:[key]});
+ console.log('Location review: '+JSON.stringify(review.geoEnrichment));
+ report.geoEnrichment=review.geoEnrichment;
  const text=JSON.stringify(report,null,2)+'\n';assertNoSecrets(text,[key]);
  const out=path.join(root,'collection-output','nara-'+at.replace(/[:.]/g,'-'));fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'nara-check.json'),text,{flag:'wx'});
+ const pending=JSON.stringify(review,null,2)+'\n';assertNoSecrets(pending,[key]);fs.writeFileSync(path.join(out,'pending-review.json'),pending,{flag:'wx'});
  console.log('Nara check complete. Canonical data unchanged.');
  if(report.succeeded!==sources.length)process.exitCode=1;
 }

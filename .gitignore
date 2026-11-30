@@ -3,6 +3,7 @@
 !.env.example
 node_modules/
 collection-output/
+.collection-state/
 _site/
 *.log
 tests/*-results.json

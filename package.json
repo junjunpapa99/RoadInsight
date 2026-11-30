@@ -6,7 +6,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/verify.cjs && node tests/data-update.cjs && node tests/earth-unit.cjs && node --test tests/collection.test.cjs tests/nara.test.cjs",
+    "test": "node tests/verify.cjs && node tests/data-update.cjs && node tests/earth-unit.cjs && node --test tests/collection.test.cjs tests/nara.test.cjs tests/geo.test.cjs",
     "collect": "node scripts/collect.cjs",
     "pages": "node scripts/package-pages.cjs"
   }

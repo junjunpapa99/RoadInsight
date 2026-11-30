@@ -6,10 +6,15 @@ on:
         description: Last complete Korean date (YYYY-MM-DD); checks seven days
         type: string
         default: '2026-11-29'
+      initialize_geo_state:
+        description: Initialize OSM state only on first setup or after explicit recovery
+        type: boolean
+        default: false
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: roadinsight-nara-check
+  group: roadinsight-public-osm
   cancel-in-progress: false
 jobs:
   check:
@@ -24,16 +29,59 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/check.cjs
+      - name: Restore geocoding cache
+        id: geo-cache
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .collection-state/state.json
+          key: roadinsight-osm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: roadinsight-osm-v1-
+      - name: Find previous state if cache was evicted
+        id: previous-state
+        if: steps.geo-cache.outputs.cache-matched-key == ''
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/find-geo-state.cjs
+      - name: Recover state artifact
+        if: steps.previous-state.outputs.found == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ steps.previous-state.outputs.artifact_name }}
+          run-id: ${{ steps.previous-state.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: .collection-state
       - name: Check approved public procurement sources
+        id: check-sources
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           END_DATE: ${{ inputs.end_date }}
+          GEO_INITIALIZE_STATE: ${{ inputs.initialize_geo_state && 'true' || 'false' }}
+          NOMINATIM_BASE_URL: ${{ vars.NOMINATIM_BASE_URL }}
+          OSRM_BASE_URL: ${{ vars.OSRM_BASE_URL }}
         run: node scripts/nara-check.cjs "$END_DATE"
       - name: Save sanitized check report
         if: success() || failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nara-check-${{ github.run_id }}-${{ github.run_attempt }}
-          path: collection-output/nara-*/nara-check.json
+          path: collection-output/nara-*/
           if-no-files-found: error
           retention-days: 14
+      - name: Save reusable geocoding cache
+        if: always() && steps.check-sources.outputs.geo_state_saved == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .collection-state/state.json
+          key: roadinsight-osm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Preserve geocoding state for recovery
+        if: always() && steps.check-sources.outputs.geo_state_saved == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: geo-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .collection-state/state.json
+          include-hidden-files: true
+          retention-days: 90
+          if-no-files-found: error

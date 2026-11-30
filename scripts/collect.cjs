@@ -2,6 +2,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const { collectService } = require('./collection/client.cjs');
 const { createReview } = require('./collection/review.cjs');
+const { enrichForCollection } = require('./collection/geo-review.cjs');
 const { sha, secretValue, assertNoSecrets, safeError } = require('./collection/security.cjs');
 const root = path.resolve(__dirname, '..');
 async function main() {
@@ -22,6 +23,8 @@ async function main() {
   }
   if (sha(fs.readFileSync(dataFile)) !== dataHash) throw Error('BASE_DATA_CHANGED');
   const review = createReview(snapshots, data, dataHash, at);
+  const geoState=await enrichForCollection(review,{root,initialize:process.env.GEO_INITIALIZE_STATE==='true',secrets:Object.values(keys)});
+  console.log('Location review: '+JSON.stringify(review.geoEnrichment));
   const files = { 'snapshots.json':snapshots, 'pending-review.json':review };
   const serialized = Object.fromEntries(Object.entries(files).map(([name,value]) => [name,JSON.stringify(value,null,2)+'\n']));
   for (const value of Object.values(serialized)) assertNoSecrets(value,Object.values(keys));
@@ -30,6 +33,7 @@ async function main() {
   for (const [name,value] of Object.entries(serialized)) fs.writeFileSync(path.join(output,name),value,{flag:'wx'});
   const manifest = { formatVersion:1,generatedAt:at,group,complete:true,canonicalDataChanged:false,baseDataSha256:dataHash,
     files:Object.fromEntries(Object.entries(serialized).map(([name,value])=>[name,sha(value)])),
+    geoEnrichment:review.geoEnrichment,geoStateSaved:geoState.stateSaved,
     sources:snapshots.map(x=>({id:x.serviceId,title:x.title,count:x.totalCount,pages:x.pages.length})) };
   fs.writeFileSync(path.join(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
   console.log('Review artifact prepared. Canonical data unchanged.');

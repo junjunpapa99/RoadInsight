@@ -29,6 +29,8 @@ npm run pages
 
 조달청 자료는 별도의 수동 작업 **Check Nara procurement APIs**에서 공사·용역 표본을 확인합니다. 같은 `DATA_GO_KR_API_KEY`를 사용하며 정기 수집과 데이터 반영은 하지 않습니다. 범위와 제한은 [조달청 API 응답 시험](docs/nara-api-check.md)에 정리했습니다.
 
+새 출처 행 후보의 위치는 별도 지도 키 없이 Nominatim·OSRM으로 보완해 검토 대기에 저장합니다. 원문 시·종점, 불명확 지명, 공구 범위, 공개 서버 한도와 캐시 복구 규칙은 [좌표·경로 자동 검토 안내](docs/automatic-geo-review.md)를 참고하세요.
+
 ## 파일 구성
 
 | 경로 | 역할 |
