@@ -12,7 +12,7 @@
   },
   "dataJsonSha256": "425896780515c1956a0749a29846d3a4fd28736386907ac1a223665ec1954206",
   "dataScriptSha256": "2bb2372bdeee55cf30395c8a382a0aee94fd651d6c4b7891aede8ca01bb306a9",
-  "appSha256": "83322b0e64f5d6f0edb3cf2aa03cd294acd278af475dfb2388cf12f8312f755d",
+  "appSha256": "fe15c91d93e47e58992950959ad6b15dc75156f26a0c56eff9b1e1366acdee0b",
   "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
   "initialDataScriptUnchanged": false,
   "initialAppUnchanged": false,
@@ -64,7 +64,7 @@
     },
     {
       "path": "src/js/10-settings.js",
-      "sha256": "398908fe5ab7c3b3931f3362c09ac89df560225c1587e8ec99df6130eaa5d463"
+      "sha256": "50a954bc7a9fe7bd39d390591e01368e27a03882cb86e36a127550e58e2152fc"
     },
     {
       "path": "src/js/11-spec-ratio.js",

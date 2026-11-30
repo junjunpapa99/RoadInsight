@@ -31,13 +31,13 @@ check('no unresolved template markers',!index.includes('<!-- ROADINSIGHT_'));
 check('external CSS/data/app',!/<style\b/i.test(index)&&!/<script\b[^>]*>\s*const DATA\b/.test(index)&&index.includes('src="data/data.js"')&&index.includes('src="js/app.js"'));
 check('local vendor loader',index.includes('src="assets/vendor/leaflet/leaflet.js"')&&!index.includes('https://unpkg.com/leaflet'));
 for(const m of index.matchAll(/(?:src|href)="([^"]+)"/g)){
- const url=m[1];if(/^(?:https?:|data:|#)/.test(url))continue;
+ const url=m[1];if(/^(?:https?:|data:|mailto:|#)/.test(url))continue;
  check('relative asset exists '+url,fs.existsSync(path.join(root,url)));
 }
 const original=text('baseline/road_history_viewer.before_split.html');
 const origViews=[...original.matchAll(/<main\b[^>]*\bid="(view-[^"]+)"/g)].map(x=>x[1]);const views=[...index.matchAll(/<main\b[^>]*\bid="(view-[^"]+)"/g)].map(x=>x[1]);
 check('13 views preserved',views.length===13&&JSON.stringify(views)===JSON.stringify(origViews));
 check('Yushin example preserved',index.includes('업체명 검색 (예: 현대건설, 유신)'));
-check('browser key entry removed for Secrets architecture',!index.includes('id="sKey"')&&!index.includes('id="sUrl"')&&index.includes('GitHub Secrets'));
+check('settings API and JSON download cards removed',!['sKey','sUrl','sStatus','sClear','sDl','dlStatus'].some(id=>index.includes('id="'+id+'"'))&&index.includes('id="sStats"'));
 const report={pass:true,checks,counts:manifest.counts,modules:mods.length,indexBytes:read('index.html').length};
 fs.writeFileSync(path.join(root,'tests','static-results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({pass:true,checks:checks.length,counts:manifest.counts,modules:mods.length,indexBytes:report.indexBytes}));

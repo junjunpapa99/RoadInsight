@@ -1,8 +1,5 @@
   /* ---------- 설정 ---------- */
   function paintSettings(){
-    const st = $("#sStatus");
-    st.className = "status";
-    st.textContent = "검토 후 승인된 내장 데이터로 표시합니다. API 수집은 GitHub Actions에서 별도로 실행하며, 이 화면에서는 인증키를 입력하거나 저장하지 않습니다.";
     const idx = (f) => SEC.filter(f).length;
     const coordAny = idx(function(x){ return x.coords && (x.coords.start || x.coords.end); });
     const coordBoth = idx(function(x){ return x.coords && x.coords.start && x.coords.end; });
@@ -30,26 +27,3 @@
       + (((DATA.meta && DATA.meta.collectionDates)||[]).length ? '<div style="font-size:10.5px;font-weight:800;color:#374151;margin-top:12px">자료별 수집일</div><div class="src-list" style="margin-top:4px">' + DATA.meta.collectionDates.map(function(x){ return '<div class="kv"><span>'+esc(x.source)+'</span><span>'+esc(x.collectedAt)+'</span></div>'; }).join("") + '</div>' : '')
       + '<div style="font-size:10.5px;color:#9ca3af;margin-top:8px;line-height:1.6">'+(DATA.meta&&DATA.meta.qualityNote?esc(DATA.meta.qualityNote):"금액 종류는 출처 원문 표기를 따릅니다.")+'</div>';
   }
-  $("#sClear").addEventListener("click", () => {
-    const st = $("#sStatus");
-    try {
-      localStorage.removeItem("roadHistory.apiKey");
-      localStorage.removeItem("roadHistory.apiUrl");
-      st.className = "status ok";
-      st.textContent = "이 브라우저에 저장된 이전 API 인증키·요청 주소를 삭제했습니다.";
-    } catch(e) {
-      st.className = "status err";
-      st.textContent = "브라우저 저장소에 접근할 수 없습니다. 브라우저 설정에서 이 사이트의 저장정보를 삭제하세요.";
-    }
-  });
-  $("#sDl").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(DATA, null, 1)], {type:"application/json"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "road_history_data_"+DATA.meta.baseDate+".json";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
-    const d = $("#dlStatus"); d.style.display="block"; d.className="status ok";
-    d.textContent = "내장 데이터 "+ST.total+"개 구간을 JSON으로 저장했습니다.";
-  });
-
