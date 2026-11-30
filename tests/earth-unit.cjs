@@ -10,7 +10,7 @@ const ctx=vm.createContext({SEC:data.sections,SPEC:specMap,NA:'공개자료 없�
  routeById:new Map(data.routes.map(x=>[x.id,x])),ST:{baseDate:data.meta.baseDate},pad2:x=>String(x).padStart(2,'0'),
  coordOf:()=>({}),coordTierText:()=>'',mapLinks:()=>({}),safeUrl:()=>null});
 vm.runInContext(helper('nz')+helper('fmtNum')+'\nfunction uniqNums(x){return Array.from(new Set(x));}\nfunction naSpan(x){return "<b class=\\"na\\">"+x+"</b>";}\n'+helper('specItem'),ctx);
-for(const file of ['15-xlsx-core','19-spec','26-quality','28-report'])vm.runInContext(read('src/js/'+file+'.js'),ctx,{filename:file});
+for(const file of ['src/js/15-xlsx-core.js','src/js/19-spec.js','admin/quality.js','src/js/28-report.js'])vm.runInContext(read(file),ctx,{filename:file});
 vm.runInContext('globalThis.api={buildSpec,specBox,reportHTML,earthColumn:SEC_COLS.find(x=>x[0]==="토공량(천㎥)"),earthCheck:Q_CHECKS.find(x=>x.k==="earthUnit")};',ctx);
 const sample=data.sections.find(s=>s.id==='ex-15-7');assert.equal(sample.spec.토공.n,3646);
 const results=[];
@@ -23,7 +23,7 @@ for(const n of [3646,0,null]){
  results.push({earth:n,detail:true,report:true,xlsxNumericValueUnchanged:true});
 }
 const q=ctx.api.earthCheck.run();assert.equal(ctx.api.earthCheck.name,'토공량 값 검토');assert.ok(q.rows.every(x=>x.detail.includes('천㎥')&&!x.detail.includes('단위 미확인')));
-assert.ok(!read('src/js/26-quality.js').includes('천㎥로 확정하지 않'));
+assert.ok(!read('admin/quality.js').includes('천㎥로 확정하지 않'));
 const approved=require('../scripts/approved-data.cjs').verifyApprovedData(root,data).expected;
 const originalHash=crypto.createHash('sha256').update(JSON.stringify(approved)).digest('hex');
 assert.equal(crypto.createHash('sha256').update(read('data/data.json')).digest('hex'),originalHash);

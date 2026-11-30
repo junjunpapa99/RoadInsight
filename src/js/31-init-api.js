@@ -1,22 +1,5 @@
   /* ================= 14. 초기화 ================= */
   function v22Init(){
-    const qx = document.getElementById("qlXlsx");
-    if(qx) qx.addEventListener("click", exportQualityXlsx);
-    const qc = document.getElementById("qlCloseList");
-    if(qc) qc.addEventListener("click", function(){ const l=document.getElementById("qlList"); if(l){ l.hidden=true; l.innerHTML=""; } });
-    const qb = document.getElementById("qlBody");
-    if(qb) qb.addEventListener("click", function(e){
-      const b = e.target.closest("[data-qitem]");
-      if(!b) return;
-      e.preventDefault();
-      qShowList(b.getAttribute("data-qitem"), b.getAttribute("data-qkey"));
-    });
-    const ql = document.getElementById("qlList");
-    if(ql) ql.addEventListener("click", function(e){
-      if(e.target.closest("[data-qclose]")){ ql.hidden = true; ql.innerHTML = ""; return; }
-      const w = e.target.closest("[data-qwhich]");
-      if(w){ qShowList(QL_STATE.kind, QL_STATE.key, w.getAttribute("data-qwhich")); }
-    });
     const lb = document.getElementById("lbFilter");
     if(lb) lb.addEventListener("click", function(e){
       const b = e.target.closest("[data-lbcat]");
@@ -125,9 +108,6 @@
         const mk = function(x){ return {s:x.s, c:x.c, eok:nz(x.c.eok), kind:x.c.kind, ev:ev(x)}; };
         return dupClassOf(mk(a), mk(b));
       },
-      quality:function(){ const Q=qStats(); return {cov:Q.cov.map(function(r){ return {k:r.it.k, ok:r.ok, no:r.no, rate:Math.round(r.rate*10)/10}; }),
-        checks:Q.checks.map(function(x){ return {k:x.c.k, secs:x.secs, rows:x.rows.length}; }) }; },
-      qualityXlsx:function(){ const b=qualityXlsx(); let s=""; for(let i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); },
       xlsxBytes:function(type){ const p=xlsxBuild(type); const b=xlsxBytes(p.title, xlsxMeta(), p.headers, p.rows, p.sheetName);
         let s=""; for(let i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return {name:p.fileTag, b64:btoa(s), rows:p.rows.length, headers:p.headers.length}; },
       simScore:function(a,b){ const x=secById.get(a), y=secById.get(b); return x&&y?simScore(x,y):null; },

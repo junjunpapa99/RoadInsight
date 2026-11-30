@@ -1,0 +1,72 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const engine=require('../scripts/review/engine.cjs'),store=require('../scripts/review/store.cjs');
+const root=path.resolve(__dirname,'..');
+function fixture(t){
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'roadinsight-review-test-'));
+  for(const file of ['baseline/reference.json','baseline/road_history_viewer.before_split.html','data/data.json','data/approved-updates.json']){
+    fs.mkdirSync(path.dirname(path.join(dir,file)),{recursive:true});fs.copyFileSync(path.join(root,file),path.join(dir,file));
+  }
+  t.after(()=>{assert.ok(path.dirname(dir)===os.tmpdir()&&path.basename(dir).startsWith('roadinsight-review-test-'));fs.rmSync(dir,{recursive:true});});
+  const testName='TEST-ONLY 신규 구간 '+path.basename(dir),snap=engine.snapshot(dir),record={rowRef:'TEST-ONLY:0',sourceId:'TEST-ONLY',raw:{name:testName,amount:'0'},name:testName,metrics:{amount:{raw:'0',value:0,unit:'원',state:'zero-meaning-unconfirmed'}}};
+  const queue={formatVersion:1,baseDataSha256:snap.dataSha256,generatedAt:'2026-11-30T00:00:00Z',records:[record]};
+  const key=store.importQueue(dir,queue),input={action:'register',routeId:snap.data.routes[0].id,fields:{name:record.name,client:'TEST-ONLY 발주기관',status:'검토중',km:null},reviewer:'TEST-ONLY',reason:'격리된 테스트',sourceUrl:'https://example.org/test-only',sourceChecked:true,scopeConfirmed:true};
+  return {dir,snap,record,queue,key,input};
+}
+test('registration, company and year-only plan append with stable IDs; explicit rollback retains original values and audit',t=>{
+ const f=fixture(t),input={...f.input,participants:[{isNew:true,name:'TEST-ONLY 업체',role:'시공'}],plan:{field:'실시설계',stage:'발주계획',dateText:'2027'}};
+ const p=store.prepareDraft(f.dir,f.key,f.record.rowRef,input);assert.equal(engine.snapshot(f.dir).dataSha256,f.snap.dataSha256);
+ const r=store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true});const d=engine.snapshot(f.dir).data;
+ assert.equal(d.sections.length,f.snap.data.sections.length+1);assert.equal(d.sections.at(-1).id,p.sectionId);assert.equal(d.companies.length,f.snap.data.companies.length+1);
+ assert.equal(d.sections.at(-1).construction.orgs[0].cid,d.companies.at(-1).cid);assert.equal(d.sections.at(-1).contracts[0].contractNo,null);
+ assert.equal(d.tenderPlans.at(-1).dateText,'2027');assert.equal(d.tenderPlans.at(-1).month,null);assert.equal(d.meta.checkedAt,f.snap.data.meta.checkedAt);
+ assert.equal(store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true}).replayed,true);
+ const undo=store.rollbackDraft(f.dir,r.id,{...f.input,reason:'TEST-ONLY 되돌리기'});store.applyDraft(f.dir,undo.id,undo.previewDigest,{confirmed:true});
+ const reverted=engine.snapshot(f.dir).data;for(const k of ['sections','routes','companies','companyIds','tenderPlans'])assert.deepEqual(reverted[k],f.snap.data[k]);
+ const [major,minor]=f.snap.data.meta.version.split('.');assert.equal(reverted.meta.version,major+'.'+(Number(minor)+2));assert.ok(reverted.changeLogs.length>d.changeLogs.length);assert.equal(reverted.syncLogs.at(-1).reverts,p.id);
+ const again=store.prepareDraft(f.dir,f.key,f.record.rowRef,{...input,rebaseConfirmed:true});assert.notEqual(again.sectionId,p.sectionId);assert.notEqual(again.after.companies.at(-1).cid,d.companies.at(-1).cid);
+});
+test('known existing field changes require mapping and overwrite confirmation; zero and null survive history',t=>{
+ const f=fixture(t),target=f.snap.data.sections.find(s=>s.km>0),input={...f.input,action:'update',sectionId:target.id,fields:{km:0}};
+ assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,input),/연결/);input.mappingConfirmed=true;assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,input),/기존 확인값/);
+ input.replaceConfirmed=true;const p=store.prepareDraft(f.dir,f.key,f.record.rowRef,input);store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true});
+ const d=engine.snapshot(f.dir).data;assert.equal(d.sections.find(s=>s.id===target.id).km,0);assert.equal(d.changeLogs.find(x=>x.approvalId===p.id&&x.field==='km').after,0);
+});
+test('missing or ambiguous zero costs, source credentials and unconfirmed geometry never apply',t=>{
+ const f=fixture(t);assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,cost:{field:'amount',kind:'공사비'}}),/0값/);
+ const p=engine.prepare(f.dir,f.queue,f.record,{...f.input,cost:{field:'amount',kind:'공사비',zeroConfirmed:true}});assert.equal(p.after.sections.at(-1).costs[0].eok,0);
+ assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,acceptGeo:true}),/범위 확인/);
+ assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,sourceUrl:'https://example.org/?serviceKey=YOUR_TEST_ONLY'}),/인증키/);
+});
+test('stale previews, duplicate rows, ID mutation and forged preview are blocked',t=>{
+ const f=fixture(t),a=store.prepareDraft(f.dir,f.key,f.record.rowRef,f.input),b=store.prepareDraft(f.dir,f.key,f.record.rowRef,f.input);
+ assert.throws(()=>store.applyDraft(f.dir,a.id,'0'.repeat(64),{confirmed:true}),/해시/);
+ store.applyDraft(f.dir,a.id,a.previewDigest,{confirmed:true});assert.throws(()=>store.applyDraft(f.dir,b.id,b.previewDigest,{confirmed:true}),/바뀌었/);
+ assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,rebaseConfirmed:true}),/이미 반영/);
+ const d=engine.snapshot(f.dir).data;d.sections[0].id='FORGED';assert.throws(()=>require('../scripts/approved-data.cjs').verifyApprovedData(f.dir,d));
+});
+test('partial write or generated build failure restores exact preimages with no receipt',t=>{
+ const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,f.input);
+ assert.throws(()=>store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true,failAfterDataWrite:true}),/INTERRUPTED/);assert.equal(engine.snapshot(f.dir).dataSha256,f.snap.dataSha256);assert.equal(store.receipts(f.dir).length,0);
+ let count=0;assert.throws(()=>store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true,build:()=>{if(++count===1)throw Error('TEST_BUILD_FAILURE');}}),/BUILD/);
+ assert.equal(engine.snapshot(f.dir).ledgerSha256,f.snap.ledgerSha256);assert.equal(count,2);assert.equal(store.receipts(f.dir).length,0);
+});
+test('same normalized project name, reused company and prototype payloads are rejected',t=>{
+ const f=fixture(t),old=f.snap.data.sections[0];assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,routeId:old.routeId,fields:{...f.input.fields,name:old.name}}),/기존 구간/);
+ assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,participants:[{isNew:true,name:f.snap.data.companies[0].name,role:'시공'}]}),/기존 업체/);
+ assert.throws(()=>store.importQueue(f.dir,JSON.parse('{"__proto__":{},"records":[]}')),/속성/);
+});
+test('new route is explicitly approved and original identifiers remain an unchanged prefix',t=>{
+ const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,{...f.input,newRoute:{type:'국도',name:'TEST-ONLY 신규 노선',no:'TEST-ONLY'}});
+ store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true});const d=engine.snapshot(f.dir).data;assert.equal(d.routes.length,f.snap.data.routes.length+1);assert.equal(d.sections.at(-1).routeId,d.routes.at(-1).id);
+ for(const [k,key]of [['sections','id'],['routes','id'],['companies','cid'],['tenderPlans','id']])assert.deepEqual(d[k].slice(0,f.snap.data[k].length).map(x=>x[key]),f.snap.data[k].map(x=>x[key]));
+ assert.deepEqual(Object.fromEntries(Object.keys(f.snap.data.companyIds).map(k=>[k,d.companyIds[k]])),f.snap.data.companyIds);
+});
+test('interrupted paired data write is recovered from byte backups',t=>{
+ const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,f.input),folder=path.join(store.directory(f.dir),'transactions',p.id);fs.mkdirSync(folder,{recursive:true});
+ const beforeData=fs.readFileSync(path.join(f.dir,'data/data.json')),beforeLedger=fs.readFileSync(path.join(f.dir,'data/approved-updates.json')),afterData=engine.json(p.after),afterLedger=engine.json(p.ledger);
+ fs.writeFileSync(path.join(folder,'before-data.json'),beforeData);fs.writeFileSync(path.join(folder,'before-ledger.json'),beforeLedger);
+ fs.writeFileSync(path.join(folder,'journal.json'),engine.json({status:'prepared',beforeDataHash:engine.sha(beforeData),beforeLedgerHash:engine.sha(beforeLedger),afterDataHash:engine.sha(afterData),afterLedgerHash:engine.sha(afterLedger)}));
+ fs.writeFileSync(path.join(f.dir,'data/data.json'),afterData);assert.deepEqual(store.recover(f.dir),[p.id]);assert.equal(engine.snapshot(f.dir).dataSha256,f.snap.dataSha256);assert.equal(engine.snapshot(f.dir).ledgerSha256,f.snap.ledgerSha256);
+});
+module.exports={fixture};

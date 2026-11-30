@@ -12,7 +12,7 @@
   },
   "dataJsonSha256": "425896780515c1956a0749a29846d3a4fd28736386907ac1a223665ec1954206",
   "dataScriptSha256": "2bb2372bdeee55cf30395c8a382a0aee94fd651d6c4b7891aede8ca01bb306a9",
-  "appSha256": "fe15c91d93e47e58992950959ad6b15dc75156f26a0c56eff9b1e1366acdee0b",
+  "appSha256": "d6ecbfaf84fe468ca764998caaff42ce1be2a819098145ea9fe5353fc2f4f203",
   "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
   "initialDataScriptUnchanged": false,
   "initialAppUnchanged": false,
@@ -24,7 +24,7 @@
   "modules": [
     {
       "path": "src/js/00-state.js",
-      "sha256": "b77286af705cbb6d286304d1b263fbd82f39f33d5732b664b68c58f831eb9968"
+      "sha256": "62bf49b96baa7e66759dcc0ee7afcf5ee604729b9a76dd81f532b188e8e3064b"
     },
     {
       "path": "src/js/01-render.js",
@@ -36,7 +36,7 @@
     },
     {
       "path": "src/js/03-home-navigation.js",
-      "sha256": "07e31bddeed496f3649518f3e3d290582f4e082d346329c48c42b1f8a367aaf9"
+      "sha256": "0c814b20699464f2c09849a1904adae5e91a4a84102e2571b14b6643a6d8b983"
     },
     {
       "path": "src/js/04-query.js",
@@ -61,10 +61,6 @@
     {
       "path": "src/js/09-order.js",
       "sha256": "fae0f7a67cfb1e205a89ee42ad2ee136afe62aee652faa51c59a950fcaafe5fe"
-    },
-    {
-      "path": "src/js/10-settings.js",
-      "sha256": "50a954bc7a9fe7bd39d390591e01368e27a03882cb86e36a127550e58e2152fc"
     },
     {
       "path": "src/js/11-spec-ratio.js",
@@ -108,7 +104,7 @@
     },
     {
       "path": "src/js/21-history.js",
-      "sha256": "d041db8b8fef647660222ff9a67646628ae8341197dc5011a01770d767def708"
+      "sha256": "8da94f8755ccf27685dc2f0df3ae214f951a5bdbda143f583397a3bd8f4ea3c3"
     },
     {
       "path": "src/js/22-unit-cost.js",
@@ -127,10 +123,6 @@
       "sha256": "24221fc54b753ef03d3c07d189ff8b3c3f6eef26fbe410523d9bcc5d94bba2f1"
     },
     {
-      "path": "src/js/26-quality.js",
-      "sha256": "ddb477c2d75e3d292e4e6f4561cc66a0d62a6ee50b16ac8c9678c6f22e047882"
-    },
-    {
       "path": "src/js/27-library.js",
       "sha256": "7bed32a127dba1fbb8f1fc5b8cd91e1385b2c1645c0aeb3e129e6388818d3540"
     },
@@ -140,7 +132,7 @@
     },
     {
       "path": "src/js/29-export.js",
-      "sha256": "34e55de65ef68de9a149261de42432696b01b291942bda86f4d671a2b57ecff7"
+      "sha256": "ee1c8772018f944c4d81393578836219bdee758bc4796cd6dcfcabeb909d9d62"
     },
     {
       "path": "src/js/30-interest-import.js",
@@ -148,11 +140,11 @@
     },
     {
       "path": "src/js/31-init-api.js",
-      "sha256": "0240c1ac9d03a8e4100f17e2deea2abbced7d7cb22d2442c6a3f12fd4a874ccb"
+      "sha256": "90b859c37a473925da68d2870ebfadae761ae711ffa9670ae21ddae827147200"
     },
     {
       "path": "src/js/32-start.js",
-      "sha256": "3316608d004187f5dc72ffde1d8086963945765a358afa10c4e7293576cb0440"
+      "sha256": "778c4a468342f2fbd4ba22caad2fbddb11390a84ccfa1c80b704e548a7fc3629"
     }
   ],
   "assets": [

@@ -6,6 +6,7 @@
   const secById = new Map(SEC.map(s => [s.id, s]));
   const routeById = new Map(RTS.map(r => [r.id, r]));
   const NA = "공개자료 없음";
+  const EXTRA_VIEWS = Object.create(null);
 
   $("#topDate").textContent = ((DATA.meta && DATA.meta.baseDate)||"-").replace(/-/g,".") + " 기준";
 
@@ -51,9 +52,7 @@
     {k:"stats", n:"통계 분석", d:"사업비·공사기간", i:"chart"},
     {k:"similar", n:"유사 사업", d:"사업 비교·단위사업비", i:"link"},
     {k:"interest", n:"관심 사업", d:"저장한 사업 관리", i:"star"},
-    {k:"quality", n:"데이터 품질관리", d:"항목별 보유율·검증", i:"check"},
-    {k:"library", n:"도로 자료실", d:"공식 기준·계획 자료", i:"book"},
-    {k:"settings", n:"환경 설정", d:"데이터 관리", i:"gear"}
+    {k:"library", n:"도로 자료실", d:"공식 기준·계획 자료", i:"book"}
   ];
   function orderWhenText(w){
     if(!w) return "발주 시기 미정";

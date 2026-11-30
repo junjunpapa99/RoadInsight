@@ -25,7 +25,7 @@ npm run pages
 - `EX_API_KEY`: 한국도로공사 공사현황 API.
 - 웹 화면, 저장소 파일, `.env`, URL 예시, 로그에 실제 키를 입력하지 않습니다.
 
-수집은 **Secrets → Actions → 검토 대기 artifact** 순서입니다. 수집기에는 원본 데이터 변경·커밋·배포 기능이 없습니다. 검토 후 승인된 변경을 별도 코드 검토로 반영합니다. 자세한 설정과 승인 절차는 [GitHub 운영 안내](docs/github-setup.md)를 참고하세요.
+수집은 **Secrets → Actions → 검토 대기 → 본인 컴퓨터의 관리자 검토·승인 → 게시 검증** 순서입니다. 수집기는 원본을 바꾸지 않습니다. `관리자 실행.cmd`로 자료 승인·환경설정·데이터 품질관리를 엽니다. 공개 조회 화면에서는 관리자 기능을 제공하지 않습니다. [관리자 운영 안내](docs/admin-review.md)와 [GitHub 운영 안내](docs/github-setup.md)를 참고하세요.
 
 조달청 자료는 별도의 수동 작업 **Check Nara procurement APIs**에서 공사·용역 표본을 확인합니다. 같은 `DATA_GO_KR_API_KEY`를 사용하며 정기 수집과 데이터 반영은 하지 않습니다. 범위와 제한은 [조달청 API 응답 시험](docs/nara-api-check.md)에 정리했습니다.
 
@@ -36,6 +36,7 @@ npm run pages
 | 경로 | 역할 |
 |---|---|
 | `src/`, `css/`, `assets/` | 화면 소스와 로고·지도 라이브러리 |
+| `admin/`, `scripts/review/` | 로컬 관리자 화면·인증·원문 가져오기·승인·복구; Pages 제외 |
 | `data/` | 승인된 데이터와 정확한 변경 기록 |
 | `baseline/` | 보존 검증용 이전 기준본 |
 | `scripts/` | 빌드·보존 검증·수집·배포 파일 준비 |
@@ -43,6 +44,7 @@ npm run pages
 | `tests/` | 데이터 보존·화면 코드·수집 안전성 검증 |
 | `.github/workflows/` | 검증, 수집, 수동 배포 작업 |
 | `collection-output/` | 수집 스냅샷과 검토 대기 자료; Git 제외 |
+| `.review-state/` | 본인용 임시 접속 정보·검토 기록·반영 전 백업; Git·Pages 제외 |
 | `_site/` | 승인된 웹 파일만 포함하는 배포 결과; Git 제외 |
 
 공개 저장소에서는 소스 코드와 승인된 내장 데이터가 공개됩니다. 검토 대기 artifact도 비밀 저장소로 취급하지 않습니다. 수집 자료의 출처별 이용조건을 확인한 뒤 공개 반영합니다.

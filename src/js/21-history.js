@@ -9,7 +9,7 @@
     } else {
       h += '<div style="overflow-x:auto"><table class="chg-tbl"><thead><tr>'+CHANGE_FIELDS.slice(1).map(function(f){ return '<th>'+esc(f)+'</th>'; }).join("")+'</tr></thead><tbody>'
         + rows.map(function(r){
-            return '<tr>'+["field","before","after","checkedAt","source","reason","status"].map(function(k){ return '<td>'+(r[k]?esc(r[k]):NA)+'</td>'; }).join("")+'</tr>';
+            return '<tr>'+["field","before","after","checkedAt","source","reason","status"].map(function(k){ const v=r[k];return '<td>'+((v===null||v===undefined||v==='')?NA:esc(typeof v==='object'?JSON.stringify(v):String(v)))+'</td>'; }).join("")+'</tr>';
           }).join("")+'</tbody></table></div>';
     }
     h += '<div class="mc-note">· 저장 항목: '+CHANGE_FIELDS.map(esc).join(" · ")+'<br>· '+(rows.length?'변경 전 값과 확인 근거를 기록에 보존합니다.':'실제 변경 기록이 없으므로 가상의 이력을 만들지 않습니다.')+' 자동 변경 감지·알림은 API 연동 이후 개발 예정입니다.</div></div>';

@@ -12,7 +12,6 @@
   renderQuery();
   renderRoutes();
   renderCompanies();
-  paintSettings();
   renderHome();
   renderAllMenu();
   setView("home");

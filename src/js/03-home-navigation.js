@@ -20,7 +20,7 @@
     if(v==="stats") renderStats();
     if(v==="similar") renderSimilar();
     if(v==="interest") renderInterest();
-    if(v==="quality") renderQuality();
+    if(Object.hasOwn(EXTRA_VIEWS,v)) EXTRA_VIEWS[v]();
     if(v==="library") renderLibrary();
     CUR_VIEW = v;
     const tabKey = (v==="query")?"query":(v==="map")?"map":(v==="interest")?"interest":(v==="home")?"home":(v==="similar")?"":"all";
@@ -107,8 +107,7 @@
     const groups = [
       {t:"조회", ks:["query","routes","map","order"]},
       {t:"분석·비교", ks:["companies","stats","similar"]},
-      {t:"관리", ks:["interest","quality","library"]},
-      {t:"데이터·설정", ks:["settings"]}
+      {t:"관리", ks:["interest","library",...Object.keys(EXTRA_VIEWS)]}
     ];
     $("#allMenu").innerHTML = groups.map(function(g){
       return '<div class="sec-title">'+g.t+'</div><div class="menu-grid">'

@@ -6,7 +6,9 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/verify.cjs && node tests/data-update.cjs && node tests/earth-unit.cjs && node --test tests/collection.test.cjs tests/nara.test.cjs tests/geo.test.cjs",
+    "test": "node tests/verify.cjs && node tests/data-update.cjs && node tests/earth-unit.cjs && node --test tests/collection.test.cjs tests/nara.test.cjs tests/geo.test.cjs tests/review.test.cjs tests/admin.test.cjs",
+    "review": "node scripts/review/server.cjs --open",
+    "review:sync": "node scripts/review/server.cjs sync",
     "collect": "node scripts/collect.cjs",
     "pages": "node scripts/package-pages.cjs"
   }

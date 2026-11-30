@@ -4,6 +4,7 @@
 node_modules/
 collection-output/
 .collection-state/
+.review-state/
 _site/
 *.log
 tests/*-results.json

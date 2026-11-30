@@ -18,8 +18,8 @@ const moduleText=modules.map(p=>{
  if(!/^src\/js\/[a-z0-9-]+\.js$/.test(p))throw Error('허용되지 않은 모듈 경로: '+p);
  const s=read(p);new vm.Script(s,{filename:p});return s;
 });
-const app=ref.appPrefix+moduleText.join('')+ref.appSuffix;
-const dataJs=ref.dataPrefix+raw+ref.dataSuffix;
+const app=require('./viewer.cjs').source(root);
+const dataJs=require('./viewer.cjs').loader(root);
 new vm.Script(app,{filename:'js/app.js'});new vm.Script(dataJs,{filename:'data/data.js'});
 const css=read('css/app.css'),template=read('src/index.template.html');
 const render=(styles,dataTag,appTag)=>{
