@@ -1,7 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
 const TYPES = ['고속도로', '국도', '광역도로'];
-const STATUSES = ['검토중', '발주예정', '설계중', '시공중', '준공'];
+// Contract dates alone do not establish the actual construction/design status.
+const STATUSES = ['검토중', '발주예정', '설계중', '시공중', '준공', '미확인'];
 const ENTITY_KEYS = { sections: 'id', routes: 'id', companies: 'cid', tenderPlans: 'id' };
 function normCompany(value) {
   return String(value || '').replace(/\s+/g, '').replace(/^(?:주식회사|\(주\)|㈜|\(유\)|유한회사)/, '').replace(/(?:주식회사|\(주\)|㈜|\(유\)|유한회사)$/, '').toLowerCase();

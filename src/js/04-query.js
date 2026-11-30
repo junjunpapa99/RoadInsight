@@ -60,7 +60,7 @@
     const byStatus = {
       "전체": base.filter(qSubMatch).length
     };
-    ["준공","시공중","설계중","발주예정","검토중"].forEach(function(k){
+    STATUS_ORDER.forEach(function(k){
       byStatus[k] = base.filter(function(s){ return qSubMatch(s) && s.status===k; }).length;
     });
     $("#qStatus").innerHTML = STATUSES.map(function(k){

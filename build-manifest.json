@@ -1,34 +1,50 @@
 {
   "formatVersion": 1,
   "programVersion": "2.2",
-  "dataVersion": "2.1",
+  "dataVersion": "2.17",
   "sourceSha256": "e4b128c68b6e6dfd86cdf64bb53c80c774c711074a2b5684337266ee6b991ce4",
   "counts": {
-    "sections": 424,
+    "sections": 431,
     "routes": 131,
     "companies": 356,
     "companyIds": 374,
-    "tenderPlans": 12
+    "tenderPlans": 14
   },
-  "dataJsonSha256": "425896780515c1956a0749a29846d3a4fd28736386907ac1a223665ec1954206",
-  "dataScriptSha256": "2bb2372bdeee55cf30395c8a382a0aee94fd651d6c4b7891aede8ca01bb306a9",
-  "appSha256": "d6ecbfaf84fe468ca764998caaff42ce1be2a819098145ea9fe5353fc2f4f203",
+  "dataJsonSha256": "1d50d5fc1fd9789b97f3241e8e939c01da78b4f189ce30539c4c4fe501608f50",
+  "dataScriptSha256": "d323aaeb2cb2bd5fc2a789be6375a243472cdbfea2ed47889213adbeace7ba4b",
+  "appSha256": "7d6d097222255482d1fd3d81bc0a1cadf4941a84d671564cb047ffe2b3cc0071",
   "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
   "initialDataScriptUnchanged": false,
   "initialAppUnchanged": false,
   "initialStylesUnchanged": true,
   "standaloneMatchesOriginal": false,
   "approvedDataUpdates": [
-    "approved-private-funding-20261130"
+    "approved-private-funding-20261130",
+    "ri-approval-148bf526-df6f-4b60-8142-5af1476b7027",
+    "ri-approval-1174cc99-3670-4bd4-8c58-4bb0b6db41fe",
+    "ri-approval-1cd5bdf0-5266-499b-a93e-4b8a9f1f147d",
+    "ri-approval-9135af44-aed2-4df0-a6e8-14b956ba4dfc",
+    "ri-approval-eada6006-3135-479e-ba87-d3d2fdbc53fa",
+    "ri-approval-6e879ba9-1870-4829-9e05-ab5d862766c5",
+    "ri-approval-799cff6e-b153-4b99-a232-b9aeb0921d51",
+    "ri-approval-38c90757-6d17-45a0-87d5-8e81bac40c51",
+    "ri-approval-193a02d6-5f32-4963-b782-65d15b9dd454",
+    "ri-approval-cf227784-990c-4090-b31b-9bc5798fb8f1",
+    "ri-approval-6281c928-3365-4962-8ba9-7ea5e88df58a",
+    "ri-approval-c4e56066-c1ca-477d-bc7a-9d366c336e27",
+    "ri-approval-a92a7c05-8f81-4a94-99b5-983112389a7f",
+    "ri-approval-4b00958d-eca0-403b-a7c1-bb985eb42dac",
+    "ri-approval-8decd553-bd5b-4591-ad41-1ad96b24b246",
+    "ri-approval-b162ab3b-a4f1-4dfd-8eae-a58f8bdaabb4"
   ],
   "modules": [
     {
       "path": "src/js/00-state.js",
-      "sha256": "62bf49b96baa7e66759dcc0ee7afcf5ee604729b9a76dd81f532b188e8e3064b"
+      "sha256": "0521f165c9a6366f0ce7d577536a56fe5b7da7e1df12139adb760755f36a41c2"
     },
     {
       "path": "src/js/01-render.js",
-      "sha256": "40d3ba7559b1cef7f8bf1be4600960678a7a9f48c37f4200f7b05c188ab113ce"
+      "sha256": "f85fc3ed95e574856e205d9a62a88b044985e1b6a819ed16b92c8be9fdc3ada1"
     },
     {
       "path": "src/js/02-detail-map.js",
@@ -40,7 +56,7 @@
     },
     {
       "path": "src/js/04-query.js",
-      "sha256": "54c0695c422fed5a748f91db1f000b77cbdd7b161e4c8ab78337afc57bc22c90"
+      "sha256": "064219f4733f2fe15c4db264e1ebb28035ba97f88edc8c7e6496d5fda7b0f72c"
     },
     {
       "path": "src/js/05-routes.js",
@@ -56,7 +72,7 @@
     },
     {
       "path": "src/js/08-map.js",
-      "sha256": "cc56979cf1635342b905f73fbf91216469e7d7297d203a414776d07c00a49828"
+      "sha256": "35d3c146cd4aa168bcff86afd9f325a9f459cd8ead010eb0b0ccbf447484987b"
     },
     {
       "path": "src/js/09-order.js",
@@ -116,7 +132,7 @@
     },
     {
       "path": "src/js/24-stats.js",
-      "sha256": "5190eb1ead6cb02e3d2a651f04ec6561994de9812a5c274743d889d32a8c03d0"
+      "sha256": "0bb0a883823a2b2a42b74a785c983423e125546270bbcc5a5d9a7cbbaaafbaf3"
     },
     {
       "path": "src/js/25-data-contract.js",

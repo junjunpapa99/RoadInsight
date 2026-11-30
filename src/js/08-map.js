@@ -1,5 +1,5 @@
   /* ================= v1.9 · 전국 도로사업 지도 ================= */
-  const MAP_STATUS = {"준공":"#16a34a","시공중":"#ea580c","설계중":"#2563eb","발주예정":"#7c3aed","검토중":"#64748b"};
+  const MAP_STATUS = {"준공":"#16a34a","시공중":"#ea580c","설계중":"#2563eb","발주예정":"#7c3aed","검토중":"#64748b","미확인":"#94a3b8"};
   const MAP = {type:"고속도로", route:"전체", sub:"전체", scale:"전체", region:"전체", status:"전체", sel:null,
                limit:60, noCoord:false, map:null, group:null, tiles:null, tileErr:0, layers:new Map()};
   function secHasCoord(s){ const c = coordOf(s); return !!(c.start || c.end); }
@@ -32,7 +32,7 @@
     return list;
   }
   function mapLegendHTML(){
-    const st = ["준공","시공중","설계중","발주예정","검토중"].map(function(k){
+    const st = STATUS_ORDER.slice().reverse().map(function(k){
       return '<span><i class="dot" style="background:'+MAP_STATUS[k]+'"></i>'+k+'</span>';
     }).join("");
     return '<div class="lg-row">'+st+'</div>'

@@ -11,11 +11,11 @@
   $("#topDate").textContent = ((DATA.meta && DATA.meta.baseDate)||"-").replace(/-/g,".") + " 기준";
 
   /* ================= v1.8 · 런타임 통계(내장 데이터 자동 계산) ================= */
-  const STATUS_ORDER = ["검토중","발주예정","설계중","시공중","준공"];
-  const STATUS_COLOR = {"검토중":"#94a3b8","발주예정":"#7c3aed","설계중":"#2563eb","시공중":"#d97706","준공":"#059669"};
+  const STATUS_ORDER = ["미확인","검토중","발주예정","설계중","시공중","준공"];
+  const STATUS_COLOR = {"미확인":"#64748b","검토중":"#94a3b8","발주예정":"#7c3aed","설계중":"#2563eb","시공중":"#d97706","준공":"#059669"};
   const ST = (function(){
     const byType = {"고속도로":0,"국도":0,"광역도로":0};
-    const byStatus = {"검토중":0,"발주예정":0,"설계중":0,"시공중":0,"준공":0};
+    const byStatus = Object.fromEntries(STATUS_ORDER.map(function(k){ return [k,0]; }));
     SEC.forEach(function(s){
       byType[s.type] = (byType[s.type]||0) + 1;
       if(byStatus[s.status] != null) byStatus[s.status]++;

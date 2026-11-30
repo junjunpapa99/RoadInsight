@@ -185,12 +185,22 @@ function prepare(root, queue, record, input, {now = new Date()} = {}) {
     opReplace(after,entityOps,['sections',index,'costs'],costs,bind);
   }
   for(const participant of input.participants||[])appendParticipant(after,entityOps,section,request,participant,{index});
+  if(input.preserveSourceRecord===true){
+    assert.ok(String(record.sourceId).startsWith('nara-'),'검증한 조달청 공개 필드만 원문 이력에 추가합니다.');
+    require('../collection/security.cjs').assertNoSecrets(JSON.stringify(record.raw||{}),[]);
+    const records=structuredClone(section.procurementRecords||[]);
+    assert.ok(!records.some(r=>r.sourceRowDigest===sourceRowDigest),'이미 보존한 조달청 원문입니다.');
+    records.push({sourceId:record.sourceId,rowRef:record.rowRef,sourceRowDigest,sourceQueueDigest:queueDigest,sourceUrl:request.sourceUrl,collectedAt:queue.generatedAt,
+      checkedAt:request.approvedDateKST,reviewApprovalId:request.approvalId,raw:structuredClone(record.raw)});
+    opReplace(after,entityOps,['sections',index,'procurementRecords'],records,bind);
+  }
   if(input.plan){
     const plan=input.plan;checkedText(plan.field,'발주 분야');checkedText(plan.stage,'발주 단계');
-    assert.ok(/^(?:19|20)\d{2}(?:-(?:0[1-9]|1[0-2]))?$/.test(plan.dateText),'발주 시기는 원문에서 확인한 연도 또는 연월까지만 입력하세요.');
+    assert.ok(plan.dateText===null||/^(?:19|20)\d{2}(?:-(?:0[1-9]|1[0-2]))?$/.test(plan.dateText),'발주 시기는 미확인 또는 원문에서 확인한 연도·연월까지만 입력하세요.');
     const planNo=plan.planNo||null;assert.ok(!planNo||!after.tenderPlans.some(p=>p.planNo===planNo),'이미 등록된 발주계획 번호입니다.');
-    const [year,month]=plan.dateText.split('-').map(Number);
-    append(after,entityOps,'tenderPlans',{id:id('plan'),secId:section.id,field:plan.field,fieldLabel:plan.field,stage:plan.stage,year,month:month||null,dateText:plan.dateText,dateKind:month?'month':'year',tentative:plan.tentative===true,agency:section.client,amountEok:null,amountKind:null,planNo,source:request.sourceUrl,sourceUrl:request.sourceUrl,reviewApprovalId:request.approvalId});
+    const [year,month]=plan.dateText===null?[null,null]:plan.dateText.split('-').map(Number);
+    const bid={};if(plan.bidNo!==undefined){assert.equal(plan.bidNo,record.raw?.bidNtceNo,'공고번호는 대조한 원문과 같아야 합니다.');assert.equal(plan.bidOrd,record.raw?.bidNtceOrd,'공고 차수는 원문대로 보존해야 합니다.');bid.bidNo=plan.bidNo;bid.bidOrd=plan.bidOrd;}
+    append(after,entityOps,'tenderPlans',{id:id('plan'),secId:section.id,field:plan.field,fieldLabel:plan.field,stage:plan.stage,year,month:month||null,dateText:plan.dateText,dateKind:year===null?'unknown':month?'month':'year',tentative:plan.tentative===true,agency:section.client,amountEok:null,amountKind:null,planNo,...bid,source:request.sourceUrl,sourceUrl:request.sourceUrl,reviewApprovalId:request.approvalId});
   }
   const sources=[...(section.sources||[])];if(!sources.some(s=>s.sourceRowDigest===sourceRowDigest))sources.push({label:'API 원문 대조·관리자 승인',url:request.sourceUrl,sourceRowDigest,sourceQueueDigest:queueDigest,reviewer:request.reviewer,checkedAt:request.approvedDateKST});
   opReplace(after,entityOps,['sections',index,'sources'],sources,bind);

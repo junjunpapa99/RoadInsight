@@ -13,11 +13,11 @@
   $("#topDate").textContent = ((DATA.meta && DATA.meta.baseDate)||"-").replace(/-/g,".") + " 기준";
 
   /* ================= v1.8 · 런타임 통계(내장 데이터 자동 계산) ================= */
-  const STATUS_ORDER = ["검토중","발주예정","설계중","시공중","준공"];
-  const STATUS_COLOR = {"검토중":"#94a3b8","발주예정":"#7c3aed","설계중":"#2563eb","시공중":"#d97706","준공":"#059669"};
+  const STATUS_ORDER = ["미확인","검토중","발주예정","설계중","시공중","준공"];
+  const STATUS_COLOR = {"미확인":"#64748b","검토중":"#94a3b8","발주예정":"#7c3aed","설계중":"#2563eb","시공중":"#d97706","준공":"#059669"};
   const ST = (function(){
     const byType = {"고속도로":0,"국도":0,"광역도로":0};
-    const byStatus = {"검토중":0,"발주예정":0,"설계중":0,"시공중":0,"준공":0};
+    const byStatus = Object.fromEntries(STATUS_ORDER.map(function(k){ return [k,0]; }));
     SEC.forEach(function(s){
       byType[s.type] = (byType[s.type]||0) + 1;
       if(byStatus[s.status] != null) byStatus[s.status]++;
@@ -75,7 +75,7 @@
   /* ---------- 공통 렌더 ---------- */
   const CHEONGS = ["서울청","원주청","대전청","익산청","부산청"];
   const AGENCYS = ["새만금청","행복청","LH","인천공항","한국공항","가덕도공단","새만금공사"];
-  const STATUSES = ["전체","준공","시공중","설계중","발주예정","검토중"];
+  const STATUSES = ["전체"].concat(STATUS_ORDER.slice().reverse());
   const CHEONG_COLORS = {
     "서울청":["#dbeafe","#1d4ed8"], "원주청":["#ccfbf1","#0f766e"], "대전청":["#ede9fe","#6d28d9"],
     "익산청":["#fef3c7","#b45309"], "부산청":["#ffe4e6","#be123c"], "기타":["#f3f4f6","#4b5563"]
@@ -893,7 +893,7 @@
     const byStatus = {
       "전체": base.filter(qSubMatch).length
     };
-    ["준공","시공중","설계중","발주예정","검토중"].forEach(function(k){
+    STATUS_ORDER.forEach(function(k){
       byStatus[k] = base.filter(function(s){ return qSubMatch(s) && s.status===k; }).length;
     });
     $("#qStatus").innerHTML = STATUSES.map(function(k){
@@ -1439,7 +1439,7 @@
   })();
 
   /* ================= v1.9 · 전국 도로사업 지도 ================= */
-  const MAP_STATUS = {"준공":"#16a34a","시공중":"#ea580c","설계중":"#2563eb","발주예정":"#7c3aed","검토중":"#64748b"};
+  const MAP_STATUS = {"준공":"#16a34a","시공중":"#ea580c","설계중":"#2563eb","발주예정":"#7c3aed","검토중":"#64748b","미확인":"#94a3b8"};
   const MAP = {type:"고속도로", route:"전체", sub:"전체", scale:"전체", region:"전체", status:"전체", sel:null,
                limit:60, noCoord:false, map:null, group:null, tiles:null, tileErr:0, layers:new Map()};
   function secHasCoord(s){ const c = coordOf(s); return !!(c.start || c.end); }
@@ -1472,7 +1472,7 @@
     return list;
   }
   function mapLegendHTML(){
-    const st = ["준공","시공중","설계중","발주예정","검토중"].map(function(k){
+    const st = STATUS_ORDER.slice().reverse().map(function(k){
       return '<span><i class="dot" style="background:'+MAP_STATUS[k]+'"></i>'+k+'</span>';
     }).join("");
     return '<div class="lg-row">'+st+'</div>'
@@ -4099,13 +4099,14 @@
     M.total = SEC.length;
     SEC.forEach(function(s){
       const k = s.client || s.agency || "발주기관 미확인";
-      if(!M.agMap.has(k)) M.agMap.set(k, {n:0, doneActual:0, donePlan:0, doneCheck:0, doneNoDate:0, busy:0, design:0, plan:0, review:0});
+      if(!M.agMap.has(k)) M.agMap.set(k, {n:0, doneActual:0, donePlan:0, doneCheck:0, doneNoDate:0, busy:0, design:0, plan:0, review:0, unknown:0});
       const e = M.agMap.get(k); e.n++;
       const b = statBucket(s); e[b]++;
       if(s.status === "시공중") e.busy++;
       else if(s.status === "설계중") e.design++;
       else if(s.status === "발주예정") e.plan++;
       else if(s.status === "검토중") e.review++;
+      else if(s.status === "미확인") e.unknown++;
     });
     function ye(y){ if(!M.yMap.has(y)) M.yMap.set(y, {byKind:{}}); return M.yMap.get(y); }
     PLAN_ROWS.forEach(function(x){
@@ -4189,10 +4190,10 @@
 
     const agRows = Array.from(M.agMap.entries()).sort(function(a,b){ return b[1].n - a[1].n; }).slice(0,15);
     h += '<div class="stat-h">발주기관별 사업 현황 (준공 구분 포함)</div>';
-    h += statTable(["발주기관","사업 수","실제 준공","준공예정","준공 확인 필요","일자 미확인","시공중","설계중","발주예정","검토중"],
+    h += statTable(["발주기관","사업 수","실제 준공","준공예정","준공 확인 필요","일자 미확인","시공중","설계중","발주예정","검토중","추진 상태 미확인"],
       agRows.map(function(x){
         const e = x[1];
-        return [x[0], e.n, e.doneActual, e.donePlan, e.doneCheck, e.doneNoDate, e.busy, e.design, e.plan, e.review];
+        return [x[0], e.n, e.doneActual, e.donePlan, e.doneCheck, e.doneNoDate, e.busy, e.design, e.plan, e.review, e.unknown];
       }));
     h += '<div class="stat-sub">발주기관은 원문 표기를 그대로 집계했습니다. 준공 관련 열은 상태 표기가 아니라 <b>준공일과 기준일 비교</b>로 나눴으며, 근거가 부족한 사업은 ‘준공 확인 필요’로 표시했습니다.</div>';
 
@@ -4269,7 +4270,7 @@
     push("요약","노선 총연장 합계", Math.round(M.totalRouteKm*10)/10, "km","연장 확인 노선");
     Array.from(M.agMap.entries()).sort(function(a,b){ return b[1].n-a[1].n; }).forEach(function(x){
       const e = x[1];
-      push("발주기관", x[0], e.n, "건", "실제 준공 "+e.doneActual+" · 준공예정 "+e.donePlan+" · 준공 확인 필요 "+e.doneCheck+" · 일자 미확인 "+e.doneNoDate+" · 시공중 "+e.busy+" · 설계중 "+e.design+" · 발주예정 "+e.plan+" · 검토중 "+e.review);
+      push("발주기관", x[0], e.n, "건", "실제 준공 "+e.doneActual+" · 준공예정 "+e.donePlan+" · 준공 확인 필요 "+e.doneCheck+" · 일자 미확인 "+e.doneNoDate+" · 시공중 "+e.busy+" · 설계중 "+e.design+" · 발주예정 "+e.plan+" · 검토중 "+e.review+" · 추진 상태 미확인 "+e.unknown);
     });
     Array.from(M.yMap.keys()).sort(function(a,b){ return a-b; }).forEach(function(y){
       const e = M.yMap.get(y);

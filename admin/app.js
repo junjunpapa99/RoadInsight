@@ -21,7 +21,8 @@ function renderRows(){
  const q=state.queues.find(q=>q.key===$('queue').value),term=$('search').value.trim().toLowerCase(),filter=$('status').value;
  const rows=(q?.records||[]).filter(r=>(filter==='all'||r.state===filter)&&(!term||[r.name,r.sourceId].join(' ').toLowerCase().includes(term)));
  $('rows').replaceChildren();for(const r of rows.slice(0,limit)){
-  const b=el('button',r.name||'사업명 미확인','row'+(selected?.rowRef===r.rowRef?' selected':''));b.type='button';b.append(el('small',r.sourceId+' · '+r.geoStatus+(r.sampleOnly?' · 전체 수집 아님':'')));b.addEventListener('click',guard(()=>selectRecord(q.key,r.rowRef)));$('rows').append(b);
+  const labels={pending:'검토 대기',approved:'승인·반영 완료','accepted-existing':'승인(기존값 유지)',duplicate:'중복 원문',deferred:'보류',rejected:'제외'};
+  const b=el('button',r.name||'사업명 미확인','row'+(selected?.rowRef===r.rowRef?' selected':''));b.type='button';b.append(el('small',(labels[r.state]||r.state)+' · '+r.sourceId+' · '+r.geoStatus+(r.sampleOnly?' · 전체 수집 아님':'')));if(r.reviewNote)b.append(el('small',r.reviewNote));b.addEventListener('click',guard(()=>selectRecord(q.key,r.rowRef)));$('rows').append(b);
  }
  if(!rows.length)$('rows').append(el('p',q?'해당 상태의 자료가 없습니다.':'GitHub 수집 자료 가져오기를 실행하세요.'));
  $('more').hidden=rows.length<=limit;
@@ -36,7 +37,7 @@ function renderFields(){
  for(const [key,name]of Object.entries(fieldNames)){
   const box=el('div'),label=el('label'),use=el('input');use.type='checkbox';use.id='use-'+key;label.className='check';label.append(use,document.createTextNode(name));
   const input=el(key==='status'?'select':'input');input.id='field-'+key;
-  if(key==='status'){option(input,'','상태 선택');['검토중','발주예정','설계중','시공중','준공'].forEach(s=>option(input,s,s));}
+  if(key==='status'){option(input,'','상태 선택');['검토중','발주예정','설계중','시공중','준공','미확인'].forEach(s=>option(input,s,s));}
   else {input.type=key==='km'?'number':'text';if(key==='km'){input.step='any';input.min='0';}}
   const v=current?current[key]:suggestion[key];input.value=v??'';
   if(!current&&['name','client','status'].includes(key))use.checked=true;
@@ -73,7 +74,7 @@ function input(){
  if($('newRouteOn').checked&&result.action==='register')result.newRoute={type:$('routeType').value,name:$('routeName').value,no:$('routeNo').value||null};
  if($('costField').value)result.cost={field:$('costField').value,kind:$('costKind').value,unit:$('costUnit').value,unitConfirmed:$('unitConfirmed').checked,zeroConfirmed:$('zeroConfirmed').checked};
  if($('participantOn').checked)result.participants.push(participant());
- if($('planOn').checked)result.plan={field:$('planField').value,stage:$('planStage').value,dateText:$('planDate').value,planNo:$('planNo').value||null,tentative:$('planTentative').checked};return result;
+ if($('planOn').checked)result.plan={field:$('planField').value,stage:$('planStage').value,dateText:$('planDate').value||null,planNo:$('planNo').value||null,tentative:$('planTentative').checked};return result;
 }
 function showPreview(p){
  packet=p;$('preview').hidden=false;$('diff').replaceChildren(el('p',(p.action==='rollback'?'되돌리기':p.action==='register'?'신규 등록':'기존 갱신')+' · 검토자 '+p.reviewer+' · '+p.reason),el('p','반영 후 건수: '+JSON.stringify(p.counts)));

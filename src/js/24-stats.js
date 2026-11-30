@@ -66,13 +66,14 @@
     M.total = SEC.length;
     SEC.forEach(function(s){
       const k = s.client || s.agency || "발주기관 미확인";
-      if(!M.agMap.has(k)) M.agMap.set(k, {n:0, doneActual:0, donePlan:0, doneCheck:0, doneNoDate:0, busy:0, design:0, plan:0, review:0});
+      if(!M.agMap.has(k)) M.agMap.set(k, {n:0, doneActual:0, donePlan:0, doneCheck:0, doneNoDate:0, busy:0, design:0, plan:0, review:0, unknown:0});
       const e = M.agMap.get(k); e.n++;
       const b = statBucket(s); e[b]++;
       if(s.status === "시공중") e.busy++;
       else if(s.status === "설계중") e.design++;
       else if(s.status === "발주예정") e.plan++;
       else if(s.status === "검토중") e.review++;
+      else if(s.status === "미확인") e.unknown++;
     });
     function ye(y){ if(!M.yMap.has(y)) M.yMap.set(y, {byKind:{}}); return M.yMap.get(y); }
     PLAN_ROWS.forEach(function(x){
@@ -156,10 +157,10 @@
 
     const agRows = Array.from(M.agMap.entries()).sort(function(a,b){ return b[1].n - a[1].n; }).slice(0,15);
     h += '<div class="stat-h">발주기관별 사업 현황 (준공 구분 포함)</div>';
-    h += statTable(["발주기관","사업 수","실제 준공","준공예정","준공 확인 필요","일자 미확인","시공중","설계중","발주예정","검토중"],
+    h += statTable(["발주기관","사업 수","실제 준공","준공예정","준공 확인 필요","일자 미확인","시공중","설계중","발주예정","검토중","추진 상태 미확인"],
       agRows.map(function(x){
         const e = x[1];
-        return [x[0], e.n, e.doneActual, e.donePlan, e.doneCheck, e.doneNoDate, e.busy, e.design, e.plan, e.review];
+        return [x[0], e.n, e.doneActual, e.donePlan, e.doneCheck, e.doneNoDate, e.busy, e.design, e.plan, e.review, e.unknown];
       }));
     h += '<div class="stat-sub">발주기관은 원문 표기를 그대로 집계했습니다. 준공 관련 열은 상태 표기가 아니라 <b>준공일과 기준일 비교</b>로 나눴으며, 근거가 부족한 사업은 ‘준공 확인 필요’로 표시했습니다.</div>';
 
@@ -236,7 +237,7 @@
     push("요약","노선 총연장 합계", Math.round(M.totalRouteKm*10)/10, "km","연장 확인 노선");
     Array.from(M.agMap.entries()).sort(function(a,b){ return b[1].n-a[1].n; }).forEach(function(x){
       const e = x[1];
-      push("발주기관", x[0], e.n, "건", "실제 준공 "+e.doneActual+" · 준공예정 "+e.donePlan+" · 준공 확인 필요 "+e.doneCheck+" · 일자 미확인 "+e.doneNoDate+" · 시공중 "+e.busy+" · 설계중 "+e.design+" · 발주예정 "+e.plan+" · 검토중 "+e.review);
+      push("발주기관", x[0], e.n, "건", "실제 준공 "+e.doneActual+" · 준공예정 "+e.donePlan+" · 준공 확인 필요 "+e.doneCheck+" · 일자 미확인 "+e.doneNoDate+" · 시공중 "+e.busy+" · 설계중 "+e.design+" · 발주예정 "+e.plan+" · 검토중 "+e.review+" · 추진 상태 미확인 "+e.unknown);
     });
     Array.from(M.yMap.keys()).sort(function(a,b){ return a-b; }).forEach(function(y){
       const e = M.yMap.get(y);

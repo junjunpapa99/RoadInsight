@@ -1,7 +1,7 @@
   /* ---------- 공통 렌더 ---------- */
   const CHEONGS = ["서울청","원주청","대전청","익산청","부산청"];
   const AGENCYS = ["새만금청","행복청","LH","인천공항","한국공항","가덕도공단","새만금공사"];
-  const STATUSES = ["전체","준공","시공중","설계중","발주예정","검토중"];
+  const STATUSES = ["전체"].concat(STATUS_ORDER.slice().reverse());
   const CHEONG_COLORS = {
     "서울청":["#dbeafe","#1d4ed8"], "원주청":["#ccfbf1","#0f766e"], "대전청":["#ede9fe","#6d28d9"],
     "익산청":["#fef3c7","#b45309"], "부산청":["#ffe4e6","#be123c"], "기타":["#f3f4f6","#4b5563"]

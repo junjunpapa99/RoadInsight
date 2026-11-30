@@ -101,5 +101,17 @@ function decision(root,queueKey,rowRef,status,note){
   const dir=path.join(directory(root),'decisions');fs.mkdirSync(dir,{recursive:true});const key=digest([queueKey,rowRef]);
   atomic(path.join(dir,key+'.json'),json({queueKey,rowRef,status,note:String(note||'').slice(0,2000),updatedAt:new Date().toISOString()}));
 }
-function decisions(root){const dir=path.join(directory(root),'decisions');return fs.existsSync(dir)?fs.readdirSync(dir).filter(x=>/^[a-f0-9]{64}\.json$/.test(x)).map(x=>readJson(path.join(dir,x))):[];}
-module.exports={directory,atomic,importQueue,queues,row,prepareDraft,applyDraft,receipts,recover,rollbackDraft,decision,decisions};
+function decisionBatch(root,items,{reviewer,authorization}={}){
+  assert.ok(typeof reviewer==='string'&&reviewer.trim()&&typeof authorization==='string'&&authorization.trim());safeJson(items);
+  assert.ok(Array.isArray(items)&&items.length<=100000);const available=new Map(queues(root).map(q=>{assert.equal(digest(q.queue),q.key,'원문 보관 파일이 변경되었습니다.');return [q.key,new Set(q.queue.records.map(r=>r.rowRef))];})),seen=new Set();
+  for(const r of items){const key=digest([r.queueKey,r.rowRef]);assert.ok(!seen.has(key),'같은 행의 검토 결정 중복');seen.add(key);assert.ok(available.get(r.queueKey)?.has(r.rowRef));assert.ok(['accepted-existing','duplicate','deferred','rejected','pending'].includes(r.status));assert.ok(typeof r.note==='string'&&r.note.trim());}
+  const current=snapshot(root),updatedAt=new Date().toISOString(),id='ri-batch-'+require('node:crypto').randomUUID();
+  atomic(path.join(directory(root),'decision-batches',id+'.json'),json({id,reviewer,authorization,baseDataSha256:current.dataSha256,updatedAt,items:items.map(r=>({...r,updatedAt,reviewer,batchId:id}))}));return {id,count:items.length,canonicalDataChanged:false};
+}
+function decisions(root){
+  const base=directory(root),batchDir=path.join(base,'decision-batches'),dir=path.join(base,'decisions');
+  const batch=fs.existsSync(batchDir)?fs.readdirSync(batchDir).filter(x=>/^ri-batch-[a-f0-9-]+\.json$/.test(x)).flatMap(x=>readJson(path.join(batchDir,x)).items):[];
+  const manual=fs.existsSync(dir)?fs.readdirSync(dir).filter(x=>/^[a-f0-9]{64}\.json$/.test(x)).map(x=>readJson(path.join(dir,x))):[];
+  const merged=new Map();for(const r of [...batch,...manual].sort((a,b)=>a.updatedAt.localeCompare(b.updatedAt)))merged.set(digest([r.queueKey,r.rowRef]),r);return [...merged.values()];
+}
+module.exports={directory,atomic,importQueue,queues,row,prepareDraft,applyDraft,receipts,recover,rollbackDraft,decision,decisionBatch,decisions};

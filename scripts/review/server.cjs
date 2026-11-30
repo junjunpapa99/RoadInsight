@@ -12,9 +12,11 @@ function createServer(root,{build=()=>cp.execFileSync(process.execPath,['scripts
   const {data,dataSha256,ledger}=engine.snapshot(root),decisions=store.decisions(root),active=new Set();
   for(const u of ledger.updates){if(u.kind==='review-apply')active.add(u.id);if(u.kind==='review-rollback')active.delete(u.reverts);}
   const approved=new Set(ledger.updates.filter(u=>active.has(u.id)).map(u=>u.review.sourceRowDigest));
+  const decisionByRow=new Map(decisions.map(d=>[engine.digest([d.queueKey,d.rowRef]),d]));
   const queues=store.queues(root).map(({key,queue,provenance})=>({key,generatedAt:queue.generatedAt,baseDataSha256:queue.baseDataSha256,provenance,
    records:queue.records.map(r=>({rowRef:r.rowRef,sourceId:r.sourceId,name:r.name,geoStatus:r.geoProposal?.status||'없음',sampleOnly:r.sampleOnly===true,
-    state:approved.has(engine.digest({sourceId:r.sourceId,raw:r.raw}))?'approved':decisions.find(d=>d.queueKey===key&&d.rowRef===r.rowRef)?.status||'pending'}))}));
+    reviewNote:decisionByRow.get(engine.digest([key,r.rowRef]))?.note||null,
+    state:approved.has(engine.digest({sourceId:r.sourceId,raw:r.raw}))?'approved':decisionByRow.get(engine.digest([key,r.rowRef]))?.status||'pending'}))}));
   return {dataSha256,dataVersion:data.meta.version,counts:Object.fromEntries(['sections','routes','companies','companyIds','tenderPlans'].map(k=>[k,Array.isArray(data[k])?data[k].length:Object.keys(data[k]).length])),queues,
    routes:data.routes.map(r=>({id:r.id,name:r.name,type:r.type,no:r.no})),companies:data.companies.map(c=>({cid:c.cid,name:c.name})),sections:data.sections.map(s=>({id:s.id,name:s.name,routeId:s.routeId,routeName:s.routeName,type:s.type})),receipts:store.receipts(root).map(r=>({...r,canRollback:ledger.updates.at(-1).id===r.id&&ledger.updates.at(-1).kind==='review-apply'}))};
  }

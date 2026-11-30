@@ -62,6 +62,28 @@ test('new route is explicitly approved and original identifiers remain an unchan
  for(const [k,key]of [['sections','id'],['routes','id'],['companies','cid'],['tenderPlans','id']])assert.deepEqual(d[k].slice(0,f.snap.data[k].length).map(x=>x[key]),f.snap.data[k].map(x=>x[key]));
  assert.deepEqual(Object.fromEntries(Object.keys(f.snap.data.companyIds).map(k=>[k,d.companyIds[k]])),f.snap.data.companyIds);
 });
+test('approved procurement keeps original notice order and unknown plan date without inventing a schedule',t=>{
+ const f=fixture(t),record={...f.record,sourceId:'nara-test-only',raw:{bidNtceNo:'TEST-ONLY-NOTICE',bidNtceOrd:'000',presmptPrce:'0',asignBdgtAmt:null}},queue={...f.queue,records:[record]};
+ const input={...f.input,preserveSourceRecord:true,plan:{field:'실시설계',stage:'입찰공고',dateText:null,bidNo:record.raw.bidNtceNo,bidOrd:record.raw.bidNtceOrd}};
+ const p=engine.prepare(f.dir,queue,record,input),s=p.after.sections.at(-1),plan=p.after.tenderPlans.at(-1);assert.deepEqual(s.procurementRecords[0].raw,record.raw);assert.equal(plan.year,null);assert.equal(plan.month,null);assert.equal(plan.dateKind,'unknown');assert.equal(plan.bidOrd,'000');assert.equal(plan.amountEok,null);assert.equal(s.costs.length,0);
+ assert.throws(()=>engine.prepare(f.dir,queue,record,{...input,plan:{...input.plan,bidOrd:'0'}}),/차수/);
+});
+test('batch review decisions retain proof and resolve duplicate or unchanged rows without modifying canonical data',t=>{
+ const f=fixture(t),result=store.decisionBatch(f.dir,[{queueKey:f.key,rowRef:f.record.rowRef,status:'accepted-existing',note:'TEST-ONLY 원문 대조·값 유지',proof:{sectionIds:[f.snap.data.sections[0].id]}}],{reviewer:'TEST-ONLY',authorization:'TEST-ONLY bulk review'});
+ assert.equal(result.count,1);assert.equal(store.decisions(f.dir)[0].status,'accepted-existing');assert.equal(engine.snapshot(f.dir).dataSha256,f.snap.dataSha256);
+ store.decision(f.dir,f.key,f.record.rowRef,'pending','TEST-ONLY 재검토');assert.equal(store.decisions(f.dir)[0].status,'pending');
+ const row={queueKey:f.key,rowRef:f.record.rowRef,status:'deferred',note:'TEST-ONLY'};
+ assert.throws(()=>store.decisionBatch(f.dir,[row,row],{reviewer:'TEST-ONLY',authorization:'TEST-ONLY'}),/중복/);
+});
+
+test('unknown project status remains unknown in approval, route counts and aggregate statistics',t=>{
+ const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,{...f.input,fields:{...f.input.fields,status:'미확인'}});
+ store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true});const d=engine.snapshot(f.dir).data,s=d.sections.at(-1);
+ assert.equal(s.status,'미확인');assert.equal(s.km,null);assert.equal(s.construction,null);assert.equal(d.stats.status['미확인'],(f.snap.data.stats.status['미확인']||0)+1);
+ assert.equal(d.routes.find(r=>r.id===s.routeId).counts['미확인'],(f.snap.data.routes.find(r=>r.id===s.routeId).counts['미확인']||0)+1);assert.deepEqual(d.sections.slice(0,f.snap.data.sections.length),f.snap.data.sections);
+ assert.equal(Object.values(d.stats.status).reduce((a,b)=>a+b,0),d.sections.length);
+ assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,fields:{...f.input.fields,status:'임의 상태'},rebaseConfirmed:true}),/상태/);
+});
 test('interrupted paired data write is recovered from byte backups',t=>{
  const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,f.input),folder=path.join(store.directory(f.dir),'transactions',p.id);fs.mkdirSync(folder,{recursive:true});
  const beforeData=fs.readFileSync(path.join(f.dir,'data/data.json')),beforeLedger=fs.readFileSync(path.join(f.dir,'data/approved-updates.json')),afterData=engine.json(p.after),afterLedger=engine.json(p.ledger);
