@@ -20,10 +20,13 @@ async function enrichReview(review,{baseline,state,client,at=review.generatedAt,
   const key=taskKey(record);record.sourceTaskFingerprint=key;
   if(known.has(key)||record.candidateSectionIds?.length){record.geoProposal={status:'existing-source-row',approved:false};stats.existing++;continue;}
   stats.newSourceCandidates++;
-  const evidence=endpointEvidence(record),scope=eligible(record),inputHash=sha(JSON.stringify([evidence,record.raw?.coords??null,expectedKm(record)]));
+  const evidence=endpointEvidence(record),scope=eligible(record),inputHash=sha(JSON.stringify([evidence,scope,record.raw?.coords??null,expectedKm(record)]));
   const old=state?.tasks?.[key];
-  if(old?.inputHash===inputHash&&old.proposal?.status==='ready-for-review'){
-   record.geoProposal=structuredClone(old.proposal);record.geoProposal.reused=true;stats.ready++;continue;
+  const reusable=new Set(['ready-for-review','needs-geocoding-review','coordinates-only','outside-scope','needs-endpoints-review','source-geometry-preserved','source-coordinates-invalid']);
+  if(old?.inputHash===inputHash&&reusable.has(old.proposal?.status)){
+   record.geoProposal=structuredClone(old.proposal);record.geoProposal.reused=true;
+   if(old.proposal.status==='ready-for-review')stats.ready++;else stats.partial++;
+   continue;
   }
   const proposal={status:'needs-endpoints-review',approved:false,createdAt:at,inputHash,endpointEvidence:evidence,coords:{start:null,end:null},path:null,pathKind:null,pathStyle:'dashed',actualAlignment:false,attribution:ATTRIBUTION};
   record.geoProposal=proposal;
