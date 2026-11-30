@@ -1,0 +1,14 @@
+{
+  "id": "cals-road",
+  "title": "건설CALS 도로 공사정보",
+  "documentation": "https://www.calspia.go.kr/io/openapi/gid/selectOpenApiSvcDtlView.do?apiSvcCd=CM_0000331",
+  "endpoint": "https://www.calspia.go.kr/io/openapi/cm/selectIoCmCwkStsList.do",
+  "secret": "CALS_API_KEY",
+  "publicFields": ["ornm", "cwkNm", "bzarNm", "mnBzArNm", "bzSumr", "rutNm", "cwkSctnNm", "cmnm", "sptAdr", "stwrDt", "ccwDt", "lastAmt"],
+  "fieldLabels": {
+    "ornm": "발주청", "cwkNm": "공사명", "bzarNm": "공사구분", "mnBzArNm": "주요사업지", "bzSumr": "사업개요", "rutNm": "노선명",
+    "cwkSctnNm": "공사위치", "cmnm": "시공사", "sptAdr": "현장주소", "stwrDt": "공사시작일", "ccwDt": "준공예정일", "lastAmt": "도급금액(단위 미확인)"
+  },
+  "checkedDateKST": "2026-11-30",
+  "notes": ["공식 명세에 금액 단위가 명시되지 않아 lastAmt를 원·억원으로 자동 환산하지 않음", "ccwDt는 준공예정일이며 실제 준공으로 판정하지 않음", "공식 응답에 안정적인 사업·공구 식별번호가 명시되지 않아 이름만으로 자동 병합하지 않음"]
+}

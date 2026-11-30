@@ -31,13 +31,13 @@ function pendingFromZip(bytes){
 async function sync(root,{fetcher=fetch,tokenProvider=credential}={}){
  const token=tokenProvider();
  async function api(route,redirect='error'){
-  assert.match(route,/^\/(?:workflows\/(?:collect\.yml|check-nara\.yml|collect-nara\.yml)\/runs\?[^#]*|runs\/\d+\/artifacts\?[^#]*|artifacts\/\d+\/zip)$/);
+  assert.match(route,/^\/(?:workflows\/(?:collect\.yml|check-nara\.yml|collect-nara\.yml|collect-cals\.yml)\/runs\?[^#]*|runs\/\d+\/artifacts\?[^#]*|artifacts\/\d+\/zip)$/);
   const response=await fetcher('https://api.github.com/repos/'+REPO+'/actions'+route,{redirect,signal:AbortSignal.timeout(30000),headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2026-03-10'}});
   if(!response.ok&&response.status!==302)throw Error('GitHub 수집 결과 조회 실패 (HTTP '+response.status+').');return response;
  }
  const imported=[];
- for(const [workflow,artifactName]of [['collect.yml','pending-review'],['collect-nara.yml','nara-full'],['check-nara.yml','nara-check']]){
-  let runs;try{runs=await(await api('/workflows/'+workflow+'/runs?branch=main&status=success&per_page=10')).json();}catch(e){if(workflow==='collect-nara.yml'&&e.message.includes('HTTP 404'))continue;throw e;}let chosen;
+ for(const [workflow,artifactName]of [['collect.yml','pending-review'],['collect-nara.yml','nara-full'],['check-nara.yml','nara-check'],['collect-cals.yml','cals-review']]){
+  let runs;try{runs=await(await api('/workflows/'+workflow+'/runs?branch=main&status=success&per_page=10')).json();}catch(e){if(['collect-nara.yml','collect-cals.yml'].includes(workflow)&&e.message.includes('HTTP 404'))continue;throw e;}let chosen;
   for(const run of runs.workflow_runs||[]){if(run.conclusion!=='success'||run.head_branch!=='main')continue;const list=await(await api('/runs/'+run.id+'/artifacts?per_page=100')).json();const name=artifactName+'-'+run.id+'-'+run.run_attempt;const artifact=list.artifacts?.find(a=>(a.name===artifactName||a.name===name)&&!a.expired);if(artifact){chosen={run,artifact};break;}}
   if(!chosen)continue;
   const {run,artifact}=chosen;assert.ok(artifact.size_in_bytes<=MAX);assert.match(artifact.digest||'',/^sha256:[a-f0-9]{64}$/,'GitHub 원본 해시 누락');

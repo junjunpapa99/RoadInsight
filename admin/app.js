@@ -57,7 +57,7 @@ function renderGeo(g){
  const d=el('details'),s=el('summary','위치 후보 근거'),pre=el('pre',JSON.stringify(g,null,2));d.append(s,pre);host.append(d);
 }
 async function selectRecord(queueKey,rowRef){
- invalidate();selected={queueKey,rowRef,...await api('/api/record?queue='+queueKey+'&row='+encodeURIComponent(rowRef))};record=selected.record;current=null;participants=[];renderParticipants();$('form').reset();$('editor').hidden=false;$('recordTitle').textContent=record.name||'사업명 미확인';$('recordMeta').textContent=record.sourceId+' · '+rowRef+(record.sampleOnly?' · 조달청 표본 자료(전체 목록 아님)':'');$('raw').textContent=JSON.stringify({metrics:record.metrics,raw:record.raw,notes:record.notes},null,2);
+ invalidate();selected={queueKey,rowRef,...await api('/api/record?queue='+queueKey+'&row='+encodeURIComponent(rowRef))};record=selected.record;current=null;participants=[];renderParticipants();$('form').reset();$('editor').hidden=false;$('recordTitle').textContent=record.name||'사업명 미확인';$('recordMeta').textContent=record.sourceId+' · '+rowRef+(record.sampleOnly?' · API 표본 자료(전체 목록 아님)':'');$('raw').textContent=JSON.stringify({metrics:record.metrics,raw:record.raw,notes:record.notes},null,2);
  $('action').value=record.candidateSectionIds?.length?'update':'register';$('sectionSearch').value='';sectionOptions();$('sectionId').value='';toggleAction();renderFields();renderGeo(record.geoProposal);
  const cost=$('costField');cost.replaceChildren();option(cost,'','반영하지 않음');Object.keys(record.raw||{}).forEach(field=>option(cost,field,field+(record.metrics?.[field]?' · '+record.metrics[field].unit:'')));
  $('acceptGeo').disabled=!['ready-for-review','coordinates-only'].includes(record.geoProposal?.status);renderRows();$('editor').scrollIntoView({block:'start'});

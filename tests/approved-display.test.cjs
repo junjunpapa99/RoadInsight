@@ -25,6 +25,7 @@ test('source collection timestamp uses Korea date and supplementary review never
  assert.match(api.evidenceBox(s),/2026-11-30 \(KST\)/);assert.match(api.evidenceBox(s),/발주단계 원문 기재/);
  s.evidence.checkedAt='2026-11-27';const html=api.evidenceBox(s);assert.match(html,/실제 확인일<\/span><b>2026-11-27/);assert.match(html,/추가 원문 확인일 · 2026-11-30/);assert.equal(s.evidence.checkedAt,'2026-11-27');
  const empty=api.evidenceBox({...s,evidence:{baseDate:'2026-11-27'},procurementRecords:[]});assert.match(empty,/실제 확인일<\/span><b>기록 없음/);
+ const cals={...s,procurementRecords:[],calsRecords:[{collectedAt:'2026-11-29T16:05:00Z',checkedAt:'2026-11-30'}]};assert.equal(api.sourceReviewDates(cals).collectedAt,'2026-11-30 (KST)');
 });
 test('procurement identifiers remain text; contract dates do not change the business status or create financial totals',()=>{
  const {s,api}=setup();s.procurementRecords=[{sourceId:'nara-contract-construction',raw:{cnstwkNm:'<img src=x onerror=alert(1)>',dcsnCntrctNo:'TEST-CONTRACT',cntrctCnclsDate:'2026-11-30',totCntrctAmt:'0'}}];

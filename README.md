@@ -25,6 +25,7 @@ npm run pages
 - 인증키는 GitHub **Settings → Secrets and variables → Actions → Secrets**에만 등록합니다.
 - `DATA_GO_KR_API_KEY`: 공공데이터포털 ODCloud 4개 데이터셋.
 - `EX_API_KEY`: 한국도로공사 공사현황 API.
+- `CALS_API_KEY`: 건설CALS 도로 공사정보. [수동 연결 시험·전체 수집과 검토 절차](docs/cals-api.md)
 - 웹 화면, 저장소 파일, `.env`, URL 예시, 로그에 실제 키를 입력하지 않습니다.
 
 수집은 **Secrets → Actions → 검토 대기 → 본인 컴퓨터의 관리자 검토·승인 → 게시 검증** 순서입니다. 수집기는 원본을 바꾸지 않습니다. `관리자 실행.cmd`로 자료 승인·환경설정·데이터 품질관리를 엽니다. 공개 조회 화면에서는 관리자 기능을 제공하지 않습니다. [관리자 운영 안내](docs/admin-review.md)와 [GitHub 운영 안내](docs/github-setup.md)를 참고하세요.

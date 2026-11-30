@@ -7,6 +7,7 @@ function fixture(t){
   for(const file of ['baseline/reference.json','baseline/road_history_viewer.before_split.html','data/data.json','data/approved-updates.json']){
     fs.mkdirSync(path.dirname(path.join(dir,file)),{recursive:true});fs.copyFileSync(path.join(root,file),path.join(dir,file));
   }
+  fs.mkdirSync(path.join(dir,'config'),{recursive:true});fs.copyFileSync(path.join(root,'config/cals-source.json'),path.join(dir,'config/cals-source.json'));
   t.after(()=>{assert.ok(path.dirname(dir)===os.tmpdir()&&path.basename(dir).startsWith('roadinsight-review-test-'));fs.rmSync(dir,{recursive:true});});
   const testName='TEST-ONLY 신규 구간 '+path.basename(dir),snap=engine.snapshot(dir),record={rowRef:'TEST-ONLY:0',sourceId:'TEST-ONLY',raw:{name:testName,amount:'0'},name:testName,metrics:{amount:{raw:'0',value:0,unit:'원',state:'zero-meaning-unconfirmed'}}};
   const queue={formatVersion:1,baseDataSha256:snap.dataSha256,generatedAt:'2026-11-30T00:00:00Z',records:[record]};
@@ -74,6 +75,12 @@ test('batch review decisions retain proof and resolve duplicate or unchanged row
  store.decision(f.dir,f.key,f.record.rowRef,'pending','TEST-ONLY 재검토');assert.equal(store.decisions(f.dir)[0].status,'pending');
  const row={queueKey:f.key,rowRef:f.record.rowRef,status:'deferred',note:'TEST-ONLY'};
  assert.throws(()=>store.decisionBatch(f.dir,[row,row],{reviewer:'TEST-ONLY',authorization:'TEST-ONLY'}),/중복/);
+});
+
+test('CALS approvals preserve public source fields and dates without turning a planned completion or unconfirmed amount into facts',t=>{
+ const f=fixture(t),record={...f.record,sourceId:'cals-road',raw:{cwkNm:f.record.name,ornm:'TEST-ONLY',ccwDt:'2030-12-31',lastAmt:'0'},metrics:{lastAmt:{raw:'0',value:0,unit:'단위 미확인',state:'zero-meaning-unconfirmed'}}},queue={...f.queue,records:[record]};
+ const p=engine.prepare(f.dir,queue,record,{...f.input,fields:{...f.input.fields,status:'미확인'}}),s=p.after.sections.at(-1);assert.deepEqual(s.calsRecords[0].raw,record.raw);assert.equal(s.calsRecords[0].collectedAt,queue.generatedAt);assert.equal(s.status,'미확인');assert.equal(s.construction,null);assert.equal(s.costs.length,0);
+ assert.throws(()=>engine.prepare(f.dir,queue,record,{...f.input,cost:{field:'lastAmt',kind:'도급액',unit:'원',unitConfirmed:true,zeroConfirmed:true}}),/단위/);
 });
 
 test('unknown project status remains unknown in approval, route counts and aggregate statistics',t=>{

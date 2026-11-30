@@ -39,7 +39,7 @@
     });
   }
   function sourceReviewDates(s){
-    const records = s.procurementRecords || [], ev = s.evidence || {};
+    const records = (s.procurementRecords || []).concat(s.calsRecords || []), ev = s.evidence || {};
     const latest = function(k){ return records.map(function(r){ return r[k]; }).filter(Boolean).sort().pop() || null; };
     const stamp = latest("collectedAt");
     let collected = stamp;

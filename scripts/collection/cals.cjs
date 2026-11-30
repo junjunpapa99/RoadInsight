@@ -1,0 +1,60 @@
+'use strict';
+const source=require('../../config/cals-source.json');
+const {sha,assertNoSecrets}=require('./security.cjs'),{quantity}=require('./review.cjs');
+const {requestGate}=require('./nara-full.cjs');
+const integer=x=>{if(!/^\d+$/.test(String(x))||!Number.isSafeInteger(Number(x)))throw Error('CALS_BODY_INVALID');return Number(x);};
+function readResponse(json,{page,perPage}){
+ const header=json?.header,body=json?.body,code=String(header?.resultCode??'');
+ if(!['0','3'].includes(code)){const e=Error('CALS_SERVICE_FAILED');e.providerCode=/^\d{1,2}$/.test(code)?code:null;throw e;}
+ if(!body||!Array.isArray(body.items))throw Error('CALS_BODY_INVALID');
+ const total=integer(body.totalCount);if(total>100000)throw Error('CALS_ROW_LIMIT');
+ if(integer(body.pageNo)!==page||integer(body.numOfRows)!==perPage)throw Error('PAGINATION_NOT_HONORED');
+ if(code==='3'&&(total!==0||body.items.length))throw Error('CALS_BODY_INVALID');
+ if(body.items.length>perPage||body.items.length>total)throw Error('CALS_BODY_INVALID');
+ return {providerCode:code,totalCount:total,rows:body.items};
+}
+async function requestPage(key,page,perPage,{fetcher=fetch,gate=requestGate({interval:750,limit:1003})}={}){
+ if(!Number.isInteger(page)||page<1||page>1000||!Number.isInteger(perPage)||perPage<1||perPage>100)throw Error('INVALID_PAGINATION');
+ await gate.next();
+ // The official service supports POST. The key is never put in a URL, report or log.
+ const body=new URLSearchParams({serviceKey:key,type:'json',pageNo:String(page),numOfRows:String(perPage),sortField:'cwkNm',sortOrder:'ASC'}).toString();
+ const r=await fetcher(source.endpoint,{method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body});
+ if(!r.ok)throw Error('API_HTTP_FAILED');if(Number(r.headers.get('content-length'))>5*1024*1024)throw Error('RESPONSE_TOO_LARGE');
+ let bytes=0;const chunks=[];for await(const chunk of r.body){bytes+=chunk.length;if(bytes>5*1024*1024)throw Error('RESPONSE_TOO_LARGE');chunks.push(chunk);}
+ const text=Buffer.concat(chunks).toString('utf8');assertNoSecrets(text,[key]);let json;try{json=JSON.parse(text);}catch{throw Error('API_NOT_JSON');}
+ const result=readResponse(json,{page,perPage});const rows=result.rows.map(row=>{
+  if(!row||Array.isArray(row)||typeof row!=='object'||!Object.hasOwn(row,'cwkNm')||!Object.hasOwn(row,'ornm'))throw Error('ROW_SCHEMA_CHANGED');
+  const out={};for(const k of source.publicFields)if(Object.hasOwn(row,k)){if(row[k]!==null&&!['string','number','boolean'].includes(typeof row[k]))throw Error('ROW_SCHEMA_CHANGED');out[k]=row[k];}return out;
+ });return {...result,rows,sha256:sha(JSON.stringify(rows))};
+}
+async function collectCals(key,{mode='full',fetcher=fetch,gate=requestGate({interval:750,limit:1003}),maxPages=1000}={}){
+ if(!['sample','full'].includes(mode))throw Error('INVALID_SOURCE_GROUP');
+ const probe=await requestPage(key,1,5,{fetcher,gate});if(probe.rows.length!==Math.min(5,probe.totalCount))throw Error('INCOMPLETE_PAGE');
+ if(mode==='sample')return {sourceId:source.id,documentation:source.documentation,mode,totalCount:probe.totalCount,rows:probe.rows,pages:[{page:1,rows:probe.rows.length,sha256:probe.sha256}],allPagesCollected:probe.rows.length===probe.totalCount,apiRequests:gate.count,firstPageRechecked:false,probeVerified:true};
+ const rows=[],pages=[],seen=new Set();let total,first;
+ for(let page=1;page<=maxPages;page++){
+  const batch=await requestPage(key,page,100,{fetcher,gate});if(total===undefined){total=batch.totalCount;first=batch.sha256;}
+  if(batch.totalCount!==total||probe.totalCount!==total)throw Error('TOTAL_CHANGED_DURING_COLLECTION');
+  if(batch.rows.length!==Math.min(100,Math.max(0,total-rows.length)))throw Error('INCOMPLETE_PAGE');
+  if(batch.rows.length&&seen.has(batch.sha256))throw Error('REPEATED_PAGE');seen.add(batch.sha256);rows.push(...batch.rows);pages.push({page,rows:batch.rows.length,sha256:batch.sha256});
+  if(rows.length===total){
+   if(page>1){const check=await requestPage(key,1,100,{fetcher,gate});if(check.totalCount!==total||check.sha256!==first)throw Error('CALS_SNAPSHOT_CHANGED');}
+   return {sourceId:source.id,documentation:source.documentation,mode,totalCount:total,rows,pages,allPagesCollected:true,apiRequests:gate.count,firstPageRechecked:page>1,probeVerified:true};
+  }
+ }throw Error('PAGE_LIMIT_EXCEEDED');
+}
+const norm=x=>String(x??'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+function createCalsReview(collection,data,dataHash,at){
+ const records=collection.rows.map((raw,index)=>{
+  const name=raw.cwkNm??null,candidates=data.sections.filter(s=>norm(name)&&[s.name,s.fullName,s.pd?.workName].some(n=>norm(n)===norm(name))).map(s=>s.id);
+  return {rowRef:source.id+':'+index+':'+sha(JSON.stringify(raw)).slice(0,16),sourceId:source.id,rowIndex:index,name,raw,status:'pending',action:'manual-review-required',candidateSectionIds:candidates,matchBasis:candidates.length?'name-only-unconfirmed':'unmatched',
+   metrics:{lastAmt:quantity(raw.lastAmt,'단위 미확인',true)},sampleOnly:collection.mode==='sample',collectionMode:'cals-'+collection.mode,
+   notes:[...source.notes,'신규 과업·기존 사업 갱신·중복 여부는 발주청·노선·공구와 함께 대조해 승인합니다.']};
+ });
+ return {formatVersion:1,generatedAt:at,mode:'cals-'+collection.mode,baseDataSha256:dataHash,canonicalDataChanged:false,autoApply:false,recordCount:records.length,coverage:{source:source.documentation,allPagesCollected:collection.allPagesCollected,totalCount:collection.totalCount,sampleOnly:collection.mode==='sample'},records};
+}
+function safeCalsError(error){
+ const allowed=new Set(['CALS_SERVICE_FAILED','CALS_BODY_INVALID','CALS_ROW_LIMIT','CALS_SNAPSHOT_CHANGED','SECRET_MISSING','SECRET_ENCODING','SECRET_IN_OUTPUT','CREDENTIAL_FIELD_IN_OUTPUT','API_HTTP_FAILED','API_NOT_JSON','RESPONSE_TOO_LARGE','ROW_SCHEMA_CHANGED','PAGINATION_NOT_HONORED','INCOMPLETE_PAGE','TOTAL_CHANGED_DURING_COLLECTION','REPEATED_PAGE','PAGE_LIMIT_EXCEEDED','NARA_REQUEST_LIMIT','BASE_DATA_CHANGED']);
+ return {error:allowed.has(error.message)?error.message:'CALS_COLLECTION_FAILED',...(error.message==='CALS_SERVICE_FAILED'?{providerCode:/^\d{1,2}$/.test(String(error.providerCode))?String(error.providerCode):null}:{})};
+}
+module.exports={source,readResponse,requestPage,collectCals,createCalsReview,safeCalsError};

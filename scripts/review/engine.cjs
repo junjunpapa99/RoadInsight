@@ -50,8 +50,8 @@ function append(data, operations, collection, value) {
 function appendLog(data,operations,collection,rows){operations.push({operation:'appendLog',path:[collection],beforeLength:data[collection].length,after:structuredClone(rows)});data[collection].push(...rows);}
 function suggestions(record) {
   const raw = record.raw || {};
-  const fields = {name:record.name || '',client:raw['발주청'] || raw.ntceInsttNm || raw.cntrctInsttNm || raw.orderInsttNm || '',
-    loc:raw['공사위치'] || raw['위치'] || raw['주요사업지'] || null};
+  const fields = {name:record.name || '',client:raw['발주청'] || raw.ornm || raw.ntceInsttNm || raw.cntrctInsttNm || raw.orderInsttNm || '',
+    loc:raw['공사위치'] || raw.cwkSctnNm || raw['위치'] || raw['주요사업지'] || null};
   if (record.sourceId === 'design') fields.status = '설계중';
   if (record.sourceId === 'ex' && raw.cmcnCstrClss === '시공') fields.status = '시공중';
   for (const metric of Object.values(record.metrics || {})) if (metric.unit === 'km' && metric.value !== null) fields.km = metric.value;
@@ -193,6 +193,15 @@ function prepare(root, queue, record, input, {now = new Date()} = {}) {
     records.push({sourceId:record.sourceId,rowRef:record.rowRef,sourceRowDigest,sourceQueueDigest:queueDigest,sourceUrl:request.sourceUrl,collectedAt:queue.generatedAt,
       checkedAt:request.approvedDateKST,reviewApprovalId:request.approvalId,raw:structuredClone(record.raw)});
     opReplace(after,entityOps,['sections',index,'procurementRecords'],records,bind);
+  }
+  if(record.sourceId==='cals-road'){
+    const {publicFields}=require('../../config/cals-source.json');
+    assert.ok(Object.keys(record.raw||{}).every(k=>publicFields.includes(k)),'공식 공개 필드가 아닌 CALS 항목은 저장하지 않습니다.');
+    require('../collection/security.cjs').assertNoSecrets(JSON.stringify(record.raw||{}),[]);
+    const records=structuredClone(section.calsRecords||[]);
+    assert.ok(!records.some(r=>r.sourceRowDigest===sourceRowDigest),'이미 보존한 CALS 원문입니다.');
+    records.push({sourceId:record.sourceId,rowRef:record.rowRef,sourceRowDigest,sourceQueueDigest:queueDigest,sourceUrl:request.sourceUrl,collectedAt:queue.generatedAt,checkedAt:request.approvedDateKST,reviewApprovalId:request.approvalId,raw:structuredClone(record.raw)});
+    opReplace(after,entityOps,['sections',index,'calsRecords'],records,bind);
   }
   if(input.plan){
     const plan=input.plan;checkedText(plan.field,'발주 분야');checkedText(plan.stage,'발주 단계');

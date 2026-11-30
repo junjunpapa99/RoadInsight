@@ -12,7 +12,7 @@
   },
   "dataJsonSha256": "1d50d5fc1fd9789b97f3241e8e939c01da78b4f189ce30539c4c4fe501608f50",
   "dataScriptSha256": "d323aaeb2cb2bd5fc2a789be6375a243472cdbfea2ed47889213adbeace7ba4b",
-  "appSha256": "ff9804fc7dc4ecbe30cce0b7ae567dd55d9b0956a1a4aa295cf8ba73587d0b2f",
+  "appSha256": "74cce8d77406de9d4d425443974422d6efc59d8bda5e44f96f92c314d5127cb0",
   "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
   "initialDataScriptUnchanged": false,
   "initialAppUnchanged": false,
@@ -104,7 +104,7 @@
     },
     {
       "path": "src/js/17-format-evidence.js",
-      "sha256": "02a236199181c8aca2784e5dfc39b0a83f4c163f0a22f4f0302182e8a33aa7ae"
+      "sha256": "48859eb56c54c2ebce0d6cdef43b7e3d2849e252b4953b131201d46701d20336"
     },
     {
       "path": "src/js/18-cost.js",

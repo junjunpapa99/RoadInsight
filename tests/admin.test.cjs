@@ -26,6 +26,14 @@ function zip(name,value){
  const central=Buffer.alloc(46);central.writeUInt32LE(0x02014b50);central.writeUInt32LE(c,16);central.writeUInt32LE(data.length,20);central.writeUInt32LE(data.length,24);central.writeUInt16LE(filename.length,28);
  const end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(1,8);end.writeUInt16LE(1,10);end.writeUInt32LE(central.length+filename.length,12);end.writeUInt32LE(local.length+filename.length+data.length,16);return Buffer.concat([local,filename,data,central,filename,end]);
 }
+
+test('CALS review artifact is imported through the same hash-verified administrator path without changing canonical data',async t=>{
+ const {sync}=require('../scripts/review/sync.cjs'),{sha}=require('../scripts/review/engine.cjs');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'roadinsight-cals-sync-'));t.after(()=>{assert.equal(path.dirname(dir),os.tmpdir());assert.ok(path.basename(dir).startsWith('roadinsight-cals-sync-'));fs.rmSync(dir,{recursive:true});});
+ const bytes=zip('pending-review.json',{formatVersion:1,mode:'cals-full',baseDataSha256:'a'.repeat(64),records:[{rowRef:'cals-road:TEST-ONLY',sourceId:'cals-road',raw:{cwkNm:'TEST-ONLY'}}]});
+ const fetcher=async(url,options)=>{url=new URL(url);if(url.hostname==='api.github.com'){assert.equal(options.headers.Authorization,'Bearer TEST-ONLY');if(url.pathname.includes('/workflows/'))return Response.json({workflow_runs:url.pathname.includes('collect-cals.yml')?[{id:2,run_attempt:1,head_branch:'main',conclusion:'success',head_sha:'TEST-ONLY'}]:[]});if(url.pathname.endsWith('/artifacts'))return Response.json({artifacts:[{id:4,name:'cals-review-2-1',digest:'sha256:'+sha(bytes),size_in_bytes:bytes.length}]});return new Response(null,{status:302,headers:{location:'https://test.blob.core.windows.net/cals.zip'}});}assert.equal(options.headers,undefined);return new Response(bytes);};
+ const result=await sync(dir,{fetcher,tokenProvider:()=> 'TEST-ONLY'});assert.equal(result.records,1);assert.equal(result.queues[0].workflow,'collect-cals.yml');assert.equal(result.canonicalDataChanged,false);assert.equal(fs.existsSync(path.join(dir,'data/data.json')),false);
+});
 test('artifact reader verifies CRC, forbids traversal, and requires exactly one pending file',()=>{
  const {pendingFromZip}=require('../scripts/review/sync.cjs'),queue={formatVersion:1,records:[]};assert.deepEqual(pendingFromZip(zip('2026/pending-review.json',queue)),queue);
  assert.throws(()=>pendingFromZip(zip('../pending-review.json',queue)),/경로/);assert.throws(()=>pendingFromZip(zip('other.json',queue)),/하나/);
