@@ -194,8 +194,8 @@ function prepare(root, queue, record, input, {now = new Date()} = {}) {
       checkedAt:request.approvedDateKST,reviewApprovalId:request.approvalId,raw:structuredClone(record.raw)});
     opReplace(after,entityOps,['sections',index,'procurementRecords'],records,bind);
   }
-  if(record.sourceId==='cals-road'){
-    const {publicFields}=require('../../config/cals-source.json');
+  if(['cals-road','cals-construction'].includes(record.sourceId)){
+    const {publicFields}=require(record.sourceId==='cals-road'?'../../config/cals-source.json':'../../config/cals-construction-source.json');
     assert.ok(Object.keys(record.raw||{}).every(k=>publicFields.includes(k)),'공식 공개 필드가 아닌 CALS 항목은 저장하지 않습니다.');
     require('../collection/security.cjs').assertNoSecrets(JSON.stringify(record.raw||{}),[]);
     const records=structuredClone(section.calsRecords||[]);

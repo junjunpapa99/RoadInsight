@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {source,readResponse,collectCals,requestPage,createCalsReview,safeCalsError}=require('../scripts/collection/cals.cjs');
+const {source,constructionSource,readResponse,collectCals,requestPage,createCalsReview,safeCalsError}=require('../scripts/collection/cals.cjs');
 const {requestGate}=require('../scripts/collection/nara-full.cjs'),{taskKey,endpointEvidence}=require('../scripts/collection/geo-task.cjs');
 const key='YOUR_TEST_CALS_KEY+/=',gate=()=>requestGate({interval:0});
 function fake(total,mutate=x=>x){return async (url,o)=>{assert.equal(url,source.endpoint);assert.ok(!url.includes(key));assert.equal(o.method,'POST');assert.equal(o.redirect,'error');const p=new URLSearchParams(o.body);assert.equal(p.get('serviceKey'),key);const n=Number(p.get('pageNo')),size=Number(p.get('numOfRows'));const items=Array.from({length:Math.max(0,Math.min(size,total-(n-1)*size))},(_,i)=>({ornm:'TEST-ONLY 발주청',cwkNm:'TEST-ONLY 국도13호선 '+((n-1)*size+i),rutNm:'국도13호선',lastAmt:'0',ccwDt:'2030-12-31',privatePhone:'PRIVATE-ONLY'}));return Response.json(mutate({header:{resultCode:'0'},body:{pageNo:n,numOfRows:size,totalCount:total,items}},n,size));};}
@@ -32,6 +32,16 @@ test('CALS review keeps original planned end date and unknown money unit without
 test('CALS location evidence and source identity use project, route and owner without treating site address as both endpoints',()=>{
  const r={sourceId:'cals-road',name:'TEST-ONLY',raw:{cwkNm:'TEST-ONLY',rutNm:'국도13호선',ornm:'TEST-ONLY 기관',cwkSctnNm:'경기 양평군 양서면~경기 양평군 옥천면'}};
  assert.equal(endpointEvidence(r).basis,'source-location-pair');assert.equal(taskKey(r),taskKey({...r,raw:{...r.raw,lastAmt:'99999',ccwDt:'2030-12-31'}}));assert.notEqual(taskKey(r),taskKey({...r,raw:{...r.raw,ornm:'다른 기관'}}));assert.equal(endpointEvidence({...r,raw:{sptAdr:'TEST-ONLY 현장주소'}}),null);
+});
+test('CALS construction list verifies completion filter, preserves separate source IDs and dates, and excludes river records from road review',async()=>{
+ const fetcher=async(url,o)=>{assert.equal(url,constructionSource.endpoint);const p=new URLSearchParams(o.body);return Response.json({header:{resultCode:'0'},body:{pageNo:Number(p.get('pageNo')),numOfRows:Number(p.get('numOfRows')),totalCount:1,items:[{cno:'00000042',sptNo:'TEST-SITE',cwkNm:'TEST-ONLY 국도13호선 공사',ornm:'TEST-ONLY',rutNm:'국도13호선',bzarNm:'도로',ccwYn:p.get('searchCcwYn'),ccwDt:null,ccwXpcDt:'2030-12-31',odofBrn:'PRIVATE-ONLY'}]}});};
+ for(const phase of ['0','1']){
+  const r=await collectCals(key,{service:constructionSource,phase,fetcher,gate:gate()}),review=createCalsReview(r,{sections:[{id:'TEST-EXISTING',name:'다른 표기',cals:{siteNo:'00000042'}}]},'a'.repeat(64),'2026-11-30');
+  assert.equal(r.phase,phase);assert.equal(r.rows[0].cno,'00000042');assert.equal(r.rows[0].sptNo,'TEST-SITE');assert.ok(!JSON.stringify(r).includes('PRIVATE-ONLY'));assert.deepEqual(review.records[0].candidateSectionIds,['TEST-EXISTING']);assert.equal(review.records[0].matchBasis,'source-number-candidate-unconfirmed');assert.equal(review.records[0].raw.ccwDt,null);assert.equal(review.records[0].raw.ccwXpcDt,'2030-12-31');assert.equal(review.records[0].status,'pending');
+  const river={...r,rows:[{...r.rows[0],bzarNm:'하천',rutNm:'TEST 하천',cwkNm:'TEST-ONLY 하천공사'}]};assert.equal(createCalsReview(river,{sections:[]},'a'.repeat(64),'2026-11-30').records.length,0);
+ }
+ await assert.rejects(()=>collectCals(key,{service:constructionSource,phase:'0',gate:gate(),fetcher:async(url,o)=>{const r=await fetcher(url,o),j=await r.json();j.body.items[0].ccwYn='1';return Response.json(j);}}),/FILTER_NOT_HONORED/);
+ await assert.rejects(()=>requestPage(key,1,5,{service:{...source,endpoint:'https://example.org'},gate:gate(),fetcher}),/ENDPOINT_NOT_ALLOWED/);
 });
 test('CALS workflow keeps secrets in collection only and has no schedule or data-write permission',()=>{
  const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..'),t=fs.readFileSync(path.join(root,'.github/workflows/collect-cals.yml'),'utf8');assert.ok(t.includes('secrets.CALS_API_KEY'));assert.ok(!/schedule:|contents: write|pull_request_target/.test(t));for(const m of t.matchAll(/uses:\s*(\S+)/g))assert.match(m[1],/@[a-f0-9]{40}$/);for(const f of ['validate.yml','deploy-pages.yml'])assert.ok(!fs.readFileSync(path.join(root,'.github/workflows',f),'utf8').includes('CALS_API_KEY'));

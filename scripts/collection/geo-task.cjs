@@ -8,6 +8,7 @@ function taskKey(record){
  if(id==='ex')parts=[r.routeName,r.sectionName,r.bizMgmtName];
  else if(id==='road')parts=[r['공사명'],r['노선명'],r['발주청']];
  else if(id==='cals-road')parts=[r.cwkNm,r.rutNm,r.ornm];
+ else if(id==='cals-construction')parts=[r.cno||r.cwkNm,r.sptNo,r.rutNm,r.ornm];
  else if(id==='design')parts=[r['구간명'],r['구분']];
  else if(id==='construction')parts=[r['구분'],r['구간'],r['공사기간']];
  else if(id==='ongoing')parts=[r['노선명']];
