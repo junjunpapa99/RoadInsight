@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+collection-output/
+_site/
+*.log
+tests/*-results.json
+tests/static-results.json
+.DS_Store

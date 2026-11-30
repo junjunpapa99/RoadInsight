@@ -1,0 +1,13 @@
+{
+  "name": "roadinsight",
+  "version": "2.2.0",
+  "private": true,
+  "description": "도로사업 이력 조회와 검토 기반 데이터 관리",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/verify.cjs && node tests/data-update.cjs && node tests/earth-unit.cjs && node --test tests/collection.test.cjs",
+    "collect": "node scripts/collect.cjs",
+    "pages": "node scripts/package-pages.cjs"
+  }
+}

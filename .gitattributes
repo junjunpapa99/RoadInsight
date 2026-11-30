@@ -1,0 +1,5 @@
+# Preserve byte hashes of the original baseline, data, CSS and recovered modules.
+* -text
+*.png binary
+*.jpg binary
+*.woff2 binary

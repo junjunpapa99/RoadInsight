@@ -1,0 +1,170 @@
+{
+  "formatVersion": 1,
+  "programVersion": "2.2",
+  "dataVersion": "2.1",
+  "sourceSha256": "e4b128c68b6e6dfd86cdf64bb53c80c774c711074a2b5684337266ee6b991ce4",
+  "counts": {
+    "sections": 424,
+    "routes": 131,
+    "companies": 356,
+    "companyIds": 374,
+    "tenderPlans": 12
+  },
+  "dataJsonSha256": "425896780515c1956a0749a29846d3a4fd28736386907ac1a223665ec1954206",
+  "dataScriptSha256": "2bb2372bdeee55cf30395c8a382a0aee94fd651d6c4b7891aede8ca01bb306a9",
+  "appSha256": "83322b0e64f5d6f0edb3cf2aa03cd294acd278af475dfb2388cf12f8312f755d",
+  "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
+  "initialDataScriptUnchanged": false,
+  "initialAppUnchanged": false,
+  "initialStylesUnchanged": true,
+  "standaloneMatchesOriginal": false,
+  "approvedDataUpdates": [
+    "approved-private-funding-20261130"
+  ],
+  "modules": [
+    {
+      "path": "src/js/00-state.js",
+      "sha256": "b77286af705cbb6d286304d1b263fbd82f39f33d5732b664b68c58f831eb9968"
+    },
+    {
+      "path": "src/js/01-render.js",
+      "sha256": "40d3ba7559b1cef7f8bf1be4600960678a7a9f48c37f4200f7b05c188ab113ce"
+    },
+    {
+      "path": "src/js/02-detail-map.js",
+      "sha256": "94b9127da4750758c8ea4ea46d84644650a5515a6084d72b03c22b0f23cb5b9b"
+    },
+    {
+      "path": "src/js/03-home-navigation.js",
+      "sha256": "07e31bddeed496f3649518f3e3d290582f4e082d346329c48c42b1f8a367aaf9"
+    },
+    {
+      "path": "src/js/04-query.js",
+      "sha256": "54c0695c422fed5a748f91db1f000b77cbdd7b161e4c8ab78337afc57bc22c90"
+    },
+    {
+      "path": "src/js/05-routes.js",
+      "sha256": "ebfbdb8a50a543f744504a6535b77cffa10b7f9f297f3cad8e79aadfb0f1f1b3"
+    },
+    {
+      "path": "src/js/06-company-index.js",
+      "sha256": "bca4217c80039c452c7b11e24b601738ff04b635bcba8ad7d857ebd12db6994f"
+    },
+    {
+      "path": "src/js/07-companies.js",
+      "sha256": "c1cac05eff415f55c8eb1ae5701d7a580563ef30fed934096a1abb8bf9383e01"
+    },
+    {
+      "path": "src/js/08-map.js",
+      "sha256": "cc56979cf1635342b905f73fbf91216469e7d7297d203a414776d07c00a49828"
+    },
+    {
+      "path": "src/js/09-order.js",
+      "sha256": "fae0f7a67cfb1e205a89ee42ad2ee136afe62aee652faa51c59a950fcaafe5fe"
+    },
+    {
+      "path": "src/js/10-settings.js",
+      "sha256": "398908fe5ab7c3b3931f3362c09ac89df560225c1587e8ec99df6130eaa5d463"
+    },
+    {
+      "path": "src/js/11-spec-ratio.js",
+      "sha256": "e2544d24ece14d1d9195dd524bb32d8f5fe21533186bb6adb445248287dddff9"
+    },
+    {
+      "path": "src/js/12-interest.js",
+      "sha256": "47764560a1de2e1197aea17b6e6cb900f2abf8d8ba44ffe79eaa66269a675c12"
+    },
+    {
+      "path": "src/js/13-similar-controls.js",
+      "sha256": "bd5184e78b65981de13a647abd4da33985dca7b96cff8c7ec1f9a8cf4e3eec0f"
+    },
+    {
+      "path": "src/js/14-order-detail.js",
+      "sha256": "ea1a2c18c3da082b2bf33beb6d8bedd2f066e9de0fb4320ba0595c3643d28824"
+    },
+    {
+      "path": "src/js/15-xlsx-core.js",
+      "sha256": "056429476bf31bbd41ba842a2ec38b4b0517332d7aa0dad8b6bfa40399df66b0"
+    },
+    {
+      "path": "src/js/16-bindings.js",
+      "sha256": "21218ffd1e217d7748594519325f953cade0c14e0b9290eb4e9dbc55404a22fb"
+    },
+    {
+      "path": "src/js/17-format-evidence.js",
+      "sha256": "e9474663347e7ae1bacc9465813cbaffc67a6f5a7efe128bc1b7073545d67b8d"
+    },
+    {
+      "path": "src/js/18-cost.js",
+      "sha256": "2cad9b7ccd5bd2383cafd73201f25f25991904463885abc0f2d4ba50908ee788"
+    },
+    {
+      "path": "src/js/19-spec.js",
+      "sha256": "bea2e165731e667b186abd41be841c13eb5825a8ce66af3a9910e0ad20c2bd64"
+    },
+    {
+      "path": "src/js/20-cost-detail.js",
+      "sha256": "c26bdef1bd5d23ebc144cc48c23b08f1e9dba10b405687d82c1ef975277690a8"
+    },
+    {
+      "path": "src/js/21-history.js",
+      "sha256": "d041db8b8fef647660222ff9a67646628ae8341197dc5011a01770d767def708"
+    },
+    {
+      "path": "src/js/22-unit-cost.js",
+      "sha256": "d1ba6d2dbaf06fb408d990d178092b8417b82e6fba6937f8d3327ed61e52bfd8"
+    },
+    {
+      "path": "src/js/23-similar.js",
+      "sha256": "b1fad9456a0754da42fc9c37174a31284cbea81d5d629fc5a6a9a45ff18c5028"
+    },
+    {
+      "path": "src/js/24-stats.js",
+      "sha256": "5190eb1ead6cb02e3d2a651f04ec6561994de9812a5c274743d889d32a8c03d0"
+    },
+    {
+      "path": "src/js/25-data-contract.js",
+      "sha256": "24221fc54b753ef03d3c07d189ff8b3c3f6eef26fbe410523d9bcc5d94bba2f1"
+    },
+    {
+      "path": "src/js/26-quality.js",
+      "sha256": "ddb477c2d75e3d292e4e6f4561cc66a0d62a6ee50b16ac8c9678c6f22e047882"
+    },
+    {
+      "path": "src/js/27-library.js",
+      "sha256": "7bed32a127dba1fbb8f1fc5b8cd91e1385b2c1645c0aeb3e129e6388818d3540"
+    },
+    {
+      "path": "src/js/28-report.js",
+      "sha256": "06c124bc0265d216237da1c2c1ec00ca396a594de86459df38ca7162b8b8e599"
+    },
+    {
+      "path": "src/js/29-export.js",
+      "sha256": "34e55de65ef68de9a149261de42432696b01b291942bda86f4d671a2b57ecff7"
+    },
+    {
+      "path": "src/js/30-interest-import.js",
+      "sha256": "05a9db510ed7ea0e7921b59420574d7e636bd2f6a6fc631034dabe69c47f6ca0"
+    },
+    {
+      "path": "src/js/31-init-api.js",
+      "sha256": "0240c1ac9d03a8e4100f17e2deea2abbced7d7cb22d2442c6a3f12fd4a874ccb"
+    },
+    {
+      "path": "src/js/32-start.js",
+      "sha256": "3316608d004187f5dc72ffde1d8086963945765a358afa10c4e7293576cb0440"
+    }
+  ],
+  "assets": [
+    "assets/logo.svg",
+    "assets/vendor/leaflet/leaflet.js",
+    "assets/vendor/leaflet/leaflet.css",
+    "assets/vendor/leaflet/leaflet.js.map",
+    "assets/vendor/leaflet/LICENSE",
+    "assets/vendor/leaflet/images/layers.png",
+    "assets/vendor/leaflet/images/layers-2x.png",
+    "assets/vendor/leaflet/images/marker-icon.png",
+    "assets/vendor/leaflet/images/marker-icon-2x.png",
+    "assets/vendor/leaflet/images/marker-shadow.png"
+  ]
+}

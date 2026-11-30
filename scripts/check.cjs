@@ -1,0 +1,5 @@
+const cp=require('node:child_process'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+for(const args of [['scripts/build.cjs'],['tests/verify.cjs'],['tests/data-update.cjs'],['tests/earth-unit.cjs'],['--test','tests/collection.test.cjs']]){
+  cp.execFileSync(process.execPath,args,{cwd:root,stdio:'inherit'});
+}

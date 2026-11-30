@@ -1,0 +1,319 @@
+{
+  "formatVersion": 1,
+  "baselineDataJsonSha256": "ac160ca7a439b8a457a91f1d83ad4443e5e6029b528bb7779a0a3050ee262140",
+  "updates": [
+    {
+      "id": "approved-private-funding-20261130",
+      "approvedDateKST": "2026-11-30",
+      "approval": "사용자: ㅇㅇ 그렇게 하자 — 직접 근거가 확인된 부산·대구 2개 구간 우선 반영",
+      "scope": {
+        "sectionIds": [
+          "ex-600-창원부산",
+          "ex-700-성서동대구"
+        ],
+        "unappliedSectionIds": [
+          "ex-27-전주서남원",
+          "ex-27-서남원동순천"
+        ],
+        "newProjectsApplied": 0
+      },
+      "evidence": {
+        "url": "https://www.nabo.go.kr/board/file/down.do?fid=33313418",
+        "publisher": "국회예산정책처",
+        "publishedAt": "2016-07",
+        "printedPages": [
+          73,
+          74
+        ],
+        "pdfPages": [
+          86,
+          87
+        ]
+      },
+      "operations": [
+        {
+          "path": [
+            "meta",
+            "version"
+          ],
+          "before": "2.0",
+          "after": "2.1"
+        },
+        {
+          "path": [
+            "meta",
+            "previousVersion"
+          ],
+          "before": "1.9",
+          "after": "2.0"
+        },
+        {
+          "path": [
+            "meta",
+            "updatedAt"
+          ],
+          "before": "2026-11-28",
+          "after": "2026-11-30"
+        },
+        {
+          "path": [
+            "meta",
+            "versionNote"
+          ],
+          "before": "2026-11-28 v2.0 — 유사 사업 비교·관심 사업·단위 사업비 분석·엑셀(XLSX) 다운로드 6종·사업 제원 조회를 추가하고 업체 실적의 참여 기록 중복 판정을 표준 식별값(companyId) 기준으로 바로잡았습니다. 원본 데이터 값은 변경하지 않았습니다.",
+          "after": "2026-11-30 데이터 v2.1 — 부산외곽순환·대구외곽순환 2개 구간의 재원 구분을 재정으로 정정하고 운영사 표기를 미확인으로 처리. 기존 값·근거는 changeLogs에 보존. 나머지 사업 및 원본 사업비·연장·기간·계약·좌표·ID 유지."
+        },
+        {
+          "path": [
+            "meta",
+            "dataVersion"
+          ],
+          "before": "2.0",
+          "after": "2.1"
+        },
+        {
+          "path": [
+            "meta",
+            "versionPolicy"
+          ],
+          "before": "프로그램 버전(v2.2)과 데이터 버전(meta.version 2.0)을 분리합니다. 데이터 값·수집일·확인일을 바꾸지 않은 화면·규격 개정은 프로그램 버전만 올립니다.",
+          "after": "프로그램 버전(v2.2), 규격 버전(2.2), 데이터 버전(meta.version 2.1)을 구분합니다. 데이터 변경은 데이터 버전과 반영일에 기록하고, 전체 검토일은 실제 전체 검토를 완료했을 때 갱신합니다."
+        },
+        {
+          "path": [
+            "sections",
+            400,
+            "sources"
+          ],
+          "before": [
+            {
+              "label": "한국도로공사 고속도로 건설공사(2026-07-29)",
+              "url": "https://data.ex.co.kr/portal/docu/docuList?datasetId=1"
+            }
+          ],
+          "after": [
+            {
+              "label": "한국도로공사 고속도로 건설공사(2026-07-29)",
+              "url": "https://data.ex.co.kr/portal/docu/docuList?datasetId=1"
+            },
+            {
+              "label": "국회예산정책처 2015회계연도 결산 분석(2016.7), 인쇄 73~74쪽 — 국고·한국도로공사 재원",
+              "url": "https://www.nabo.go.kr/board/file/down.do?fid=33313418",
+              "publishedAt": "2016-07",
+              "checkedAt": "2026-11-30",
+              "fields": [
+                "funding"
+              ]
+            }
+          ],
+          "sectionId": "ex-600-창원부산"
+        },
+        {
+          "path": [
+            "sections",
+            400,
+            "funding"
+          ],
+          "before": "민자",
+          "after": "재정",
+          "sectionId": "ex-600-창원부산"
+        },
+        {
+          "path": [
+            "sections",
+            400,
+            "operator"
+          ],
+          "before": "부산외곽순환고속도로(주)",
+          "after": null,
+          "sectionId": "ex-600-창원부산"
+        },
+        {
+          "path": [
+            "sections",
+            400,
+            "evidence",
+            "sourceCount"
+          ],
+          "before": 1,
+          "after": 2,
+          "sectionId": "ex-600-창원부산"
+        },
+        {
+          "path": [
+            "sections",
+            401,
+            "sources"
+          ],
+          "before": [
+            {
+              "label": "한국도로공사 고속도로 건설공사(2026-07-29)",
+              "url": "https://data.ex.co.kr/portal/docu/docuList?datasetId=1"
+            }
+          ],
+          "after": [
+            {
+              "label": "한국도로공사 고속도로 건설공사(2026-07-29)",
+              "url": "https://data.ex.co.kr/portal/docu/docuList?datasetId=1"
+            },
+            {
+              "label": "국회예산정책처 2015회계연도 결산 분석(2016.7), 인쇄 73~74쪽 — 국고·한국도로공사 재원",
+              "url": "https://www.nabo.go.kr/board/file/down.do?fid=33313418",
+              "publishedAt": "2016-07",
+              "checkedAt": "2026-11-30",
+              "fields": [
+                "funding"
+              ]
+            }
+          ],
+          "sectionId": "ex-700-성서동대구"
+        },
+        {
+          "path": [
+            "sections",
+            401,
+            "funding"
+          ],
+          "before": "민자",
+          "after": "재정",
+          "sectionId": "ex-700-성서동대구"
+        },
+        {
+          "path": [
+            "sections",
+            401,
+            "operator"
+          ],
+          "before": "대구외곽순환고속도로(주)",
+          "after": null,
+          "sectionId": "ex-700-성서동대구"
+        },
+        {
+          "path": [
+            "sections",
+            401,
+            "evidence",
+            "sourceCount"
+          ],
+          "before": 1,
+          "after": 2,
+          "sectionId": "ex-700-성서동대구"
+        },
+        {
+          "path": [
+            "stats",
+            "funding",
+            "재정"
+          ],
+          "before": 151,
+          "after": 153
+        },
+        {
+          "path": [
+            "stats",
+            "funding",
+            "민자"
+          ],
+          "before": 17,
+          "after": 15
+        },
+        {
+          "path": [
+            "schema",
+            "dataVersion"
+          ],
+          "before": "2.0",
+          "after": "2.1"
+        },
+        {
+          "path": [
+            "schema",
+            "versionNote"
+          ],
+          "before": "프로그램 버전(2.2)은 화면·집계 규격의 개정 번호이고, 규격 버전(schema.version 2.2)은 이 문서에 정의한 입수·식별자 규격의 개정 번호, 데이터 버전(DATA.meta.version 2.0)은 내장 데이터셋 자체의 버전입니다. 이번 개정은 코드·규격만 정리했고 데이터 값과 수집일·확인일은 바꾸지 않았으므로 meta.version은 2.0 그대로 둡니다. 데이터 값이 바뀌면 meta.version과 meta.updatedAt을, 규격만 바뀌면 schema.version과 프로그램 버전을 올립니다.",
+          "after": "프로그램·규격 버전은 2.2를 유지하며 현재 내장 데이터 버전은 DATA.meta.version을 따릅니다. 2026-11-30 데이터 2.1은 승인된 2개 구간의 재원 구분·운영사 정정과 그 근거·변경 기록만 반영했습니다. 기존 ID는 유지합니다."
+        },
+        {
+          "path": [
+            "changeLogs"
+          ],
+          "before": [],
+          "after": [
+            {
+              "id": "chg-20261130-600-funding",
+              "secId": "ex-600-창원부산",
+              "field": "재원 구분",
+              "before": "민자",
+              "after": "재정",
+              "checkedAt": "2026-11-30",
+              "source": "국회예산정책처 2015회계연도 결산 분석(2016.7), 인쇄 73~74쪽 — 국고·한국도로공사 재원",
+              "sourceUrl": "https://www.nabo.go.kr/board/file/down.do?fid=33313418",
+              "reason": "국고 및 한국도로공사 예산이 확인된 사업으로 재원 분류 정정. 비용·연장·기간은 기존 원문 값을 유지.",
+              "status": "원문 대조·사용자 승인 반영"
+            },
+            {
+              "id": "chg-20261130-600-operator",
+              "secId": "ex-600-창원부산",
+              "field": "운영사",
+              "before": "부산외곽순환고속도로(주)",
+              "after": null,
+              "checkedAt": "2026-11-30",
+              "source": "기존 표기의 사업 관련 근거 미확인",
+              "sourceUrl": null,
+              "reason": "기존 민간 법인명과 사업의 운영 관계를 확인하지 못해 미확인(null) 처리. 법인 존재 여부를 단정하거나 새 운영사를 추정하지 않음.",
+              "status": "미확인 값으로 정정·사용자 승인 반영"
+            },
+            {
+              "id": "chg-20261130-700-funding",
+              "secId": "ex-700-성서동대구",
+              "field": "재원 구분",
+              "before": "민자",
+              "after": "재정",
+              "checkedAt": "2026-11-30",
+              "source": "국회예산정책처 2015회계연도 결산 분석(2016.7), 인쇄 73~74쪽 — 국고·한국도로공사 재원",
+              "sourceUrl": "https://www.nabo.go.kr/board/file/down.do?fid=33313418",
+              "reason": "국고 및 한국도로공사 예산이 확인된 사업으로 재원 분류 정정. 비용·연장·기간은 기존 원문 값을 유지.",
+              "status": "원문 대조·사용자 승인 반영"
+            },
+            {
+              "id": "chg-20261130-700-operator",
+              "secId": "ex-700-성서동대구",
+              "field": "운영사",
+              "before": "대구외곽순환고속도로(주)",
+              "after": null,
+              "checkedAt": "2026-11-30",
+              "source": "기존 표기의 사업 관련 근거 미확인",
+              "sourceUrl": null,
+              "reason": "기존 민간 법인명과 사업의 운영 관계를 확인하지 못해 미확인(null) 처리. 법인 존재 여부를 단정하거나 새 운영사를 추정하지 않음.",
+              "status": "미확인 값으로 정정·사용자 승인 반영"
+            }
+          ]
+        },
+        {
+          "path": [
+            "versionInfo",
+            "dataVersion"
+          ],
+          "before": "2.0",
+          "after": "2.1"
+        },
+        {
+          "path": [
+            "versionInfo",
+            "updatedAt"
+          ],
+          "before": "2026-11-28",
+          "after": "2026-11-30"
+        },
+        {
+          "path": [
+            "versionInfo",
+            "note"
+          ],
+          "before": "프로그램 버전(v2.2)과 데이터 버전(meta.version 2.0)을 분리합니다. 데이터 값·수집일·확인일을 바꾸지 않은 화면·규격 개정은 프로그램 버전만 올립니다.",
+          "after": "프로그램 버전(v2.2), 규격 버전(2.2), 데이터 버전(meta.version 2.1)을 구분합니다. 데이터 변경은 데이터 버전과 반영일에 기록하고, 전체 검토일은 실제 전체 검토를 완료했을 때 갱신합니다."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# RoadInsight
+
+도로사업 이력·발주계획·업체 실적을 조회하는 정적 웹 애플리케이션입니다. PC와 모바일 화면을 지원합니다.
+
+## 실행과 검증
+
+Node.js 22 이상이 필요합니다. 별도 패키지 설치는 필요하지 않습니다.
+
+`npm`이 없는 환경에서는 `node scripts/check.cjs`로 빌드와 전체 검증을 실행하고 `node scripts/package-pages.cjs`로 배포 파일을 준비할 수 있습니다.
+
+```sh
+npm run build
+npm test
+npm run pages
+```
+
+로컬에서는 `index.html`을 열 수 있습니다. `_site`는 배포할 파일만 모은 결과물입니다. 다시 생성하려면 이전 `_site`를 직접 삭제합니다.
+
+## 데이터와 인증키
+
+- 승인된 원본은 `data/data.json`입니다. 빌드는 원본 기준본과 `data/approved-updates.json`의 승인된 변경만 허용합니다.
+- 현재 수록: 구간 424건, 노선 131개, 업체 356곳, 업체 식별값 374개, 발주계획 12건.
+- 인증키는 GitHub **Settings → Secrets and variables → Actions → Secrets**에만 등록합니다.
+- `DATA_GO_KR_API_KEY`: 공공데이터포털 ODCloud 4개 데이터셋.
+- `EX_API_KEY`: 한국도로공사 공사현황 API.
+- 웹 화면, 저장소 파일, `.env`, URL 예시, 로그에 실제 키를 입력하지 않습니다.
+
+수집은 **Secrets → Actions → 검토 대기 artifact** 순서입니다. 수집기에는 원본 데이터 변경·커밋·배포 기능이 없습니다. 검토 후 승인된 변경을 별도 코드 검토로 반영합니다. 자세한 설정과 승인 절차는 [GitHub 운영 안내](docs/github-setup.md)를 참고하세요.
+
+## 파일 구성
+
+| 경로 | 역할 |
+|---|---|
+| `src/`, `css/`, `assets/` | 화면 소스와 로고·지도 라이브러리 |
+| `data/` | 승인된 데이터와 정확한 변경 기록 |
+| `baseline/` | 보존 검증용 이전 기준본 |
+| `scripts/` | 빌드·보존 검증·수집·배포 파일 준비 |
+| `config/api-sources.json` | 시험한 공개 API 주소와 필드 정의 |
+| `tests/` | 데이터 보존·화면 코드·수집 안전성 검증 |
+| `.github/workflows/` | 검증, 수집, 수동 배포 작업 |
+| `collection-output/` | 수집 스냅샷과 검토 대기 자료; Git 제외 |
+| `_site/` | 승인된 웹 파일만 포함하는 배포 결과; Git 제외 |
+
+공개 저장소에서는 소스 코드와 승인된 내장 데이터가 공개됩니다. 검토 대기 artifact도 비밀 저장소로 취급하지 않습니다. 수집 자료의 출처별 이용조건을 확인한 뒤 공개 반영합니다.

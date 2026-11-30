@@ -1,0 +1,45 @@
+name: Collect API data for review
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Source group
+        type: choice
+        options: [all, odcloud, ex]
+        default: all
+  schedule:
+    - cron: '17 7 * * 1'
+      timezone: Asia/Seoul
+permissions:
+  contents: read
+concurrency:
+  group: roadinsight-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    # Turn on only after a successful full manual collection with registered keys.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || vars.ENABLE_SCHEDULED_COLLECTION == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm test
+      - name: Collect complete source snapshots
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          EX_API_KEY: ${{ secrets.EX_API_KEY }}
+          SOURCE_GROUP: ${{ inputs.source || 'all' }}
+        run: node scripts/collect.cjs "$SOURCE_GROUP"
+      - name: Store pending review only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pending-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: collection-output/
+          retention-days: 14
+          if-no-files-found: error
