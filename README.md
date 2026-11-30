@@ -2,6 +2,8 @@
 
 도로사업 이력·발주계획·업체 실적을 조회하는 정적 웹 애플리케이션입니다. PC와 모바일 화면을 지원합니다.
 
+**[RoadInsight 웹사이트 열기](https://junjunpapa99.github.io/RoadInsight/)** · [공개 배포 확인·운영 방법](docs/deployment.md)
+
 ## 실행과 검증
 
 Node.js 22 이상이 필요합니다. 별도 패키지 설치는 필요하지 않습니다.
