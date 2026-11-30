@@ -33,7 +33,7 @@ function prepareDraft(root,queueKey,rowRef,input){
 }
 function receipts(root){
   const dir=path.join(directory(root),'transactions');if(!fs.existsSync(dir))return [];
-  return fs.readdirSync(dir).filter(x=>/^ri-approval-[a-f0-9-]+$/.test(x)).map(x=>path.join(dir,x,'receipt.json')).filter(fs.existsSync).map(readJson).sort((a,b)=>b.appliedAt.localeCompare(a.appliedAt));
+  return fs.readdirSync(dir).filter(x=>/^ri-approval-[a-f0-9-]+$/.test(x)).map(x=>path.join(dir,x,'receipt.json')).filter(f=>fs.existsSync(f)&&readJson(path.join(path.dirname(f),'journal.json')).status==='committed').map(readJson).sort((a,b)=>b.appliedAt.localeCompare(a.appliedAt));
 }
 function recover(root,{build=()=>{}}={}){
   const lock=path.join(directory(root),'write.lock');
@@ -49,7 +49,7 @@ function recover(root,{build=()=>{}}={}){
     const journal=readJson(journalFile);if(journal.status!=='prepared')continue;
     const actual=snapshotBytes(root);const sameBefore=actual.dataHash===journal.beforeDataHash&&actual.ledgerHash===journal.beforeLedgerHash;
     const sameAfter=actual.dataHash===journal.afterDataHash&&actual.ledgerHash===journal.afterLedgerHash;
-    if(sameBefore){build();journal.status='rolled-back';atomic(journalFile,json(journal));results.push(name);continue;}
+    if(sameBefore){build();const receipt=path.join(folder,'receipt.json');if(fs.existsSync(receipt))fs.unlinkSync(receipt);journal.status='rolled-back';atomic(journalFile,json(journal));results.push(name);continue;}
     if(sameAfter&&fs.existsSync(path.join(folder,'receipt.json'))){snapshot(root);build();journal.status='committed';atomic(journalFile,json(journal));continue;}
     assert.ok([journal.beforeDataHash,journal.afterDataHash].includes(actual.dataHash)&&[journal.beforeLedgerHash,journal.afterLedgerHash].includes(actual.ledgerHash),'중단 후 외부 변경이 있어 자동 복구를 멈췄습니다.');
     atomic(path.join(root,'data/data.json'),fs.readFileSync(path.join(folder,'before-data.json')));

@@ -68,5 +68,6 @@ test('interrupted paired data write is recovered from byte backups',t=>{
  fs.writeFileSync(path.join(folder,'before-data.json'),beforeData);fs.writeFileSync(path.join(folder,'before-ledger.json'),beforeLedger);
  fs.writeFileSync(path.join(folder,'journal.json'),engine.json({status:'prepared',beforeDataHash:engine.sha(beforeData),beforeLedgerHash:engine.sha(beforeLedger),afterDataHash:engine.sha(afterData),afterLedgerHash:engine.sha(afterLedger)}));
  fs.writeFileSync(path.join(f.dir,'data/data.json'),afterData);assert.deepEqual(store.recover(f.dir),[p.id]);assert.equal(engine.snapshot(f.dir).dataSha256,f.snap.dataSha256);assert.equal(engine.snapshot(f.dir).ledgerSha256,f.snap.ledgerSha256);
+ const journal=JSON.parse(fs.readFileSync(path.join(folder,'journal.json')));journal.status='prepared';fs.writeFileSync(path.join(folder,'journal.json'),engine.json(journal));fs.writeFileSync(path.join(folder,'receipt.json'),engine.json({id:p.id,appliedAt:'2026-11-30'}));assert.equal(store.receipts(f.dir).length,0);store.recover(f.dir);assert.equal(fs.existsSync(path.join(folder,'receipt.json')),false);
 });
 module.exports={fixture};
