@@ -211,7 +211,7 @@
     ["설계기간", function(s){ return specOf(s).design; }],
     ["공사기간", function(s){ return specOf(s).build; }],
     ["지역", function(s){ return regionText(s) || s.region || null; }],
-    ["최종 확인일", function(s){ return (s.evidence && (s.evidence.checkedAt || s.evidence.baseDate)) || null; }]
+    ["최종 확인일", function(s){ return (s.evidence && s.evidence.checkedAt) || sourceReviewDates(s).checkedAt || null; }]
   ];
   function secRows(list, cols){
     cols = cols || SEC_COLS;

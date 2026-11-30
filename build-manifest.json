@@ -12,7 +12,7 @@
   },
   "dataJsonSha256": "1d50d5fc1fd9789b97f3241e8e939c01da78b4f189ce30539c4c4fe501608f50",
   "dataScriptSha256": "d323aaeb2cb2bd5fc2a789be6375a243472cdbfea2ed47889213adbeace7ba4b",
-  "appSha256": "7d6d097222255482d1fd3d81bc0a1cadf4941a84d671564cb047ffe2b3cc0071",
+  "appSha256": "ff9804fc7dc4ecbe30cce0b7ae567dd55d9b0956a1a4aa295cf8ba73587d0b2f",
   "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
   "initialDataScriptUnchanged": false,
   "initialAppUnchanged": false,
@@ -48,7 +48,7 @@
     },
     {
       "path": "src/js/02-detail-map.js",
-      "sha256": "94b9127da4750758c8ea4ea46d84644650a5515a6084d72b03c22b0f23cb5b9b"
+      "sha256": "bc08cf4e9407667881710ca96cce392a3274833cd6fbc8f37c41ecafcdfe11f5"
     },
     {
       "path": "src/js/03-home-navigation.js",
@@ -96,7 +96,7 @@
     },
     {
       "path": "src/js/15-xlsx-core.js",
-      "sha256": "056429476bf31bbd41ba842a2ec38b4b0517332d7aa0dad8b6bfa40399df66b0"
+      "sha256": "c9247d5e09e79858c81fb3783a88133a128bfe78112892f3cd624f102ca682f0"
     },
     {
       "path": "src/js/16-bindings.js",
@@ -104,7 +104,7 @@
     },
     {
       "path": "src/js/17-format-evidence.js",
-      "sha256": "e9474663347e7ae1bacc9465813cbaffc67a6f5a7efe128bc1b7073545d67b8d"
+      "sha256": "02a236199181c8aca2784e5dfc39b0a83f4c163f0a22f4f0302182e8a33aa7ae"
     },
     {
       "path": "src/js/18-cost.js",
@@ -144,7 +144,7 @@
     },
     {
       "path": "src/js/28-report.js",
-      "sha256": "06c124bc0265d216237da1c2c1ec00ca396a594de86459df38ca7162b8b8e599"
+      "sha256": "b5f3ac1aac9d01d51480a8b0e4f8068c7277f8f9e95c387d58d29f56efd8f8bd"
     },
     {
       "path": "src/js/29-export.js",

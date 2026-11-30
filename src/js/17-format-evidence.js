@@ -23,6 +23,31 @@
     if(/[\u0000-\u001f]/.test(s) === false && /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
     return safeUrl(s);
   }
+  function sectionPlans(s){
+    const canonical = (DATA.tenderPlans || []).filter(function(p){ return p.secId === s.id; });
+    return canonical.length ? canonical : (s.tenderPlans || []);
+  }
+  function procurementStages(s){
+    return (s.procurementRecords || []).map(function(r){
+      const raw = r.raw || {}, key = String(r.sourceId || "");
+      const contract = key.indexOf("nara-contract-") === 0;
+      const stage = contract ? "계약 원문" : key.indexOf("nara-bid-") === 0 ? "입찰공고" : "조달 원문";
+      const ref = contract ? (raw.dcsnCntrctNo || raw.untyCntrctNo) : raw.bidNtceNo;
+      return {stage:stage, name:raw.cnstwkNm || raw.cntrctNm || raw.bidNtceNm || s.name,
+        reference:ref ? (contract ? "계약번호 " : "공고번호 ")+ref+(!contract && raw.bidNtceOrd != null ? " · 차수 "+raw.bidNtceOrd : "") : "원문 번호 미확인",
+        date:contract ? raw.cntrctCnclsDate || raw.cntrctDate : raw.bidNtceDt};
+    });
+  }
+  function sourceReviewDates(s){
+    const records = s.procurementRecords || [], ev = s.evidence || {};
+    const latest = function(k){ return records.map(function(r){ return r[k]; }).filter(Boolean).sort().pop() || null; };
+    const stamp = latest("collectedAt");
+    let collected = stamp;
+    if(stamp && /^\d{4}-\d{2}-\d{2}T/.test(stamp) && Number.isFinite(Date.parse(stamp))){
+      collected = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(stamp))+" (KST)";
+    }
+    return {collectedAt:collected, checkedAt:ev.lastReviewedAt || latest("checkedAt")};
+  }
   function pad2(n){ return ("0"+n).slice(-2); }
   function toLL(v){
     if(!v) return null;

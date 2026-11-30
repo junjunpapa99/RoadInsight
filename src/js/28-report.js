@@ -153,7 +153,7 @@
     }
     /* 8 */
     h += '<h3 class="pr">8. 발주계획</h3>';
-    const plans = s.tenderPlans || [];
+    const plans = sectionPlans(s);
     if(!plans.length) h += '<div class="pr-note">등록된 발주계획이 없습니다.</div>';
     else {
       h += '<table><thead><tr><th style="width:18%">분야</th><th style="width:16%">단계</th><th style="width:18%">일정</th><th style="width:16%">금액</th><th>비고</th></tr></thead><tbody>';
@@ -163,14 +163,18 @@
       });
       h += '</tbody></table><div class="pr-note">· 발주 일정·금액은 발주기관 사정으로 바뀔 수 있습니다.</div>';
     }
+    const procurement = procurementStages(s);
+    if(procurement.length) h += '<table><thead><tr><th>원문 단계</th><th>식별번호</th><th>원문 일자</th></tr></thead><tbody>'+procurement.map(function(p){ return '<tr><td>'+esc(p.stage)+'</td><td>'+esc(p.reference)+'</td><td>'+esc(p.date || NA)+'</td></tr>'; }).join("")+'</tbody></table>';
     /* 9 */
+    const reviewed = sourceReviewDates(s);
     h += '<h3 class="pr">9. 자료 출처 및 확인일</h3>';
     h += '<table class="pr-kv"><tbody>'
       + kvRow("앱 데이터 기준일", esc(ST.baseDate))
-      + kvRow("자료 수집일", safe(ev.collectedAt))
-      + kvRow("확인일", safe(ev.checkedAt || ev.baseDate))
+      + kvRow("자료 수집일", safe(ev.collectedAt || reviewed.collectedAt))
+      + kvRow("확인일", safe(ev.checkedAt || reviewed.checkedAt))
       + kvRow("원본 기준일", safe(ev.asOf || ((ev.sourceDates||[])[0])))
       + '</tbody></table>';
+    if(ev.checkedAt && reviewed.checkedAt && ev.checkedAt !== reviewed.checkedAt) h += '<div class="pr-note">추가 원문 확인일 · '+esc(reviewed.checkedAt)+' (기존 제원 전체의 재확인일 아님)</div>';
     if((s.sources||[]).length){
       h += '<table><thead><tr><th style="width:42%">자료</th><th>주소</th></tr></thead><tbody>'
         + s.sources.slice(0,8).map(function(x){ return '<tr><td>'+esc(x.label)+'</td><td style="font-size:7.4pt;word-break:break-all">'+esc(x.url||NA)+'</td></tr>'; }).join("")

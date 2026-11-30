@@ -1533,7 +1533,7 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
   }
   function constructionBody(s){
     const c = s.construction;
-    if(!c) return '<div class="tl-sub na">시공 단계 공개자료 없음 (설계 단계 사업)</div>';
+    if(!c) return '<div class="tl-sub na">시공 단계 공개자료 없음'+(s.status === "설계중" ? ' (설계 단계 사업)' : '')+'</div>';
     let h = "";
     if(c.units && c.units.length){
       h += '<div class="tl-sub">공구별 시공사</div>';
@@ -1589,7 +1589,7 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
     return {kakao, naver};
   }
   function orderCard(s){
-    const plans = s.tenderPlans || [];
+    const plans = sectionPlans(s);
     if(!plans.length && s.status !== "발주예정") return "";
     let h = '<div class="order-card"><h4>📌 발주 정보</h4>';
     if(plans.length){
@@ -1821,9 +1821,10 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
   }
   function stageContractsBox(s){
     const cs = s.contracts||[];
+    const procurement = procurementStages(s);
     let h = '<div class="blk"><div class="bh"><b>진행 단계 · 계약/발주</b><span class="sub">사업 단계와 계약 단계 구분</span></div>';
     h += '<div class="stage-line"><span class="sl-k">사업 진행 단계</span>'+statusBadge(s.status)+'</div>';
-    h += '<div class="stage-line" style="margin-top:6px"><span class="sl-k">계약·발주 단계</span><span style="font-size:11px;color:#6b7280">'+esc(cs.length ? cs.length+"건" : "공개자료 없음")+'</span></div>';
+    h += '<div class="stage-line" style="margin-top:6px"><span class="sl-k">계약·발주 기록</span><span style="font-size:11px;color:#6b7280">'+esc(cs.length+procurement.length ? cs.length+procurement.length+"건" : "공개자료 없음")+'</span></div>';
     if(cs.length){
       cs.forEach(function(c){
         h += '<div class="ctr"><div class="cscope">'+esc(c.scope)+'</div><div class="cbody">'
@@ -1833,14 +1834,19 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
           + (c.note?'<span>'+esc(c.note)+'</span>':'')
           + '</div></div>';
       });
-    } else {
+    } else if(!procurement.length) {
       h += '<div class="mc-note" style="color:#6b7280">설계·시공 계약의 발주·입찰 단계가 공개자료에서 확인되지 않았습니다.</div>';
     }
+    procurement.forEach(function(p){
+      h += '<div class="ctr"><div class="cscope">'+esc(p.stage)+'</div><div class="cbody"><b>'+esc(p.name)+'</b><span class="cstage">'+esc(p.reference)+'</span>'
+        +(p.date?'<span>원문 일자 · '+esc(p.date)+'</span>':'')+'</div></div>';
+    });
     h += '<div class="mc-note">· 사업 진행 단계와 개별 설계·시공 계약의 발주·입찰 단계는 서로 다를 수 있습니다. 단계 표기는 출처 원문을 따랐습니다.</div></div>';
     return h;
   }
   function evidenceBox(s){
     const ev = s.evidence||{};
+    const reviewed = sourceReviewDates(s);
     const q = ev.quality||{};
     function qchip(label, v){
       const cls = (v==="원문 기재") ? "ok" : ((v&&v.indexOf("추정")>=0)||v==="발주계획(잠정 포함)" ? "est" : "no");
@@ -1849,13 +1855,14 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
     let h = '<div class="blk"><div class="bh"><b>자료 기준일 · 출처</b><span class="sub">확정/추정 구분</span></div>';
     h += '<div class="ev-grid">'
       + '<div class="ev-cell"><span>자료 원본 기준일</span><b>'+esc(ev.asOf || ((ev.sourceDates||[])[0]) || "개별 표기 없음")+'</b></div>'
-      + '<div class="ev-cell"><span>데이터 수집일</span><b>'+esc(ev.collectedAt || "기록 없음")+'</b></div>'
-      + '<div class="ev-cell"><span>실제 확인일</span><b>'+esc(ev.checkedAt || "기록 없음")+'</b></div>'
+      + '<div class="ev-cell"><span>데이터 수집일</span><b>'+esc(ev.collectedAt || reviewed.collectedAt || "기록 없음")+'</b></div>'
+      + '<div class="ev-cell"><span>실제 확인일</span><b>'+esc(ev.checkedAt || reviewed.checkedAt || "기록 없음")+'</b></div>'
       + '<div class="ev-cell"><span>앱 데이터 기준일</span><b>'+esc(ev.baseDate || ST.baseDate)+'</b></div>'
       + '<div class="ev-cell"><span>출처</span><b>'+((s.sources||[]).length||0)+'건</b></div>'
       + '<div class="ev-cell"><span>지역 근거</span><b>'+esc(s.regionDerived ? (s.regionBasis||"사업명")+" 기준" : (s.region ? "원문 표기" : "미확인"))+'</b></div>'
       + '</div>';
-    h += '<div class="qchips">'+qchip("사업비", q.cost)+qchip("공사기간", q.period)+qchip("참여업체", q.contractor)+qchip("발주단계", q.order)+'</div>';
+    if(ev.checkedAt && reviewed.checkedAt && ev.checkedAt !== reviewed.checkedAt) h += '<div class="mc-note">추가 원문 확인일 · '+esc(reviewed.checkedAt)+' (기존 제원 전체의 재확인일 아님)</div>';
+    h += '<div class="qchips">'+qchip("사업비", q.cost)+qchip("공사기간", q.period)+qchip("참여업체", q.contractor)+qchip("발주단계", procurementStages(s).length ? "원문 기재" : q.order)+'</div>';
     if(typeof datePrecisionHTML === "function") h += datePrecisionHTML(s);
     const regs = (s.regions && s.regions.search) || [];
     if(regs.length){
@@ -3987,7 +3994,7 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
     ["설계기간", function(s){ return specOf(s).design; }],
     ["공사기간", function(s){ return specOf(s).build; }],
     ["지역", function(s){ return regionText(s) || s.region || null; }],
-    ["최종 확인일", function(s){ return (s.evidence && (s.evidence.checkedAt || s.evidence.baseDate)) || null; }]
+    ["최종 확인일", function(s){ return (s.evidence && s.evidence.checkedAt) || sourceReviewDates(s).checkedAt || null; }]
   ];
   function secRows(list, cols){
     cols = cols || SEC_COLS;
@@ -4254,6 +4261,31 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
     const s = String(u).trim();
     if(/[\u0000-\u001f]/.test(s) === false && /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
     return safeUrl(s);
+  }
+  function sectionPlans(s){
+    const canonical = (DATA.tenderPlans || []).filter(function(p){ return p.secId === s.id; });
+    return canonical.length ? canonical : (s.tenderPlans || []);
+  }
+  function procurementStages(s){
+    return (s.procurementRecords || []).map(function(r){
+      const raw = r.raw || {}, key = String(r.sourceId || "");
+      const contract = key.indexOf("nara-contract-") === 0;
+      const stage = contract ? "계약 원문" : key.indexOf("nara-bid-") === 0 ? "입찰공고" : "조달 원문";
+      const ref = contract ? (raw.dcsnCntrctNo || raw.untyCntrctNo) : raw.bidNtceNo;
+      return {stage:stage, name:raw.cnstwkNm || raw.cntrctNm || raw.bidNtceNm || s.name,
+        reference:ref ? (contract ? "계약번호 " : "공고번호 ")+ref+(!contract && raw.bidNtceOrd != null ? " · 차수 "+raw.bidNtceOrd : "") : "원문 번호 미확인",
+        date:contract ? raw.cntrctCnclsDate || raw.cntrctDate : raw.bidNtceDt};
+    });
+  }
+  function sourceReviewDates(s){
+    const records = s.procurementRecords || [], ev = s.evidence || {};
+    const latest = function(k){ return records.map(function(r){ return r[k]; }).filter(Boolean).sort().pop() || null; };
+    const stamp = latest("collectedAt");
+    let collected = stamp;
+    if(stamp && /^\d{4}-\d{2}-\d{2}T/.test(stamp) && Number.isFinite(Date.parse(stamp))){
+      collected = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(stamp))+" (KST)";
+    }
+    return {collectedAt:collected, checkedAt:ev.lastReviewedAt || latest("checkedAt")};
   }
   function pad2(n){ return ("0"+n).slice(-2); }
   function toLL(v){
@@ -5916,7 +5948,7 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
     }
     /* 8 */
     h += '<h3 class="pr">8. 발주계획</h3>';
-    const plans = s.tenderPlans || [];
+    const plans = sectionPlans(s);
     if(!plans.length) h += '<div class="pr-note">등록된 발주계획이 없습니다.</div>';
     else {
       h += '<table><thead><tr><th style="width:18%">분야</th><th style="width:16%">단계</th><th style="width:18%">일정</th><th style="width:16%">금액</th><th>비고</th></tr></thead><tbody>';
@@ -5926,14 +5958,18 @@ const DATA = {"meta":{"baseDate":"2026-11-27","title":"고속도로·국도 설�
       });
       h += '</tbody></table><div class="pr-note">· 발주 일정·금액은 발주기관 사정으로 바뀔 수 있습니다.</div>';
     }
+    const procurement = procurementStages(s);
+    if(procurement.length) h += '<table><thead><tr><th>원문 단계</th><th>식별번호</th><th>원문 일자</th></tr></thead><tbody>'+procurement.map(function(p){ return '<tr><td>'+esc(p.stage)+'</td><td>'+esc(p.reference)+'</td><td>'+esc(p.date || NA)+'</td></tr>'; }).join("")+'</tbody></table>';
     /* 9 */
+    const reviewed = sourceReviewDates(s);
     h += '<h3 class="pr">9. 자료 출처 및 확인일</h3>';
     h += '<table class="pr-kv"><tbody>'
       + kvRow("앱 데이터 기준일", esc(ST.baseDate))
-      + kvRow("자료 수집일", safe(ev.collectedAt))
-      + kvRow("확인일", safe(ev.checkedAt || ev.baseDate))
+      + kvRow("자료 수집일", safe(ev.collectedAt || reviewed.collectedAt))
+      + kvRow("확인일", safe(ev.checkedAt || reviewed.checkedAt))
       + kvRow("원본 기준일", safe(ev.asOf || ((ev.sourceDates||[])[0])))
       + '</tbody></table>';
+    if(ev.checkedAt && reviewed.checkedAt && ev.checkedAt !== reviewed.checkedAt) h += '<div class="pr-note">추가 원문 확인일 · '+esc(reviewed.checkedAt)+' (기존 제원 전체의 재확인일 아님)</div>';
     if((s.sources||[]).length){
       h += '<table><thead><tr><th style="width:42%">자료</th><th>주소</th></tr></thead><tbody>'
         + s.sources.slice(0,8).map(function(x){ return '<tr><td>'+esc(x.label)+'</td><td style="font-size:7.4pt;word-break:break-all">'+esc(x.url||NA)+'</td></tr>'; }).join("")

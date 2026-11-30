@@ -18,7 +18,7 @@
   }
   function constructionBody(s){
     const c = s.construction;
-    if(!c) return '<div class="tl-sub na">시공 단계 공개자료 없음 (설계 단계 사업)</div>';
+    if(!c) return '<div class="tl-sub na">시공 단계 공개자료 없음'+(s.status === "설계중" ? ' (설계 단계 사업)' : '')+'</div>';
     let h = "";
     if(c.units && c.units.length){
       h += '<div class="tl-sub">공구별 시공사</div>';
@@ -74,7 +74,7 @@
     return {kakao, naver};
   }
   function orderCard(s){
-    const plans = s.tenderPlans || [];
+    const plans = sectionPlans(s);
     if(!plans.length && s.status !== "발주예정") return "";
     let h = '<div class="order-card"><h4>📌 발주 정보</h4>';
     if(plans.length){
@@ -306,9 +306,10 @@
   }
   function stageContractsBox(s){
     const cs = s.contracts||[];
+    const procurement = procurementStages(s);
     let h = '<div class="blk"><div class="bh"><b>진행 단계 · 계약/발주</b><span class="sub">사업 단계와 계약 단계 구분</span></div>';
     h += '<div class="stage-line"><span class="sl-k">사업 진행 단계</span>'+statusBadge(s.status)+'</div>';
-    h += '<div class="stage-line" style="margin-top:6px"><span class="sl-k">계약·발주 단계</span><span style="font-size:11px;color:#6b7280">'+esc(cs.length ? cs.length+"건" : "공개자료 없음")+'</span></div>';
+    h += '<div class="stage-line" style="margin-top:6px"><span class="sl-k">계약·발주 기록</span><span style="font-size:11px;color:#6b7280">'+esc(cs.length+procurement.length ? cs.length+procurement.length+"건" : "공개자료 없음")+'</span></div>';
     if(cs.length){
       cs.forEach(function(c){
         h += '<div class="ctr"><div class="cscope">'+esc(c.scope)+'</div><div class="cbody">'
@@ -318,14 +319,19 @@
           + (c.note?'<span>'+esc(c.note)+'</span>':'')
           + '</div></div>';
       });
-    } else {
+    } else if(!procurement.length) {
       h += '<div class="mc-note" style="color:#6b7280">설계·시공 계약의 발주·입찰 단계가 공개자료에서 확인되지 않았습니다.</div>';
     }
+    procurement.forEach(function(p){
+      h += '<div class="ctr"><div class="cscope">'+esc(p.stage)+'</div><div class="cbody"><b>'+esc(p.name)+'</b><span class="cstage">'+esc(p.reference)+'</span>'
+        +(p.date?'<span>원문 일자 · '+esc(p.date)+'</span>':'')+'</div></div>';
+    });
     h += '<div class="mc-note">· 사업 진행 단계와 개별 설계·시공 계약의 발주·입찰 단계는 서로 다를 수 있습니다. 단계 표기는 출처 원문을 따랐습니다.</div></div>';
     return h;
   }
   function evidenceBox(s){
     const ev = s.evidence||{};
+    const reviewed = sourceReviewDates(s);
     const q = ev.quality||{};
     function qchip(label, v){
       const cls = (v==="원문 기재") ? "ok" : ((v&&v.indexOf("추정")>=0)||v==="발주계획(잠정 포함)" ? "est" : "no");
@@ -334,13 +340,14 @@
     let h = '<div class="blk"><div class="bh"><b>자료 기준일 · 출처</b><span class="sub">확정/추정 구분</span></div>';
     h += '<div class="ev-grid">'
       + '<div class="ev-cell"><span>자료 원본 기준일</span><b>'+esc(ev.asOf || ((ev.sourceDates||[])[0]) || "개별 표기 없음")+'</b></div>'
-      + '<div class="ev-cell"><span>데이터 수집일</span><b>'+esc(ev.collectedAt || "기록 없음")+'</b></div>'
-      + '<div class="ev-cell"><span>실제 확인일</span><b>'+esc(ev.checkedAt || "기록 없음")+'</b></div>'
+      + '<div class="ev-cell"><span>데이터 수집일</span><b>'+esc(ev.collectedAt || reviewed.collectedAt || "기록 없음")+'</b></div>'
+      + '<div class="ev-cell"><span>실제 확인일</span><b>'+esc(ev.checkedAt || reviewed.checkedAt || "기록 없음")+'</b></div>'
       + '<div class="ev-cell"><span>앱 데이터 기준일</span><b>'+esc(ev.baseDate || ST.baseDate)+'</b></div>'
       + '<div class="ev-cell"><span>출처</span><b>'+((s.sources||[]).length||0)+'건</b></div>'
       + '<div class="ev-cell"><span>지역 근거</span><b>'+esc(s.regionDerived ? (s.regionBasis||"사업명")+" 기준" : (s.region ? "원문 표기" : "미확인"))+'</b></div>'
       + '</div>';
-    h += '<div class="qchips">'+qchip("사업비", q.cost)+qchip("공사기간", q.period)+qchip("참여업체", q.contractor)+qchip("발주단계", q.order)+'</div>';
+    if(ev.checkedAt && reviewed.checkedAt && ev.checkedAt !== reviewed.checkedAt) h += '<div class="mc-note">추가 원문 확인일 · '+esc(reviewed.checkedAt)+' (기존 제원 전체의 재확인일 아님)</div>';
+    h += '<div class="qchips">'+qchip("사업비", q.cost)+qchip("공사기간", q.period)+qchip("참여업체", q.contractor)+qchip("발주단계", procurementStages(s).length ? "원문 기재" : q.order)+'</div>';
     if(typeof datePrecisionHTML === "function") h += datePrecisionHTML(s);
     const regs = (s.regions && s.regions.search) || [];
     if(regs.length){
