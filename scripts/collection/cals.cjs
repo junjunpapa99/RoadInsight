@@ -4,14 +4,20 @@ const {sha,assertNoSecrets}=require('./security.cjs'),{quantity}=require('./revi
 const {requestGate}=require('./nara-full.cjs');
 const integer=x=>{if(!/^\d+$/.test(String(x))||!Number.isSafeInteger(Number(x)))throw Error('CALS_BODY_INVALID');return Number(x);};
 function readResponse(json,{page,perPage}){
- const header=json?.header,body=json?.body,code=String(header?.resultCode??'');
- if(!['0','3'].includes(code)){const e=Error('CALS_SERVICE_FAILED');e.providerCode=/^\d{1,2}$/.test(code)?code:null;throw e;}
- if(!body||!Array.isArray(body.items))throw Error('CALS_BODY_INVALID');
+ if(json?.header&&json?.response?.header)throw Error('CALS_BODY_INVALID');
+ const envelope=json?.response||json,header=envelope?.header,body=envelope?.body,rawCode=String(header?.resultCode??''),code=/^\d{1,3}$/.test(rawCode)?String(Number(rawCode)):'';
+ if(!['0','3'].includes(code)){const e=Error('CALS_SERVICE_FAILED');e.providerCode=/^\d{1,2}$/.test(code)?code:null;
+  const keys=o=>o&&typeof o==='object'?Object.keys(o).filter(k=>/^[A-Za-z_][A-Za-z0-9_]{0,39}$/.test(k)&&!/key|token|authorization/i.test(k)).slice(0,25):[];
+  e.responseShape={topLevel:keys(json),response:keys(json?.response),header:keys(header)};throw e;}
+ if(!body)throw Error('CALS_BODY_INVALID');
+ let items=Array.isArray(body.items)?body.items:body.items?.item;
+ if(items&&typeof items==='object'&&!Array.isArray(items)&&Object.hasOwn(items,'cwkNm'))items=[items];
+ if(!Array.isArray(items))throw Error('CALS_BODY_INVALID');
  const total=integer(body.totalCount);if(total>100000)throw Error('CALS_ROW_LIMIT');
  if(integer(body.pageNo)!==page||integer(body.numOfRows)!==perPage)throw Error('PAGINATION_NOT_HONORED');
- if(code==='3'&&(total!==0||body.items.length))throw Error('CALS_BODY_INVALID');
- if(body.items.length>perPage||body.items.length>total)throw Error('CALS_BODY_INVALID');
- return {providerCode:code,totalCount:total,rows:body.items};
+ if(code==='3'&&(total!==0||items.length))throw Error('CALS_BODY_INVALID');
+ if(items.length>perPage||items.length>total)throw Error('CALS_BODY_INVALID');
+ return {providerCode:code,totalCount:total,rows:items};
 }
 async function requestPage(key,page,perPage,{fetcher=fetch,gate=requestGate({interval:750,limit:1003})}={}){
  if(!Number.isInteger(page)||page<1||page>1000||!Number.isInteger(perPage)||perPage<1||perPage>100)throw Error('INVALID_PAGINATION');
@@ -55,6 +61,6 @@ function createCalsReview(collection,data,dataHash,at){
 }
 function safeCalsError(error){
  const allowed=new Set(['CALS_SERVICE_FAILED','CALS_BODY_INVALID','CALS_ROW_LIMIT','CALS_SNAPSHOT_CHANGED','SECRET_MISSING','SECRET_ENCODING','SECRET_IN_OUTPUT','CREDENTIAL_FIELD_IN_OUTPUT','API_HTTP_FAILED','API_NOT_JSON','RESPONSE_TOO_LARGE','ROW_SCHEMA_CHANGED','PAGINATION_NOT_HONORED','INCOMPLETE_PAGE','TOTAL_CHANGED_DURING_COLLECTION','REPEATED_PAGE','PAGE_LIMIT_EXCEEDED','NARA_REQUEST_LIMIT','BASE_DATA_CHANGED']);
- return {error:allowed.has(error.message)?error.message:'CALS_COLLECTION_FAILED',...(error.message==='CALS_SERVICE_FAILED'?{providerCode:/^\d{1,2}$/.test(String(error.providerCode))?String(error.providerCode):null}:{})};
+ return {error:allowed.has(error.message)?error.message:'CALS_COLLECTION_FAILED',...(error.message==='CALS_SERVICE_FAILED'?{providerCode:/^\d{1,2}$/.test(String(error.providerCode))?String(error.providerCode):null,...(error.responseShape?{responseShape:error.responseShape}:{})}:{})};
 }
 module.exports={source,readResponse,requestPage,collectCals,createCalsReview,safeCalsError};

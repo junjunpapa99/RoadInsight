@@ -11,6 +11,8 @@ test('CALS empty and bounded sample remain distinct from complete collection',as
  const empty=await collectCals(key,{fetcher:fake(0),gate:gate()});assert.equal(empty.rows.length,0);assert.equal(empty.allPagesCollected,true);
  const sample=await collectCals(key,{mode:'sample',fetcher:fake(105),gate:gate()});assert.equal(sample.rows.length,5);assert.equal(sample.totalCount,105);assert.equal(sample.allPagesCollected,false);
  const noData={header:{resultCode:'3'},body:{pageNo:1,numOfRows:5,totalCount:0,items:[]}};assert.equal(readResponse(noData,{page:1,perPage:5}).totalCount,0);
+ const wrapped={response:{header:{resultCode:'00'},body:{pageNo:1,numOfRows:5,totalCount:1,items:{item:{cwkNm:'TEST-ONLY'}}}}};assert.equal(readResponse(wrapped,{page:1,perPage:5}).rows.length,1);
+ assert.throws(()=>readResponse({...wrapped,header:{resultCode:'30'}},{page:1,perPage:5}),/BODY_INVALID/);
 });
 test('CALS authentication codes and HTTP success cannot masquerade as a successful response',async()=>{
  for(const code of ['13','30','31','34','99']){try{await requestPage(key,1,5,{gate:gate(),fetcher:async()=>Response.json({header:{resultCode:code,resultMsg:key}})});assert.fail();}catch(e){assert.deepEqual(safeCalsError(e),{error:'SECRET_IN_OUTPUT'});}
