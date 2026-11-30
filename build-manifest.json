@@ -1,17 +1,17 @@
 {
   "formatVersion": 1,
   "programVersion": "2.2",
-  "dataVersion": "2.17",
+  "dataVersion": "2.19",
   "sourceSha256": "e4b128c68b6e6dfd86cdf64bb53c80c774c711074a2b5684337266ee6b991ce4",
   "counts": {
-    "sections": 431,
+    "sections": 432,
     "routes": 131,
-    "companies": 356,
-    "companyIds": 374,
+    "companies": 357,
+    "companyIds": 375,
     "tenderPlans": 14
   },
-  "dataJsonSha256": "1d50d5fc1fd9789b97f3241e8e939c01da78b4f189ce30539c4c4fe501608f50",
-  "dataScriptSha256": "d323aaeb2cb2bd5fc2a789be6375a243472cdbfea2ed47889213adbeace7ba4b",
+  "dataJsonSha256": "d158e5b17a46466c3ba1584c05fd10c7dec1f3cd9083aba3a96a546bdc1d58ee",
+  "dataScriptSha256": "f6ed9404ebb269bbb24a06928d9e6104b50d407c90beda2204d94bdf9beb386e",
   "appSha256": "74cce8d77406de9d4d425443974422d6efc59d8bda5e44f96f92c314d5127cb0",
   "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
   "initialDataScriptUnchanged": false,
@@ -35,7 +35,9 @@
     "ri-approval-a92a7c05-8f81-4a94-99b5-983112389a7f",
     "ri-approval-4b00958d-eca0-403b-a7c1-bb985eb42dac",
     "ri-approval-8decd553-bd5b-4591-ad41-1ad96b24b246",
-    "ri-approval-b162ab3b-a4f1-4dfd-8eae-a58f8bdaabb4"
+    "ri-approval-b162ab3b-a4f1-4dfd-8eae-a58f8bdaabb4",
+    "ri-approval-cf5bb1b6-b27a-4a05-b1ed-a92b28e7d608",
+    "ri-approval-776423db-7fef-4142-a8bd-448e6f2e1e69"
   ],
   "modules": [
     {

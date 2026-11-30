@@ -61,7 +61,7 @@ function createCalsReview(collection,data,dataHash,at){
  const service=sources.find(s=>s.id===collection.sourceId)||source;
  const records=collection.rows.map((raw,index)=>{
   if(service===constructionSource&&(/하천/.test(raw.bzarNm||'')||!(/도로/.test(raw.bzarNm||'')||/국도|고속/.test(raw.rutNm||'')||/국도|고속도로/.test(raw.cwkNm||''))))return null;
-  const name=raw.cwkNm??null,numberCandidates=service===constructionSource&&raw.cno?data.sections.filter(s=>s.cals?.siteNo&&String(s.cals.siteNo)===String(raw.cno)).map(s=>s.id):[];
+  const name=raw.cwkNm??null,numberCandidates=service===constructionSource&&raw.cno?data.sections.filter(s=>s.cals?.siteNo&&String(s.cals.siteNo)===String(raw.cno)||(s.externalReferences||[]).some(r=>r.system==='CALS'&&r.cno===raw.cno&&(r.sptNo==null||r.sptNo===raw.sptNo))).map(s=>s.id):[];
   const candidates=numberCandidates.length?numberCandidates:data.sections.filter(s=>norm(name)&&[s.name,s.fullName,s.pd?.workName].some(n=>norm(n)===norm(name))).map(s=>s.id);
   return {rowRef:service.id+':'+(collection.phase??'all')+':'+index+':'+sha(JSON.stringify(raw)).slice(0,16),sourceId:service.id,rowIndex:index,name,raw,status:'pending',action:'manual-review-required',candidateSectionIds:candidates,matchBasis:numberCandidates.length?'source-number-candidate-unconfirmed':candidates.length?'name-only-unconfirmed':'unmatched',sourceDocumentation:service.documentation,
    metrics:service===source?{lastAmt:quantity(raw.lastAmt,'단위 미확인',true)}:{},sampleOnly:collection.mode==='sample',collectionMode:'cals-'+collection.mode,

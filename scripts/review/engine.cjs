@@ -202,6 +202,25 @@ function prepare(root, queue, record, input, {now = new Date()} = {}) {
     assert.ok(!records.some(r=>r.sourceRowDigest===sourceRowDigest),'이미 보존한 CALS 원문입니다.');
     records.push({sourceId:record.sourceId,rowRef:record.rowRef,sourceRowDigest,sourceQueueDigest:queueDigest,sourceUrl:request.sourceUrl,collectedAt:queue.generatedAt,checkedAt:request.approvedDateKST,reviewApprovalId:request.approvalId,raw:structuredClone(record.raw)});
     opReplace(after,entityOps,['sections',index,'calsRecords'],records,bind);
+    if(record.sourceId==='cals-construction'){
+      const raw=record.raw;
+      if(raw.cno){
+        const cno=checkedText(raw.cno,'CALS 공사번호'),sptNo=raw.sptNo?checkedText(raw.sptNo,'CALS 현장번호'):null;
+        const references=structuredClone(section.externalReferences||[]);
+        if(!references.some(r=>r.system==='CALS'&&r.cno===cno&&r.sptNo===sptNo))references.push({system:'CALS',cno,sptNo,sourceId:record.sourceId,reviewApprovalId:request.approvalId});
+        opReplace(after,entityOps,['sections',index,'externalReferences'],references,bind);
+      }
+      if(input.acceptCalsStart===true){
+        const start=checkedText(raw.stwrDt,'원문 착공일');assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(start)&&!Number.isNaN(Date.parse(start+'T00:00:00Z'))&&new Date(start+'T00:00:00Z').toISOString().slice(0,10)===start,'원문 착공일 형식을 확인하세요.');
+        const block=structuredClone(section.construction||{orgs:[]});if(block.start&&block.start!==start)assert.equal(input.replaceConfirmed,true,'기존 착공일 변경 확인이 필요합니다.');block.start=start;
+        opReplace(after,entityOps,['sections',index,'construction'],block,bind);
+      }
+      if(input.acceptCalsAgency===true){
+        assert.ok(['서울청','원주청','대전청','익산청','부산청'].includes(raw.ornm),'원문 관리청 표기를 확인하세요.');
+        if(section.cheong&&section.cheong!==raw.ornm)assert.equal(input.replaceConfirmed,true,'기존 관리청 변경 확인이 필요합니다.');
+        opReplace(after,entityOps,['sections',index,'cheong'],raw.ornm,bind);
+      }
+    }
   }
   if(input.plan){
     const plan=input.plan;checkedText(plan.field,'발주 분야');checkedText(plan.stage,'발주 단계');

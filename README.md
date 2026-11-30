@@ -21,7 +21,7 @@ npm run pages
 ## 데이터와 인증키
 
 - 승인된 원본은 `data/data.json`입니다. 빌드는 원본 기준본과 `data/approved-updates.json`의 승인된 변경만 허용합니다.
-- 현재 수록: 구간 431건, 노선 131개, 업체 356곳, 업체 식별값 374개, 발주계획·공고 14건. [검토 대기 일괄 처리 근거](docs/bulk-review-20261130.md)
+- 현재 수록: 구간 432건, 노선 131개, 업체 357곳, 업체 식별값 375개, 발주계획·공고 14건. [기존 검토 대기 처리](docs/bulk-review-20261130.md) · [CALS 연결·신규 사업 반영](docs/cals-api.md)
 - 인증키는 GitHub **Settings → Secrets and variables → Actions → Secrets**에만 등록합니다.
 - `DATA_GO_KR_API_KEY`: 공공데이터포털 ODCloud 4개 데이터셋.
 - `EX_API_KEY`: 한국도로공사 공사현황 API.

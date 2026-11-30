@@ -83,6 +83,13 @@ test('CALS approvals preserve public source fields and dates without turning a p
  assert.throws(()=>engine.prepare(f.dir,queue,record,{...f.input,cost:{field:'lastAmt',kind:'도급액',unit:'원',unitConfirmed:true,zeroConfirmed:true}}),/단위/);
 });
 
+test('reviewed CALS construction identifiers stay separate; selected start and agency never turn future dates into completion facts',t=>{
+ const f=fixture(t),record={...f.record,sourceId:'cals-construction',raw:{cwkNm:f.record.name,ornm:'부산청',cno:'C2019011',sptNo:'C2019005',stwrDt:'2019-01-21',ccwDt:'2026-12-31',ccwXpcDt:'20241219',ccwYn:'0'}},queue={...f.queue,records:[record]};
+ const p=engine.prepare(f.dir,queue,record,{...f.input,acceptCalsStart:true,acceptCalsAgency:true,fields:{...f.input.fields,status:'시공중'}}),s=p.after.sections.at(-1);
+ assert.equal(s.externalReferences[0].cno,'C2019011');assert.equal(s.externalReferences[0].sptNo,'C2019005');assert.equal(s.cals,null);assert.equal(s.construction.start,'2019-01-21');assert.equal(s.construction.end,undefined);assert.equal(s.cheong,'부산청');assert.equal(s.status,'시공중');
+ const changed={...record,raw:{...record.raw,stwrDt:'2019-02-30'}},badQueue={...queue,records:[changed]};assert.throws(()=>engine.prepare(f.dir,badQueue,changed,{...f.input,acceptCalsStart:true}),/착공일/);
+});
+
 test('unknown project status remains unknown in approval, route counts and aggregate statistics',t=>{
  const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,{...f.input,fields:{...f.input.fields,status:'미확인'}});
  store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true});const d=engine.snapshot(f.dir).data,s=d.sections.at(-1);
