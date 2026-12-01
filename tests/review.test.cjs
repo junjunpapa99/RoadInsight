@@ -90,6 +90,17 @@ test('reviewed CALS construction identifiers stay separate; selected start and a
  const changed={...record,raw:{...record.raw,stwrDt:'2019-02-30'}},badQueue={...queue,records:[changed]};assert.throws(()=>engine.prepare(f.dir,badQueue,changed,{...f.input,acceptCalsStart:true}),/착공일/);
 });
 
+test('CALS actual completion requires a completed source, valid nonfuture date and ordered construction period',t=>{
+ const f=fixture(t),raw={cwkNm:f.record.name,ornm:'부산청',cno:'TEST-ONLY-CNO',sptNo:'TEST-ONLY-SITE',stwrDt:'2015-01-05',ccwDt:'2020-12-31',ccwXpcDt:'20191231',ccwYn:'1',ccwYnNm:'완료공사'};
+ const input={...f.input,acceptCalsStart:true,acceptCalsEnd:true,fields:{...f.input.fields,status:'준공'}},now=new Date('2026-11-30T00:00:00Z');
+ const prepare=patch=>{const record={...f.record,sourceId:'cals-construction',raw:{...raw,...patch}},queue={...f.queue,records:[record]};return engine.prepare(f.dir,queue,record,input,{now});};
+ const p=prepare({}),s=p.after.sections.at(-1);assert.equal(s.construction.start,'2015-01-05');assert.equal(s.construction.end,'2020-12-31');assert.equal(s.calsRecords[0].raw.ccwXpcDt,'20191231');
+ assert.throws(()=>prepare({ccwYn:'0',ccwYnNm:'진행공사'}),/완료공사/);
+ for(const end of ['2027-01-01','2020-02-30','2014-12-31','20201231'])assert.throws(()=>prepare({ccwDt:end}),/준공일/);
+ const record={...f.record,sourceId:'cals-road',raw:{cwkNm:f.record.name,ccwDt:'2020-12-31'}},q={...f.queue,records:[record]};
+ const planned=engine.prepare(f.dir,q,record,input,{now});assert.equal(planned.after.sections.at(-1).construction,null);
+});
+
 test('unknown project status remains unknown in approval, route counts and aggregate statistics',t=>{
  const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,{...f.input,fields:{...f.input.fields,status:'미확인'}});
  store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true});const d=engine.snapshot(f.dir).data,s=d.sections.at(-1);
@@ -98,6 +109,16 @@ test('unknown project status remains unknown in approval, route counts and aggre
  assert.equal(Object.values(d.stats.status).reduce((a,b)=>a+b,0),d.sections.length);
  assert.throws(()=>engine.prepare(f.dir,f.queue,f.record,{...f.input,fields:{...f.input.fields,status:'임의 상태'},rebaseConfirmed:true}),/상태/);
 });
+test('committed review archives retain exact byte preimages, preview replay and rollback support',t=>{
+ const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,f.input),r=store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true});
+ const result=store.archiveReceipt(f.dir,r.id);assert.equal(result.archived.length,3);assert.equal(result.archived.find(x=>x.file.endsWith('before-data.json')).sha256,f.snap.dataSha256);
+ for(const a of result.archived){const file=path.join(f.dir,'.review-state',a.file);assert.equal(fs.existsSync(file),false);assert.equal(engine.sha(require('node:zlib').gunzipSync(fs.readFileSync(file+'.gz'))),a.sha256);}
+ assert.equal(store.applyDraft(f.dir,p.id,p.previewDigest,{confirmed:true}).replayed,true);assert.equal(store.archiveReceipt(f.dir,r.id).archived.length,3);
+ const undo=store.rollbackDraft(f.dir,r.id,{...f.input,reason:'TEST-ONLY 압축 후 되돌리기'});store.applyDraft(f.dir,undo.id,undo.previewDigest,{confirmed:true});
+ const reverted=engine.snapshot(f.dir).data;for(const key of ['sections','routes','companies','companyIds','tenderPlans'])assert.deepEqual(reverted[key],f.snap.data[key]);
+ assert.throws(()=>store.archiveReceipt(f.dir,'../outside'),/match/);
+});
+
 test('interrupted paired data write is recovered from byte backups',t=>{
  const f=fixture(t),p=store.prepareDraft(f.dir,f.key,f.record.rowRef,f.input),folder=path.join(store.directory(f.dir),'transactions',p.id);fs.mkdirSync(folder,{recursive:true});
  const beforeData=fs.readFileSync(path.join(f.dir,'data/data.json')),beforeLedger=fs.readFileSync(path.join(f.dir,'data/approved-updates.json')),afterData=engine.json(p.after),afterLedger=engine.json(p.ledger);

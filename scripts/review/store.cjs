@@ -8,7 +8,24 @@ function atomic(filename,bytes){
   const fd=fs.openSync(temp,'wx',0o600);try{fs.writeFileSync(fd,bytes);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
   try{fs.renameSync(temp,filename);}catch(error){if(fs.existsSync(temp))fs.unlinkSync(temp);throw error;}
 }
-function readJson(file){return JSON.parse(fs.readFileSync(file,'utf8'));}
+function readBytes(file){return fs.existsSync(file)?fs.readFileSync(file):require('node:zlib').gunzipSync(fs.readFileSync(file+'.gz'),{maxOutputLength:128*1024*1024});}
+function readJson(file){return JSON.parse(readBytes(file).toString('utf8'));}
+function archiveReceipt(root,receiptId){
+  assert.match(receiptId,/^ri-approval-[a-f0-9-]{36}$/);
+  const folder=path.join(directory(root),'transactions',receiptId);assert.equal(readJson(path.join(folder,'journal.json')).status,'committed','완료된 승인 백업만 압축할 수 있습니다.');
+  assert.equal(readJson(path.join(folder,'receipt.json')).id,receiptId);
+  const files=[path.join(directory(root),'drafts',receiptId+'.json'),path.join(folder,'before-data.json'),path.join(folder,'before-ledger.json')];
+  const archived=[];
+  for(const file of files){
+    const bytes=readBytes(file),hash=sha(bytes),compressed=file+'.gz';
+    if(!fs.existsSync(compressed))atomic(compressed,require('node:zlib').gzipSync(bytes,{level:9}));
+    assert.equal(sha(require('node:zlib').gunzipSync(fs.readFileSync(compressed),{maxOutputLength:128*1024*1024})),hash,'압축 백업 무결성이 일치하지 않습니다.');
+    const relative=path.relative(path.resolve(directory(root)),path.resolve(file));assert.ok(relative&&!relative.startsWith('..')&&!path.isAbsolute(relative),'검토 백업 경로가 아닙니다.');
+    if(fs.existsSync(file))fs.unlinkSync(file);
+    archived.push({file:relative,sha256:hash,originalBytes:bytes.length,compressedBytes:fs.statSync(compressed).size});
+  }
+  return {id:receiptId,archived};
+}
 function importQueue(root,queue,{provenance={}}={}){
   safeJson(queue);assert.ok(queue.formatVersion===1&&Array.isArray(queue.records)&&queue.records.length<=100000,'검토 대기 자료 형식 오류');
   assert.match(queue.baseDataSha256,/^[a-f0-9]{64}$/);assert.equal(new Set(queue.records.map(r=>r.rowRef)).size,queue.records.length,'원문 행 참조 중복');
@@ -52,8 +69,8 @@ function recover(root,{build=()=>{}}={}){
     if(sameBefore){build();const receipt=path.join(folder,'receipt.json');if(fs.existsSync(receipt))fs.unlinkSync(receipt);journal.status='rolled-back';atomic(journalFile,json(journal));results.push(name);continue;}
     if(sameAfter&&fs.existsSync(path.join(folder,'receipt.json'))){snapshot(root);build();journal.status='committed';atomic(journalFile,json(journal));continue;}
     assert.ok([journal.beforeDataHash,journal.afterDataHash].includes(actual.dataHash)&&[journal.beforeLedgerHash,journal.afterLedgerHash].includes(actual.ledgerHash),'중단 후 외부 변경이 있어 자동 복구를 멈췄습니다.');
-    atomic(path.join(root,'data/data.json'),fs.readFileSync(path.join(folder,'before-data.json')));
-    atomic(path.join(root,'data/approved-updates.json'),fs.readFileSync(path.join(folder,'before-ledger.json')));
+    atomic(path.join(root,'data/data.json'),readBytes(path.join(folder,'before-data.json')));
+    atomic(path.join(root,'data/approved-updates.json'),readBytes(path.join(folder,'before-ledger.json')));
     snapshot(root);build();journal.status='rolled-back';atomic(journalFile,json(journal));results.push(name);
   }
   return results;
@@ -114,4 +131,4 @@ function decisions(root){
   const manual=fs.existsSync(dir)?fs.readdirSync(dir).filter(x=>/^[a-f0-9]{64}\.json$/.test(x)).map(x=>readJson(path.join(dir,x))):[];
   const merged=new Map();for(const r of [...batch,...manual].sort((a,b)=>a.updatedAt.localeCompare(b.updatedAt)))merged.set(digest([r.queueKey,r.rowRef]),r);return [...merged.values()];
 }
-module.exports={directory,atomic,importQueue,queues,row,prepareDraft,applyDraft,receipts,recover,rollbackDraft,decision,decisionBatch,decisions};
+module.exports={directory,atomic,importQueue,queues,row,prepareDraft,applyDraft,receipts,recover,rollbackDraft,decision,decisionBatch,decisions,archiveReceipt};

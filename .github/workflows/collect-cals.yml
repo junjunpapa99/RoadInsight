@@ -7,15 +7,19 @@ on:
         type: choice
         options: [full, sample]
         default: full
+  schedule:
+    - cron: '10 7 * * 1'
+      timezone: Asia/Seoul
 permissions:
   contents: read
   actions: read
 concurrency:
   group: roadinsight-public-osm
+  queue: max
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.ENABLE_SCHEDULED_COLLECTION == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -28,7 +32,7 @@ jobs:
       - run: node scripts/check.cjs
       - name: Restore geocoding cache
         id: geo-cache
-        if: inputs.mode == 'full'
+        if: (inputs.mode || 'full') == 'full'
         continue-on-error: true
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -37,7 +41,7 @@ jobs:
           restore-keys: roadinsight-osm-v1-
       - name: Find previous geocoding state
         id: previous-state
-        if: inputs.mode == 'full' && steps.geo-cache.outputs.cache-matched-key == ''
+        if: (inputs.mode || 'full') == 'full' && steps.geo-cache.outputs.cache-matched-key == ''
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -55,7 +59,7 @@ jobs:
         id: sources
         env:
           CALS_API_KEY: ${{ secrets.CALS_API_KEY }}
-          COLLECTION_MODE: ${{ inputs.mode }}
+          COLLECTION_MODE: ${{ inputs.mode || 'full' }}
           NOMINATIM_BASE_URL: ${{ vars.NOMINATIM_BASE_URL }}
           OSRM_BASE_URL: ${{ vars.OSRM_BASE_URL }}
         run: node scripts/cals-collect.cjs "$COLLECTION_MODE"

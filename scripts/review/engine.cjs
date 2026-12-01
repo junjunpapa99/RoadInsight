@@ -215,6 +215,13 @@ function prepare(root, queue, record, input, {now = new Date()} = {}) {
         const block=structuredClone(section.construction||{orgs:[]});if(block.start&&block.start!==start)assert.equal(input.replaceConfirmed,true,'기존 착공일 변경 확인이 필요합니다.');block.start=start;
         opReplace(after,entityOps,['sections',index,'construction'],block,bind);
       }
+      if(input.acceptCalsEnd===true){
+        assert.ok(raw.ccwYn==='1'&&raw.ccwYnNm==='완료공사'&&section.status==='준공','완료공사 원문과 준공 상태를 확인해야 실제 준공일을 반영할 수 있습니다.');
+        const end=checkedText(raw.ccwDt,'원문 준공일');assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(end)&&!Number.isNaN(Date.parse(end+'T00:00:00Z'))&&new Date(end+'T00:00:00Z').toISOString().slice(0,10)===end&&end<=request.approvedDateKST,'원문 준공일 형식과 미래 날짜 여부를 확인하세요.');
+        const block=structuredClone(section.construction||{orgs:[]});assert.ok(!block.start||block.start<=end,'착공일보다 이른 준공일은 반영할 수 없습니다.');
+        if(block.end&&block.end!==end)assert.equal(input.replaceConfirmed,true,'기존 준공일 변경 확인이 필요합니다.');block.end=end;
+        opReplace(after,entityOps,['sections',index,'construction'],block,bind);
+      }
       if(input.acceptCalsAgency===true){
         assert.ok(['서울청','원주청','대전청','익산청','부산청'].includes(raw.ornm),'원문 관리청 표기를 확인하세요.');
         if(section.cheong&&section.cheong!==raw.ornm)assert.equal(input.replaceConfirmed,true,'기존 관리청 변경 확인이 필요합니다.');

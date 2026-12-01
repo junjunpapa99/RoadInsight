@@ -23,3 +23,26 @@ test('raw zero, null and source units remain distinct',()=>{assert.equal(quantit
 test('review never issues entity IDs or applies name-only matches',()=>{const data={sections:[{id:'existing-1',name:'시험사업0'}]},before=JSON.stringify(data);const review=createReview([{serviceId:'road',rows:[row(services[0],0)]}],data,sha(before),'2026-11-30T00:00:00Z');assert.equal(JSON.stringify(data),before);assert.equal(review.autoApply,false);assert.equal(review.canonicalDataChanged,false);assert.deepEqual(review.records[0].candidateSectionIds,['existing-1']);assert.equal(review.records[0].status,'pending');assert.equal(review.records[0].id,undefined);});
 test('private settings contains no removed API or JSON download handlers',()=>{const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'admin/settings.js'),'utf8');assert.ok(!/getItem|setItem|fetch\(|#sStatus|#sClear|#sDl|#dlStatus|createObjectURL/.test(source));assert.ok(source.includes('#sStats'));});
 test('workflows isolate collection secrets from PR and deployment',()=>{const root=path.resolve(__dirname,'..'),read=x=>fs.readFileSync(path.join(root,'.github/workflows',x),'utf8');assert.ok(!read('validate.yml').includes('secrets.'));assert.ok(!read('deploy-pages.yml').includes('secrets.'));const c=read('collect.yml');assert.ok(!c.includes('contents: write')&&!c.includes('pull_request_target'));assert.ok(c.includes('ENABLE_SCHEDULED_COLLECTION')&&c.includes('timezone: Asia/Seoul'));for(const file of ['collect.yml','validate.yml','deploy-pages.yml'])for(const m of read(file).matchAll(/uses:\s*(\S+)/g))assert.match(m[1],/@[a-f0-9]{40}$/);});
+
+test('weekly collection schedules use Korean Monday offsets, shared serial queue and manual-independent variable gating',()=>{
+ const vm=require('node:vm'),root=path.resolve(__dirname,'..'),minutes=[];
+ for(const [file,hour,minute]of [['collect.yml',6,10],['collect-nara.yml',6,40],['collect-cals.yml',7,10]]){
+  const text=fs.readFileSync(path.join(root,'.github/workflows',file),'utf8');
+  assert.match(text,new RegExp("cron: '"+minute+' '+hour+" \\* \\* 1'\\r?\\n      timezone: Asia/Seoul"));
+  assert.match(text,/concurrency:\r?\n  group: roadinsight-public-osm\r?\n  queue: max\r?\n  cancel-in-progress: false/);
+  const condition=text.match(/^    if: (.+)$/m)[1];
+  for(const event of ['workflow_dispatch','schedule'])for(const flag of [undefined,'false','true']){
+   const github={ref:'refs/heads/main',event_name:event,event:{repository:{default_branch:'main'}}};
+   const context={github,vars:{ENABLE_SCHEDULED_COLLECTION:flag},format:(s,v)=>s.replace('{0}',v)};
+   assert.equal(vm.runInNewContext(condition,context),event==='workflow_dispatch'||flag==='true',file+' '+event+' '+flag);
+   github.ref='refs/heads/test-only';assert.equal(vm.runInNewContext(condition,context),false);
+  }
+  const utc=new Date(Date.UTC(2026,11,7,hour-9,minute));assert.equal(utc.getUTCDay(),0);
+  const korean=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(utc);
+  assert.ok(korean.includes('Monday')&&korean.includes(String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')));minutes.push(hour*60+minute);
+  assert.ok(!/contents:\s*write|pages:\s*write|git push|git commit|workflow_dispatch.*deploy|pull_request_target/.test(text));assert.match(text,/actions\/upload-artifact@/);
+ }
+ assert.deepEqual(minutes.slice(1).map((m,i)=>m-minutes[i]),[30,30]);
+ const cals=fs.readFileSync(path.join(root,'.github/workflows/collect-cals.yml'),'utf8'),mode=cals.match(/COLLECTION_MODE: \$\{\{ (.+?) \}\}/)[1],cache=cals.match(/name: Restore geocoding cache[\s\S]*?if: (.+)/)[1];
+ assert.equal(vm.runInNewContext(mode,{inputs:{}}),'full');assert.equal(vm.runInNewContext(cache,{inputs:{}}),true);assert.equal(vm.runInNewContext(cache,{inputs:{mode:'sample'}}),false);
+});

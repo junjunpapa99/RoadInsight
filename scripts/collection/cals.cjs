@@ -61,8 +61,13 @@ function createCalsReview(collection,data,dataHash,at){
  const service=sources.find(s=>s.id===collection.sourceId)||source;
  const records=collection.rows.map((raw,index)=>{
   if(service===constructionSource&&(/하천/.test(raw.bzarNm||'')||!(/도로/.test(raw.bzarNm||'')||/국도|고속/.test(raw.rutNm||'')||/국도|고속도로/.test(raw.cwkNm||''))))return null;
-  const name=raw.cwkNm??null,numberCandidates=service===constructionSource&&raw.cno?data.sections.filter(s=>s.cals?.siteNo&&String(s.cals.siteNo)===String(raw.cno)||(s.externalReferences||[]).some(r=>r.system==='CALS'&&r.cno===raw.cno&&(r.sptNo==null||r.sptNo===raw.sptNo))).map(s=>s.id):[];
-  const candidates=numberCandidates.length?numberCandidates:data.sections.filter(s=>norm(name)&&[s.name,s.fullName,s.pd?.workName].some(n=>norm(n)===norm(name))).map(s=>s.id);
+  // Legacy CALS siteNo is a site identifier, never an untyped construction number.
+  const name=raw.cwkNm??null,numberCandidates=service===constructionSource?data.sections.filter(s=>
+   raw.sptNo&&s.cals?.siteNo&&String(s.cals.siteNo)===String(raw.sptNo)||
+   (s.externalReferences||[]).some(r=>r.system==='CALS'&&(raw.cno&&r.cno===raw.cno&&(r.sptNo==null||r.sptNo===raw.sptNo)||raw.sptNo&&r.sptNo===raw.sptNo&&(r.cno==null||r.cno===raw.cno)))
+  ).map(s=>s.id):[];
+  const nameCandidates=data.sections.filter(s=>norm(name)&&[s.name,s.fullName,s.pd?.workName].some(n=>norm(n)===norm(name))).map(s=>s.id);
+  const candidates=[...new Set([...numberCandidates,...nameCandidates])];
   return {rowRef:service.id+':'+(collection.phase??'all')+':'+index+':'+sha(JSON.stringify(raw)).slice(0,16),sourceId:service.id,rowIndex:index,name,raw,status:'pending',action:'manual-review-required',candidateSectionIds:candidates,matchBasis:numberCandidates.length?'source-number-candidate-unconfirmed':candidates.length?'name-only-unconfirmed':'unmatched',sourceDocumentation:service.documentation,
    metrics:service===source?{lastAmt:quantity(raw.lastAmt,'단위 미확인',true)}:{},sampleOnly:collection.mode==='sample',collectionMode:'cals-'+collection.mode,
    notes:[...service.notes,'신규 과업·기존 사업 갱신·중복 여부는 발주청·노선·공구와 함께 대조해 승인합니다.']};

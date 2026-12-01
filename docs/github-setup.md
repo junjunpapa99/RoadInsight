@@ -6,7 +6,7 @@
 2. Secrets에 `DATA_GO_KR_API_KEY`와 `EX_API_KEY`를 각각 등록합니다. Encoding/Decoding 키 중 하나를 입력할 수 있으며 수집기가 URL 인코딩을 한 번 적용합니다.
 3. Actions의 **Collect API data for review**를 기본 브랜치에서 수동 실행합니다. 먼저 `odcloud`, 다음 `ex`를 권장합니다.
 4. 전체 페이지 수집이 성공한 경우에만 artifact가 생성됩니다. `manifest.json`의 건수·페이지·기준 데이터 해시를 확인합니다. API 시험 당시 첫 페이지 성공과 전체 수집 성공은 다릅니다.
-5. 전체 수동 수집을 확인한 후 Actions Variables에 `ENABLE_SCHEDULED_COLLECTION=true`를 등록하면 매주 월요일 오전 07:17(한국시간)에 수집합니다. 기본값은 비활성입니다. 정각의 혼잡을 피하기 위해 17분으로 설정했습니다.
+5. 전체 수동 수집을 확인한 후 Actions Variables의 `ENABLE_SCHEDULED_COLLECTION=true`로 세 수집 작업의 주간 자동 실행을 함께 제어합니다. 변수가 없거나 true가 아니면 예약 실행을 건너뛰며, 기본 브랜치의 수동 실행은 변수와 무관하게 허용합니다.
 6. 사이트 공개 시 Settings → Pages → Source를 **GitHub Actions**로 선택하고, **Publish reviewed application**을 기본 브랜치에서 수동 실행합니다. 데이터 수집만으로 사이트가 배포되지는 않습니다. `github-pages` 환경의 승인자·허용 브랜치를 설정할 수 있습니다.
 
 ## 수집 결과 승인
@@ -20,7 +20,17 @@
 
 ## 일정과 범위
 
-현재 GitHub는 `timezone: Asia/Seoul`을 지원합니다. 월요일 07:17은 UTC 일요일 22:17입니다. 인수인계 예시의 UTC 월요일 22:00은 한국 화요일 07:00이며, UTC 매월 1일 23:00은 한국 매월 2일 08:00이므로 그대로 쓰지 않습니다. 월초 작업은 `timezone: Asia/Seoul`과 `0 8 1 * *`를 사용하면 날짜 혼동을 피할 수 있습니다. 현재 월초·나라장터·CALS 정기 수집은 등록하지 않았습니다. 나라장터는 별도 수동 표본 시험만 제공합니다.
+세 워크플로는 IANA 시간대 `timezone: Asia/Seoul`을 명시합니다. cron의 요일 1은 한국 월요일이며, UTC 요일로 다시 변환한 값을 cron에 중복 적용하지 않습니다.
+
+| 워크플로 | 매주 한국시간 | cron (Asia/Seoul) | 같은 시각의 UTC |
+|---|---|---|---|
+| collect.yml | 월요일 06:10 | `10 6 * * 1` | 일요일 21:10 |
+| collect-nara.yml | 월요일 06:40 | `40 6 * * 1` | 일요일 21:40 |
+| collect-cals.yml | 월요일 07:10 | `10 7 * * 1` | 일요일 22:10 |
+
+나라장터는 종료일 입력이 없으면 한국시간 어제를 기준으로 최근 7일을 조회합니다. CALS는 예약 실행의 빈 입력을 full로 처리하고 OSM 캐시 복구도 전체 수집 모드로 실행합니다. 세 작업의 `concurrency.group`은 roadinsight-public-osm으로 같고, `cancel-in-progress: false`와 `queue: max`로 지연·수동 실행이 겹쳐도 직렬로 대기합니다. 작업 시간차는 30분이며 실제 시작은 GitHub 예약·실행 대기 상황에 따라 늦어질 수 있습니다. 월초 별도 수집은 등록하지 않았습니다.
+
+예약·수동 수집 모두 검토 대기 Artifact와 위치 캐시 복구 자료만 저장합니다. main 자동 커밋, 자동 승인, 공개 사이트 자동 배포를 실행하지 않습니다. [GitHub 시간대 문법](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onschedule)과 [공유 대기열 문법](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)을 따릅니다.
 
 현재 수집 대상은 2026-11-30 시험한 ODCloud 4종과 한국도로공사 직접 API 1종입니다. GitHub Actions에서 전체 수집한 888행(107·11·150·13·607)을 검토 대기 자료로 저장하고, 파일 해시와 기존 데이터 불변을 확인했습니다. EX API는 61페이지 수집을 확인했습니다. 이 건수는 사업 고유 건수가 아닌 원문 행 수입니다. ODCloud는 2026년 7~8월 자료를 제공하는 API이며 실시간 사업 상태를 보장하지 않습니다. 공급자가 새 데이터셋을 발행하면 주소와 필드를 다시 검증해야 합니다. 페이지 번호 무시·총건수 변경·인증 실패·필드 변경 시 실패 처리하고 부분 자료를 게시하지 않습니다.
 

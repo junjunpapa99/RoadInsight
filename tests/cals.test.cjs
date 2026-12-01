@@ -36,7 +36,7 @@ test('CALS location evidence and source identity use project, route and owner wi
 test('CALS construction list verifies completion filter, preserves separate source IDs and dates, and excludes river records from road review',async()=>{
  const fetcher=async(url,o)=>{assert.equal(url,constructionSource.endpoint);const p=new URLSearchParams(o.body);return Response.json({header:{resultCode:'0'},body:{pageNo:Number(p.get('pageNo')),numOfRows:Number(p.get('numOfRows')),totalCount:1,items:[{cno:'00000042',sptNo:'TEST-SITE',cwkNm:'TEST-ONLY 국도13호선 공사',ornm:'TEST-ONLY',rutNm:'국도13호선',bzarNm:'도로',ccwYn:p.get('searchCcwYn'),ccwDt:null,ccwXpcDt:'2030-12-31',odofBrn:'PRIVATE-ONLY'}]}});};
  for(const phase of ['0','1']){
-  const r=await collectCals(key,{service:constructionSource,phase,fetcher,gate:gate()}),review=createCalsReview(r,{sections:[{id:'TEST-EXISTING',name:'다른 표기',cals:{siteNo:'00000042'}}]},'a'.repeat(64),'2026-11-30');
+  const r=await collectCals(key,{service:constructionSource,phase,fetcher,gate:gate()}),review=createCalsReview(r,{sections:[{id:'TEST-EXISTING',name:'다른 표기',cals:{siteNo:'TEST-SITE'}}]},'a'.repeat(64),'2026-11-30');
   assert.equal(r.phase,phase);assert.equal(r.rows[0].cno,'00000042');assert.equal(r.rows[0].sptNo,'TEST-SITE');assert.ok(!JSON.stringify(r).includes('PRIVATE-ONLY'));assert.deepEqual(review.records[0].candidateSectionIds,['TEST-EXISTING']);assert.equal(review.records[0].matchBasis,'source-number-candidate-unconfirmed');assert.equal(review.records[0].raw.ccwDt,null);assert.equal(review.records[0].raw.ccwXpcDt,'2030-12-31');assert.equal(review.records[0].status,'pending');
   const river={...r,rows:[{...r.rows[0],bzarNm:'하천',rutNm:'TEST 하천',cwkNm:'TEST-ONLY 하천공사'}]};assert.equal(createCalsReview(river,{sections:[]},'a'.repeat(64),'2026-11-30').records.length,0);
   const linked=createCalsReview(r,{sections:[{id:'TEST-LINK',name:'다른 원문 표기',externalReferences:[{system:'CALS',cno:'00000042',sptNo:'TEST-SITE'}]}]},'a'.repeat(64),'2026-11-30');assert.deepEqual(linked.records[0].candidateSectionIds,['TEST-LINK']);
@@ -45,6 +45,16 @@ test('CALS construction list verifies completion filter, preserves separate sour
  await assert.rejects(()=>requestPage(key,1,5,{service:{...source,endpoint:'https://example.org'},gate:gate(),fetcher}),/ENDPOINT_NOT_ALLOWED/);
  const all=await collectCals(key,{service:constructionSource,gate:gate(),fetcher:async(url,o)=>{assert.equal(new URLSearchParams(o.body).has('searchCcwYn'),false);return fetcher(url,o);}});assert.equal(all.phase,undefined);assert.equal(all.rows.length,1);assert.equal(all.rows[0].ccwYn,null);
 });
-test('CALS workflow keeps secrets in collection only and has no schedule or data-write permission',()=>{
- const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..'),t=fs.readFileSync(path.join(root,'.github/workflows/collect-cals.yml'),'utf8');assert.ok(t.includes('secrets.CALS_API_KEY'));assert.ok(!/schedule:|contents: write|pull_request_target/.test(t));for(const m of t.matchAll(/uses:\s*(\S+)/g))assert.match(m[1],/@[a-f0-9]{40}$/);for(const f of ['validate.yml','deploy-pages.yml'])assert.ok(!fs.readFileSync(path.join(root,'.github/workflows',f),'utf8').includes('CALS_API_KEY'));
+test('CALS site and construction number collisions remain typed and ambiguous name candidates stay visible',()=>{
+ const raw={cwkNm:'TEST-ONLY 같은 이름',cno:'TEST-CNO',sptNo:'TEST-SITE',bzarNm:'도로'},collection={sourceId:'cals-construction',mode:'full',allPagesCollected:true,totalCount:1,rows:[raw]},data={sections:[
+  {id:'WRONG-CNO-AS-SITE',name:'TEST-ONLY 무관한 사업',cals:{siteNo:'TEST-CNO'}},
+  {id:'RIGHT-SITE',name:'TEST-ONLY 같은 이름',cals:{siteNo:'TEST-SITE'}},
+  {id:'DESIGN-NAME',name:'TEST-ONLY 같은 이름',cals:{siteNo:'TEST-DESIGN'}},
+  {id:'CONFLICTING-PAIR',name:'TEST-ONLY 다른 사업',externalReferences:[{system:'CALS',cno:'TEST-CNO',sptNo:'OTHER-SITE'}]}
+ ]};
+ const r=createCalsReview(collection,data,'a'.repeat(64),'2026-11-30').records[0];assert.deepEqual(r.candidateSectionIds,['RIGHT-SITE','DESIGN-NAME']);assert.equal(r.status,'pending');assert.equal(r.matchBasis,'source-number-candidate-unconfirmed');
+});
+
+test('CALS scheduled full collection remains gated and keeps secrets out of deployment and write permissions',()=>{
+ const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..'),t=fs.readFileSync(path.join(root,'.github/workflows/collect-cals.yml'),'utf8');assert.ok(t.includes('secrets.CALS_API_KEY'));assert.ok(!/contents: write|pull_request_target/.test(t));assert.ok(t.includes('ENABLE_SCHEDULED_COLLECTION'));assert.ok(t.includes("COLLECTION_MODE: ${{ inputs.mode || 'full' }}"));for(const m of t.matchAll(/uses:\s*(\S+)/g))assert.match(m[1],/@[a-f0-9]{40}$/);for(const f of ['validate.yml','deploy-pages.yml'])assert.ok(!fs.readFileSync(path.join(root,'.github/workflows',f),'utf8').includes('CALS_API_KEY'));
 });

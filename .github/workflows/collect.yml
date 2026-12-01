@@ -16,18 +16,19 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '17 7 * * 1'
+    - cron: '10 6 * * 1'
       timezone: Asia/Seoul
 permissions:
   contents: read
   actions: read
 concurrency:
   group: roadinsight-public-osm
+  queue: max
   cancel-in-progress: false
 jobs:
   collect:
     # Turn on only after a successful full manual collection with registered keys.
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || vars.ENABLE_SCHEDULED_COLLECTION == 'true')
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.ENABLE_SCHEDULED_COLLECTION == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
