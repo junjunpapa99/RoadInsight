@@ -5,6 +5,11 @@ function source(root,privateMode=false){
  const parts=modules.map(file=>{
   if(!/^src\/js\/[a-z0-9-]+\.js$/.test(file))throw Error('모듈 경로 오류');
   const text=read(file);
+  if(!privateMode&&file==='src/js/21-history.js'){
+    // Data corrections are retained in the canonical audit and administrator view.
+    // The public project page does not present them as real-world project changes.
+    return 'function changeHistoryBox(s){ return ""; }\n';
+  }
   if(privateMode&&file==='src/js/32-start.js')return ['admin/settings.js','admin/quality.js','admin/quality-export.js','admin/init.js'].map(read).join('')+text+read('admin/after-start.js');
   return text;
  });

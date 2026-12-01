@@ -1,6 +1,14 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
+test('public detail omits administrative change history while the administrator and canonical records retain it',()=>{
+ const {source}=require('../scripts/viewer.cjs'),file=path.join(root,'data/data.json'),before=fs.readFileSync(file);
+ const publicScript=source(root),adminScript=source(root,true);
+ assert.ok(!publicScript.includes('🕓 사업 변경 이력'));assert.ok(adminScript.includes('🕓 사업 변경 이력'));
+ assert.ok(publicScript.includes('function changeHistoryBox('));
+ const data=JSON.parse(before);assert.ok(data.changeLogs.some(r=>r.field==='name'));assert.ok(data.changeLogs.some(r=>r.field==='재원 구분'));
+ assert.ok(fs.readFileSync(file).equals(before));
+});
 function setup(){
  const data={tenderPlans:[{id:'TEST-PLAN',secId:'TEST-SECTION',field:'실시설계',stage:'입찰공고',dateText:null}]};
  const node={addEventListener(){}};
