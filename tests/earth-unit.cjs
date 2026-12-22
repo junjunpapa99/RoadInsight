@@ -26,7 +26,19 @@ for(const n of [3646,0,null]){
 }
 const q=ctx.api.earthCheck.run();assert.equal(ctx.api.earthCheck.name,'토공량 값 검토');assert.ok(q.rows.every(x=>x.detail.includes('천㎥')&&!x.detail.includes('단위 미확인')));
 const approvedBid=data.sections.find(s=>(s.procurementRecords||[]).some(r=>r.sourceId==='nara-bid-service'));
-if(approvedBid){const html=ctx.api.reportHTML(approvedBid);assert.match(html,/입찰공고/);assert.match(html,/공고번호/);assert.match(html,/차수 00[01]/);assert.match(html,/2026-11-30/);assert.ok(!html.includes('등록된 발주계획이 없습니다.'));}
+if (approvedBid) {
+ const html = ctx.api.reportHTML(approvedBid);
+ const records = [...approvedBid.procurementRecords, ...(approvedBid.calsRecords || [])];
+ const latestCheck = approvedBid.evidence?.lastReviewedAt || records.map(record => record.checkedAt).filter(Boolean).sort().at(-1);
+ assert.match(latestCheck || '', /^\d{4}-\d{2}-\d{2}$/);
+ assert.ok(html.includes(`<th>확인일</th><td>${latestCheck}</td>`), '보고서에 최신 원문 확인일이 표시되어야 합니다.');
+ assert.match(html, /입찰공고/);
+ for (const record of approvedBid.procurementRecords.filter(item => item.sourceId === 'nara-bid-service')) {
+  const { bidNtceNo, bidNtceOrd } = record.raw;
+  assert.ok(html.includes(`공고번호 ${bidNtceNo} · 차수 ${bidNtceOrd}`));
+ }
+ assert.ok(!html.includes('등록된 발주계획이 없습니다.'));
+}
 assert.ok(!read('admin/quality.js').includes('천㎥로 확정하지 않'));
 const approved=require('../scripts/approved-data.cjs').verifyApprovedData(root,data).expected;
 const originalHash=crypto.createHash('sha256').update(JSON.stringify(approved)).digest('hex');
