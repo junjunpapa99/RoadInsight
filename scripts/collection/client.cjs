@@ -1,28 +1,52 @@
 'use strict';
 const { sha, assertNoSecrets } = require('./security.cjs');
 const ALLOWED_HOSTS = new Set(['api.odcloud.kr', 'data.ex.co.kr', 'apis.data.go.kr']);
+const TRANSIENT_NETWORK_CODES = new Set([
+  'EAI_AGAIN', 'ECONNREFUSED', 'ECONNRESET', 'EHOSTUNREACH', 'ENETUNREACH', 'EPIPE', 'ETIMEDOUT',
+  'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'UND_ERR_SOCKET',
+]);
 function integer(x) {
   if (!/^\d+$/.test(String(x))) throw Error('INVALID_PAGINATION');
   const n = Number(x);
   if (!Number.isSafeInteger(n)) throw Error('INVALID_PAGINATION');
   return n;
 }
-async function requestJson(url, fetcher = fetch) {
+function parseJson(text) {
+  try { return JSON.parse(text); } catch { throw Error('API_NOT_JSON'); }
+}
+async function requestJson(url, fetcher = fetch, parse = parseJson) {
   if (url.protocol !== 'https:' || !ALLOWED_HOSTS.has(url.hostname) || url.username || url.password || url.port) throw Error('ENDPOINT_NOT_ALLOWED');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30000);
   try {
     const response = await fetcher(url, { signal: controller.signal, redirect: 'error', headers: { Accept: 'application/json' } });
-    if (!response.ok) throw Error('API_HTTP_FAILED');
+    if (!response.ok) {
+      const error = Error('API_HTTP_FAILED');
+      error.httpStatus = response.status;
+      const retryAfter = response.headers.get('retry-after');
+      if (retryAfter) {
+        const ms = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
+        if (Number.isSafeInteger(ms)) error.retryAfterMs = Math.max(0, ms);
+      }
+      throw error;
+    }
     if (Number(response.headers.get('content-length')) > 5 * 1024 * 1024) throw Error('RESPONSE_TOO_LARGE');
     const chunks = []; let size = 0;
     for await (const chunk of response.body) {
       size += chunk.length;
-      if (size > 5 * 1024 * 1024) { controller.abort(); throw Error('RESPONSE_TOO_LARGE'); }
+      if (size > 5 * 1024 * 1024) throw Error('RESPONSE_TOO_LARGE');
       chunks.push(chunk);
     }
-    try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw Error('API_NOT_JSON'); }
-  } finally { clearTimeout(timer); }
+    return parse(Buffer.concat(chunks).toString('utf8'));
+  } catch (error) {
+    if (controller.signal.aborted) throw Error('API_TIMEOUT');
+    if (TRANSIENT_NETWORK_CODES.has(error.cause?.code ?? error.code)) throw Error('API_NETWORK_FAILED');
+    if (error instanceof TypeError) throw Error('API_TRANSPORT_FAILED');
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    controller.abort();
+  }
 }
 function validateRow(row, fields, keys) {
   if (!row || Array.isArray(row) || typeof row !== 'object') throw Error('ROW_SCHEMA_CHANGED');

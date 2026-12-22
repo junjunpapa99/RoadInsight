@@ -32,14 +32,24 @@ function buildUrl(source,key,range,{keyword='도로',bid,page=1,perPage=5}={}){
  if([...url.searchParams.keys()].some(x=>!allowed.has(x)))throw Error('UNDOCUMENTED_PARAMETER');
  return url;
 }
-function readResponse(json,{page=1,perPage=5}={}){
- const response=json&&json.response;
- const code=String(response?.header?.resultCode??'');
- if(!['00','0'].includes(code)){
-  const err=Error('NARA_SERVICE_FAILED');
-  // Only a short numeric provider code is retained; no body/message/URL is logged.
-  err.providerCode=/^\d{1,3}$/.test(code)?code:null;throw err;
+function serviceError(code){
+ const error=Error('NARA_SERVICE_FAILED');
+ // Only a short numeric provider code is retained; no body/message/URL is logged.
+ error.providerCode=/^\d{1,3}$/.test(String(code))?String(code):null;
+ return error;
+}
+function parseNaraJson(text){
+ try{return JSON.parse(text);}catch{
+  // The portal gateway may return its XML error envelope even when JSON was requested.
+  const gateway=text.match(/^\s*(?:<\?xml[^>]*\?>\s*)?<OpenAPI_ServiceResponse>\s*<cmmMsgHeader>([\s\S]*?)<\/cmmMsgHeader>\s*<\/OpenAPI_ServiceResponse>\s*$/);
+  const code=gateway?.[1].match(/<returnReasonCode>\s*(\d{1,3})\s*<\/returnReasonCode>/)?.[1];
+  throw code?serviceError(code):Error('API_NOT_JSON');
  }
+}
+function readResponse(json,{page=1,perPage=5}={}){
+ const response=json?.response;
+ const code=String(response?.header?.resultCode??'');
+ if(!['00','0'].includes(code))throw serviceError(json?.OpenAPI_ServiceResponse?.cmmMsgHeader?.returnReasonCode??code);
  const body=response.body;
  if(!body||!/^\d+$/.test(String(body.totalCount)))throw Error('NARA_BODY_INVALID');
  const total=Number(body.totalCount);if(!Number.isSafeInteger(total)||total<0||total>100000)throw Error('NARA_BODY_INVALID');let items=body.items;
@@ -56,7 +66,7 @@ function sampleRow(row,source){
 }
 async function checkSource(source,key,range,{fetcher=fetch,bid,keyword='도로'}={}){
  const url=buildUrl(source,key,range,{bid,keyword});
- const json=await requestJson(url,fetcher);
+ const json=await requestJson(url,fetcher,parseNaraJson);
  assertNoSecrets(JSON.stringify(json),[key]);
  const parsed=readResponse(json);
  const samples=parsed.rows.map(row=>sampleRow(row,source));
@@ -66,4 +76,4 @@ async function checkSource(source,key,range,{fetcher=fetch,bid,keyword='도로'}
   recordFields:[...new Set(parsed.rows.flatMap(Object.keys))].sort(),samples,
   notes:['표본 응답 시험이며 전체 수집·신규 사업 등록이 아닙니다.','담당자·연락처·대표자·주소·비정형 업체목록은 저장하지 않습니다.','원문 금액의 종류·단위와 사업 범위는 반영 전에 별도 검토합니다.']};
 }
-module.exports={period,buildUrl,readResponse,sampleRow,checkSource};
+module.exports={period,buildUrl,parseNaraJson,readResponse,sampleRow,checkSource};
