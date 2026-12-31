@@ -1196,10 +1196,102 @@ input.fi:focus,select.fi:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe
   <main class="view" id="view-library">
     <div class="allwrap libwrap">
       <div class="screen-head">
-        <div class="sh-tx"><h2>도로 관련 정보자료실</h2><p>설계기준·법령·계획·공공데이터 원본으로 바로 이동합니다. 주소·기준일은 실제 접속으로 확인한 값만 표시합니다.</p></div>
+        <div class="sh-tx"><h2>도로 관련 정보자료실</h2><p>설계기준·법령·계획·공공데이터 원본으로 바로 이동합니다. 국계법·도로법의 적용 기준과 인허가 절차도 함께 확인할 수 있습니다.</p></div>
         <span class="sh-live" id="lbLive">-</span>
       </div>
       <div class="filters" id="lbFilter"></div>
+      <details class="lib-card" id="lbPermitGuide" style="font-size:12px;line-height:1.75;overflow-wrap:anywhere">
+        <summary style="font-size:14px;font-weight:900;cursor:pointer">도로사업 인허가 안내 · 국계법·도로법 적용 기준과 절차</summary>
+        <p class="map-linenote">안내·법령 연결 확인일 2027-01-01 (KST). 법령 링크는 국가법령정보센터의 현행 조문으로 연결됩니다. 개별 사업의 적용 법률과 처리 범위는 노선 지정, 시설 결정, 시행주체 및 실제 고시문을 함께 대조합니다.</p>
+
+        <details open style="border-top:1px solid var(--line);padding:10px 0">
+          <summary style="font-size:13px;font-weight:900;cursor:pointer">어떤 사업에 국계법·도로법을 적용하는가</summary>
+          <p><b>법정노선의 지위 → 사업시행자·관리청 → 주된 승인 처분 → 의제 항목</b> 순서로 확인합니다. 도로명, 폭원, 도시지역 여부는 이 자료들과 함께 검토합니다. 도시 안의 국도 확장에도 도로법을 적용할 수 있고, 군 지역의 도시·군계획시설도로도 국계법에 따라 시행할 수 있습니다.</p>
+          <table class="chg-tbl" style="table-layout:fixed;font-size:12px">
+            <thead><tr><th scope="col" style="width:30%">사업 상황</th><th scope="col">적용 기준·확인 자료</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">고속국도·일반국도의 신설·확장</th><td>도로관리청이 도로법상 사업으로 시행하는 경우 도로법 절차를 검토합니다. 노선 지정·변경 고시, 도로관리청, 도로구역 결정·변경 고시를 확인합니다.</td></tr>
+              <tr><th scope="row">지방도·시도·군도·구도 등의 개설·확장</th><td>도로법상 노선 지정과 관리청의 시행 방식을 확인합니다. 지자체가 시행하는 도로도 도로법에 따른 사업이 될 수 있습니다. 국가지원지방도는 해당 노선과 관리청을 함께 확인합니다.</td></tr>
+              <tr><th scope="row">도시·군계획시설도로 개설</th><td>도시·군관리계획으로 결정된 도로를 도시·군계획시설사업으로 시행하면 국계법 절차를 검토합니다. 시설번호, 결정·변경 고시, 지형도면, 시행자 및 실시계획 작성·인가 고시를 확인합니다.</td></tr>
+              <tr><th scope="row">법정노선과 도시계획시설이 겹치는 구간</th><td>두 지정 사실을 함께 기록하고 해당 사업의 주된 시행 근거를 확인합니다. 도로법상 도로구역 결정에 국계법상 시설 결정·실시계획 인가를 의제하는 경우가 있으므로 고시문의 의제 조서와 협의 범위를 대조합니다.</td></tr>
+              <tr><th scope="row">민간 등이 기존 도로에 시행하는 공사</th><td>사업 전체의 근거법과 함께 도로관리청이 아닌 자의 도로공사 허가, 연결허가, 점용허가의 적용 여부를 검토합니다. 국가·지자체 사업은 도로법 제107조의 협의·승인 관계도 확인합니다.</td></tr>
+              <tr><th scope="row">민간투자법에 따른 민자도로</th><td>실시협약·사업시행자 지정·실시계획 승인 및 고시가 주된 확인 항목입니다. 민간투자법의 의제 규정에 따라 함께 처리한 도로·도시계획 관련 사항을 확인합니다.</td></tr>
+            </tbody>
+          </table>
+          <p><b>고시문에서 찾을 항목</b>은 근거 법률·조문, 처분명, 고시번호·고시일, 사업시행자, 노선·시설번호, 사업기간, 편입 토지 및 의제 조서입니다. 같은 사업명이라도 공구·차수·편입 범위가 다르면 각각 대조합니다.</p>
+          <p><a class="lk" href="https://www.law.go.kr/법령/도로법/제10조" target="_blank" rel="noopener noreferrer">도로법 제10조 · 도로 종류</a> <a class="lk" href="https://www.law.go.kr/법령/도로법/제23조" target="_blank" rel="noopener noreferrer">제23조 · 관리청</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제43조" target="_blank" rel="noopener noreferrer">국계법 제43조 · 시설 설치</a></p>
+        </details>
+
+        <details style="border-top:1px solid var(--line);padding:10px 0">
+          <summary style="font-size:13px;font-weight:900;cursor:pointer">국계법으로 진행하는 도시·군계획시설도로 사업</summary>
+          <p><b>계획 입안·시설 결정 → 시행자 확정 → 실시계획 작성·인가·고시 → 보상·공사 → 준공</b></p>
+          <p><b>주요 담당</b> 관할 지자체의 도시계획·도로 담당부서와 사업시행자가 도서 작성·협의 등을 추진하고, 법정 결정·인가권자가 처분합니다. 실제 처리기관은 국계법의 권한 규정과 위임·조례를 대조합니다. 수용재결은 관할 토지수용위원회의 절차를 확인합니다.</p>
+          <ol style="padding-left:22px">
+            <li><h4>현황 조사와 사업시행 방식 검토</h4><p>토지이용계획, 도시·군기본계획, 기존 시설 결정과 지형도면을 확인합니다. 개설·확장 범위가 기존 시설 결정에 포함되는지, 새 결정이나 변경이 필요한지 검토합니다. 기존 노선 지정이나 다른 사업법의 승인도 함께 확인합니다.</p><p><b>확인 자료</b> 토지이용계획확인서, 시설 결정 조서·도면, 지적도, 현황측량, 노선·관리청 자료.</p></li>
+            <li><h4>도시·군관리계획 입안과 의견청취·심의</h4><p>시설의 위치·종류·규모와 도로 기능을 정리하여 계획을 입안합니다. 주민 의견청취, 해당하는 지방의회 의견청취, 관계기관 협의 및 도시계획위원회 심의 등을 진행합니다. 경미한 변경 등은 해당 예외 규정을 확인합니다.</p><p><b>확인 자료</b> 계획도서·계획설명서, 공고문, 의견 검토·조치계획, 협의·심의 결과.</p><p><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제25조" target="_blank" rel="noopener noreferrer">제25조 · 입안</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제28조" target="_blank" rel="noopener noreferrer">제28조 · 의견청취</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제30조" target="_blank" rel="noopener noreferrer">제30조 · 결정</a></p></li>
+            <li><h4>시설 결정·고시와 지형도면 고시</h4><p>결정권자의 결정 고시와 지형도면 고시를 확인합니다. 도로의 시설번호, 폭원·연장, 기점·종점과 편입 범위를 설계 및 토지조서와 대조합니다. 지형도면 고시와 결정의 효력 관계도 확인합니다.</p><p><b>확인 자료</b> 결정·변경 고시, 시설 조서, 지형도면 및 관계 도서.</p><p><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제31조" target="_blank" rel="noopener noreferrer">제31조 · 결정 효력</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제32조" target="_blank" rel="noopener noreferrer">제32조 · 지형도면</a></p></li>
+            <li><h4>사업시행자 확정·지정</h4><p>지자체 등 법정 시행주체의 직접 시행인지, 별도의 시행자 지정이 필요한지 확인합니다. 민간 등이 시행자로 지정받는 경우 토지 소유·동의 요건과 예외, 지정권자를 법령에 따라 검토합니다.</p><p><b>확인 자료</b> 시행자 지정 신청·고시, 법인·권원 자료 및 해당하는 토지 소유·동의 자료.</p><p><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제86조" target="_blank" rel="noopener noreferrer">제86조 · 시행자</a></p></li>
+            <li><h4>실시설계와 실시계획 도서 작성</h4><p>설계도서, 자금계획, 시행기간과 편입 토지·물건 등을 정리합니다. 시설 결정의 범위와 설계를 대조하고 환경·재해·교통·국가유산 등 적용되는 평가·협의 및 인허가 의제 서류를 준비합니다.</p><p><b>확인 자료</b> 사업계획서, 설계도서, 자금계획, 토지·물건조서, 위치·편입 도면, 평가·협의 및 의제 자료.</p><p><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제88조" target="_blank" rel="noopener noreferrer">제88조 · 실시계획</a></p></li>
+            <li><h4>실시계획 열람·인가와 고시</h4><p>인가 절차에서는 법 제90조에 따른 공고·서류 열람과 이해관계인 의견 검토를 진행하고, 관계기관 협의 및 조건을 반영하여 인가·고시합니다. 국토교통부장관·시도지사·대도시 시장이 직접 시행하는 경우 등에는 실시계획을 직접 작성·고시하는 법정 구조를 확인합니다. 관할기관의 실제 권한은 위임 규정과 해당 지자체 조례도 대조합니다.</p><p><b>확인 자료</b> 열람 공고, 의견 조치결과, 실시계획 작성·인가 고시, 사업기간, 인가조건 및 의제 조서.</p><p><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제90조" target="_blank" rel="noopener noreferrer">제90조 · 열람</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제91조" target="_blank" rel="noopener noreferrer">제91조 · 고시</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제92조" target="_blank" rel="noopener noreferrer">제92조 · 의제</a></p></li>
+            <li><h4>보상·용지 확보와 공사 시행</h4><p>보상계획, 감정평가, 협의취득과 필요한 수용·사용 절차를 검토합니다. 실시계획 고시에 따른 사업인정 의제, 사업기간 내 재결신청 및 장기미집행 시설의 별도 효력 규정을 확인합니다. 확보된 용지와 이행할 인가조건을 대조해 공사를 진행합니다.</p><p><b>확인 자료</b> 보상·취득 자료, 필요한 재결서, 용지 확보 현황, 착공 관련 서류 및 조건 이행 자료.</p><p><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제95조" target="_blank" rel="noopener noreferrer">제95조 · 수용·사용</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제96조" target="_blank" rel="noopener noreferrer">제96조 · 보상법 준용</a></p></li>
+            <li><h4>변경 관리와 준공·공사완료 공고</h4><p>노선·폭원·구역·기간 등이 달라지면 시설 결정 변경과 실시계획 변경작성·변경인가의 적용 여부를 검토합니다. 공사 완료 후 시행주체에 맞는 준공검사·공사완료 공고 절차와 공공시설 귀속, 인계·인수 자료를 확인합니다.</p><p><b>확인 자료</b> 변경 고시·도서, 준공도서·측량, 공사완료보고·검사 자료, 공사완료 공고, 인계·귀속 자료.</p><p><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제98조" target="_blank" rel="noopener noreferrer">제98조 · 공사완료</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제99조" target="_blank" rel="noopener noreferrer">제99조 · 공공시설 귀속</a></p></li>
+          </ol>
+        </details>
+
+        <details style="border-top:1px solid var(--line);padding:10px 0">
+          <summary style="font-size:13px;font-weight:900;cursor:pointer">도로법으로 진행하는 도로사업</summary>
+          <p><b>노선·관리청 확인 → 설계·평가 → 도로구역 협의·의견청취 → 도로구역 결정·고시 → 보상·공사 → 사용개시</b></p>
+          <p><b>주요 담당</b> 해당 도로관리청과 사업시행·대행기관이 사업을 추진하고, 의제 협의는 각 인허가 소관기관과 진행합니다. 관리청은 도로법 제23조의 노선 구분과 위임·대행 관계를 대조합니다. 지방국토관리청·지자체·한국도로공사 등의 역할은 해당 사업의 고시와 시행 근거에서 확인합니다.</p>
+          <ol style="padding-left:22px">
+            <li><h4>법정노선·관리청과 사업 범위 확인</h4><p>고속국도·일반국도·지방도·시군구도 등 노선의 지정·변경 여부와 관리청을 확인합니다. 신설 노선이나 기존 노선 변경은 해당 지정 절차를 검토하고, 도시계획시설 지정과 겹치는 구간은 두 조서·도면을 대조합니다.</p><p><b>확인 자료</b> 노선 지정·변경 고시, 노선 조서·도면, 관리청·공사 대행 관계 및 사업계획.</p><p><a class="lk" href="https://www.law.go.kr/법령/도로법/제10조" target="_blank" rel="noopener noreferrer">제10~18조 · 노선</a> <a class="lk" href="https://www.law.go.kr/법령/도로법/제23조" target="_blank" rel="noopener noreferrer">제23조 · 관리청</a></p></li>
+            <li><h4>기본·실시설계와 평가·협의 준비</h4><p>노선 대안, 선형·교차로·교량·터널, 도로구조 및 안전, 편입 범위를 구체화합니다. 사업의 규모·입지·변경 내용에 맞춰 적용되는 영향평가와 관계기관 협의를 진행합니다.</p><p><b>확인 자료</b> 설계도서, 편입 토지·물건조서, 사업기간·사업비 자료, 평가서·협의 의견 및 조치계획.</p></li>
+            <li><h4>도로구역 결정안과 관계기관 협의</h4><p>구역의 위치·면적·도면 및 사업 내용을 정리합니다. 도시계획, 농지·산지, 하천·공유수면 등 법 제29조의 의제 항목을 선별하고, 각 항목의 서류를 갖춰 소관기관과 미리 협의합니다. 협의 조건과 설계 반영 여부를 관리합니다.</p><p><b>확인 자료</b> 도로구역 결정안, 편입·지형도면, 의제 인허가 신청·협의 자료, 기관별 조치계획.</p><p><a class="lk" href="https://www.law.go.kr/법령/도로법/제29조" target="_blank" rel="noopener noreferrer">제29조 · 인허가 의제</a></p></li>
+            <li><h4>주민·전문가 의견청취</h4><p>도로구역 결정·변경 등에 관하여 공고·열람을 실시하고 의견을 검토합니다. 도로법 시행령 제25조의 열람·의견제출 절차와 경미한 변경의 예외를 확인합니다. 사업별 공고에서 실제 열람 장소·기간·제출 방법을 대조합니다.</p><p><b>확인 자료</b> 의견청취 공고, 열람 도서, 제출 의견, 검토·반영 결과.</p><p><a class="lk" href="https://www.law.go.kr/법령/도로법/제26조" target="_blank" rel="noopener noreferrer">법 제26조 · 의견청취</a> <a class="lk" href="https://www.law.go.kr/법령/도로법시행령/제25조" target="_blank" rel="noopener noreferrer">시행령 제25조 · 절차</a></p></li>
+            <li><h4>도로구역 결정·변경 고시</h4><p>관리청의 결정과 고시, 관계 도면 열람 및 필요한 지형도면 고시를 확인합니다. 도로의 종류·노선, 기종점, 구역 면적, 사업기간과 편입 토지 및 의제 내용을 설계와 대조합니다.</p><p><b>확인 자료</b> 도로구역 결정·변경 고시, 지형도면, 편입 토지조서, 사업기간 및 의제 조서.</p><p><a class="lk" href="https://www.law.go.kr/법령/도로법/제25조" target="_blank" rel="noopener noreferrer">제25조 · 도로구역</a> <a class="lk" href="https://www.law.go.kr/법령/토지이용규제기본법/제8조" target="_blank" rel="noopener noreferrer">토지이용규제 기본법 제8조</a></p></li>
+            <li><h4>보상·용지 확보와 공사 시행</h4><p>도로구역 고시에 따른 사업인정 의제와 보상법에 따른 취득·수용·사용 절차를 검토합니다. 공사 범위의 용지 확보, 지장물 이설, 적용되는 인허가 조건을 확인하여 착공·공사를 진행합니다. 발주·보상·기관 협의는 사업 여건에 따라 일부 병행될 수 있습니다.</p><p><b>확인 자료</b> 보상·재결·취득 자료, 용지 확보 현황, 공사계약·착공 자료 및 협의조건 이행 자료.</p><p><a class="lk" href="https://www.law.go.kr/법령/도로법/제82조" target="_blank" rel="noopener noreferrer">제82조 · 수용·사용</a></p></li>
+            <li><h4>변경 관리와 준공·도로 사용개시</h4><p>선형·구역·기간 등 변경 시 도로구역 변경, 의제 인허가 변경 및 영향평가 변경협의 등의 적용 여부를 확인합니다. 공사 완료 후 준공·인계 관련 자료와 도로 사용개시 공고를 대조합니다. 부분 사용개시는 해당 공고의 구간 범위로 관리합니다.</p><p><b>확인 자료</b> 변경 고시, 준공도서·검사·인계 자료, 도로 사용개시 공고와 대상 구간.</p><p><a class="lk" href="https://www.law.go.kr/법령/도로법/제39조" target="_blank" rel="noopener noreferrer">제39조 · 사용개시</a></p></li>
+          </ol>
+        </details>
+
+        <details style="border-top:1px solid var(--line);padding:10px 0">
+          <summary style="font-size:13px;font-weight:900;cursor:pointer">의제·공통 협의·민자사업에서 함께 확인할 사항</summary>
+          <p><b>도로법 제29조</b>에서는 도로구역 결정·변경 과정에서 관계기관과 협의한 해당 항목에 인허가 의제 효력이 발생합니다. 국계법상 도시·군관리계획 결정과 실시계획 인가 등의 의제 범위는 조문과 협의·고시 자료를 대조합니다.</p>
+          <p><b>국계법 제92조</b>에서는 실시계획 작성·인가에 수반되는 관련 인허가를 협의하여 의제할 수 있습니다. 도로법상 비관리청 공사, 연결 및 점용 관련 허가가 포함되는지 항목별로 확인합니다. 협의 신청서류·회신·조건·준공 단계의 후속 처리를 함께 보관합니다.</p>
+          <p><b>도시계획시설도로의 관리</b>에는 도로법 제108조에 따라 도로공사·점용 등 일부 규정이 준용될 수 있습니다. 사업시행 근거와 준공 후 관리 규정의 적용 관계를 함께 확인합니다.</p>
+          <ul style="padding-left:22px">
+            <li><b>환경</b> 계획·사업의 종류, 규모와 입지에 따라 전략환경영향평가·환경영향평가·소규모 환경영향평가의 대상과 협의 시점을 확인합니다. 협의 조건과 변경·재협의 여부도 관리합니다.</li>
+            <li><b>재해</b> 자연재해대책법에 따른 재해영향평가등의 협의 대상, 규모와 변경 여부를 확인합니다.</li>
+            <li><b>교통·국가유산</b> 해당 사업의 교통영향평가 및 국가유산 관련 진단·조사·협의 등의 대상 여부와 이행 사항을 확인합니다.</li>
+            <li><b>토지·개별 인허가</b> 농지·산지·하천·공유수면 등 편입 현황에 맞춰 의제 가능 항목과 별도 처리 사항, 부담금·조건·기간을 확인합니다.</li>
+            <li><b>민자도로</b> 민간투자법에 따른 사업시행자 지정, 실시계획 승인·고시와 제17조의 의제 관계를 확인합니다. 세부 사업조건은 실시협약과 승인도서의 범위를 대조합니다.</li>
+          </ul>
+          <p><a class="lk" href="https://www.law.go.kr/법령/도로법/제29조" target="_blank" rel="noopener noreferrer">도로법 제29조</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률/제92조" target="_blank" rel="noopener noreferrer">국계법 제92조</a> <a class="lk" href="https://www.law.go.kr/법령/도로법/제108조" target="_blank" rel="noopener noreferrer">도로법 제108조</a> <a class="lk" href="https://www.law.go.kr/법령/사회기반시설에대한민간투자법/제15조" target="_blank" rel="noopener noreferrer">민간투자법 제15조</a> <a class="lk" href="https://www.law.go.kr/법령/사회기반시설에대한민간투자법/제17조" target="_blank" rel="noopener noreferrer">제17조</a></p>
+        </details>
+
+        <details style="border-top:1px solid var(--line);padding:10px 0">
+          <summary style="font-size:13px;font-weight:900;cursor:pointer">실무 확인 목록과 자주 혼동하는 사례</summary>
+          <ul style="padding-left:22px">
+            <li><b>지자체가 시행하는 도로</b> 노선 지정과 시행 방식에 따라 도로법 또는 국계법 절차를 확인합니다. 발주기관과 함께 노선 지정 고시·사업시행 고시를 대조합니다.</li>
+            <li><b>대로·중로·소로 번호가 있는 도로</b> 시설 결정의 명칭·등급과 도로법상 노선 번호를 각각 확인합니다. 시설 결정 고시와 주된 사업시행 고시를 연결해 봅니다.</li>
+            <li><b>도로구역 결정 고시가 있는 사업</b> 고시 구간, 사업기간, 토지조서와 의제 내용을 확인합니다. 해당 구간의 보상·용지 확보, 인허가 조건 및 실제 착공 자료를 함께 대조합니다.</li>
+            <li><b>도시계획시설 결정 이후의 사업</b> 시행자와 실시계획 작성·인가·고시 진행 상황을 확인합니다. 시설 결정일과 실시계획 고시일, 착공일은 각각 기록합니다.</li>
+            <li><b>설계·공사 발주와 계약일</b> 계약 종류, 차수·공구와 사업 전체 범위를 대조합니다. 인허가 완료일·실제 착공일은 해당 승인·고시 및 착공 근거에서 확인합니다.</li>
+            <li><b>변경과 유효기간</b> 최신 변경 고시, 시행기간, 조건 이행, 경미한 변경 해당 여부 및 별도 평가 변경협의를 검토합니다. 국계법상 장기미집행 시설·실시계획의 효력은 관련 규정과 경과조치를 대조합니다.</li>
+            <li><b>기록할 근거</b> 적용 법률·조문, 주된 처분·의제 항목, 승인기관·시행자, 고시번호·고시일, 사업·공구 범위, 기간, 편입 면적·필지, 변경 이력과 원문 주소를 기록합니다.</li>
+          </ul>
+          <p class="map-linenote">위 단계는 기본 흐름입니다. 평가 대상·제출서류·처리 권한·생략 또는 변경 절차는 현행 법령, 경과조치, 지자체 조례와 개별 고시·인가조건을 기준으로 확인합니다.</p>
+        </details>
+
+        <details style="border-top:1px solid var(--line);padding:10px 0">
+          <summary style="font-size:13px;font-weight:900;cursor:pointer">필요 법령과 시행령·시행규칙 바로가기</summary>
+          <p><b>국계법 절차·도서·서식</b><br><a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률" target="_blank" rel="noopener noreferrer">국토의 계획 및 이용에 관한 법률</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률시행령" target="_blank" rel="noopener noreferrer">시행령</a> <a class="lk" href="https://www.law.go.kr/법령/국토의계획및이용에관한법률시행규칙" target="_blank" rel="noopener noreferrer">시행규칙</a> <a class="lk" href="https://www.law.go.kr/법령/도시ㆍ군계획시설의결정ㆍ구조및설치기준에관한규칙" target="_blank" rel="noopener noreferrer">도시·군계획시설 결정·구조·설치기준</a></p>
+          <p><b>도로법 절차·도서·서식</b><br><a class="lk" href="https://www.law.go.kr/법령/도로법" target="_blank" rel="noopener noreferrer">도로법</a> <a class="lk" href="https://www.law.go.kr/법령/도로법시행령" target="_blank" rel="noopener noreferrer">시행령</a> <a class="lk" href="https://www.law.go.kr/법령/도로법시행규칙" target="_blank" rel="noopener noreferrer">시행규칙</a></p>
+          <p><b>보상·지형도면</b><br><a class="lk" href="https://www.law.go.kr/법령/공익사업을위한토지등의취득및보상에관한법률" target="_blank" rel="noopener noreferrer">공익사업을 위한 토지 등의 취득 및 보상에 관한 법률</a> <a class="lk" href="https://www.law.go.kr/법령/토지이용규제기본법" target="_blank" rel="noopener noreferrer">토지이용규제 기본법</a></p>
+          <p><b>평가·협의 대상 확인</b><br><a class="lk" href="https://www.law.go.kr/법령/환경영향평가법" target="_blank" rel="noopener noreferrer">환경영향평가법</a> <a class="lk" href="https://www.law.go.kr/법령/자연재해대책법" target="_blank" rel="noopener noreferrer">자연재해대책법</a> <a class="lk" href="https://www.law.go.kr/법령/도시교통정비촉진법" target="_blank" rel="noopener noreferrer">도시교통정비 촉진법</a> <a class="lk" href="https://www.law.go.kr/법령/국가유산영향진단법" target="_blank" rel="noopener noreferrer">국가유산영향진단법</a></p>
+          <p><b>민간투자사업</b><br><a class="lk" href="https://www.law.go.kr/법령/사회기반시설에대한민간투자법" target="_blank" rel="noopener noreferrer">사회기반시설에 대한 민간투자법</a></p>
+          <p class="map-linenote">관련 개별 인허가는 도로법 제29조 또는 국계법 제92조의 해당 법률 링크에서 확인합니다. 국가법령정보센터의 시행일·연혁·부칙 및 첨부 서식을 함께 확인합니다.</p>
+        </details>
+      </details>
       <div id="lbBody"></div>
       <div class="map-linenote">· 표시한 <b>기준일·개정일</b>은 각 기관이 공개한 화면·공고에서 확인한 값이고, <b>확인일</b>은 이 앱에서 해당 주소로 접속해 확인한 날입니다.<br>· 확인하지 못한 자료는 임의 주소나 개정일을 만들지 않고 <b>미확인</b>으로 표시합니다. 링크가 바뀌면 기관 누리집에서 자료명으로 다시 찾아 주세요.</div>
     </div>
@@ -5750,13 +5842,19 @@ function changeHistoryBox(s){ return ""; }
   ];
   let LIB_CAT = "전체";
   function renderLibrary(){
-    const cats = ["전체","기준·법령","계획","시스템·데이터"];
+    const cats = ["전체","인허가 절차","기준·법령","계획","시스템·데이터"];
     const f = document.getElementById("lbFilter");
     if(f) f.innerHTML = cats.map(function(c){
-      return '<button data-lbcat="'+esc(c)+'" class="'+(LIB_CAT===c?"on":"")+'">'+esc(c)+' <span style="opacity:.6;font-weight:700">'+(c==="전체"?LIB.length:LIB.filter(function(x){ return x.cat===c; }).length)+'</span></button>';
+      const count = c==="전체" ? LIB.length+1 : c==="인허가 절차" ? 1 : LIB.filter(function(x){ return x.cat===c; }).length;
+      return '<button data-lbcat="'+esc(c)+'" aria-pressed="'+(LIB_CAT===c)+'" class="'+(LIB_CAT===c?"on":"")+'">'+esc(c)+' <span style="opacity:.6;font-weight:700">'+count+'</span></button>';
     }).join("");
     const live = document.getElementById("lbLive");
-    if(live) live.textContent = LIB.length + "개 자료 · 확인일 " + LIB_CHECKED;
+    if(live) live.textContent = (LIB.length+1) + "개 자료 · 항목별 확인일 표기";
+    const guide = document.getElementById("lbPermitGuide");
+    if(guide){
+      guide.hidden = LIB_CAT!=="전체" && LIB_CAT!=="인허가 절차";
+      guide.open = LIB_CAT==="인허가 절차";
+    }
     const list = LIB.filter(function(x){ return LIB_CAT==="전체" || x.cat===LIB_CAT; });
     const body = document.getElementById("lbBody");
     if(body) body.innerHTML = list.map(function(x){

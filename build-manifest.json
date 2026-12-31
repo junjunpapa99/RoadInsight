@@ -12,7 +12,7 @@
   },
   "dataJsonSha256": "704ec9b5a47ed5533ca7312ff55b307d18ab03ccb70a201215303acdbba2987f",
   "dataScriptSha256": "ae369a4a2c4fc8cc1f53ec0cf01c3f79d0d8d80cc0e069ef650908aab9b827dc",
-  "appSha256": "853df117281ac51f659954717d05b3e382781efe057d3fbc08a70b98ca934141",
+  "appSha256": "d57805d3d65f74b1d8015c2c2abca7318f0084dfc9837852490d7c68acf4ba63",
   "cssSha256": "70f4a4bdf24ca4b8bf0b7c6b4672ec355ff1633682263db5fd16d6fb4a6010b5",
   "initialDataScriptUnchanged": false,
   "initialAppUnchanged": false,
@@ -807,7 +807,7 @@
     },
     {
       "path": "src/js/27-library.js",
-      "sha256": "7bed32a127dba1fbb8f1fc5b8cd91e1385b2c1645c0aeb3e129e6388818d3540"
+      "sha256": "ce79d5552b3178e9f35bd16388996717055b4dbaa7a0ef7f9f725acc20f8fcfa"
     },
     {
       "path": "src/js/28-report.js",

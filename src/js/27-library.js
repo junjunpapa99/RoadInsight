@@ -40,13 +40,19 @@
   ];
   let LIB_CAT = "전체";
   function renderLibrary(){
-    const cats = ["전체","기준·법령","계획","시스템·데이터"];
+    const cats = ["전체","인허가 절차","기준·법령","계획","시스템·데이터"];
     const f = document.getElementById("lbFilter");
     if(f) f.innerHTML = cats.map(function(c){
-      return '<button data-lbcat="'+esc(c)+'" class="'+(LIB_CAT===c?"on":"")+'">'+esc(c)+' <span style="opacity:.6;font-weight:700">'+(c==="전체"?LIB.length:LIB.filter(function(x){ return x.cat===c; }).length)+'</span></button>';
+      const count = c==="전체" ? LIB.length+1 : c==="인허가 절차" ? 1 : LIB.filter(function(x){ return x.cat===c; }).length;
+      return '<button data-lbcat="'+esc(c)+'" aria-pressed="'+(LIB_CAT===c)+'" class="'+(LIB_CAT===c?"on":"")+'">'+esc(c)+' <span style="opacity:.6;font-weight:700">'+count+'</span></button>';
     }).join("");
     const live = document.getElementById("lbLive");
-    if(live) live.textContent = LIB.length + "개 자료 · 확인일 " + LIB_CHECKED;
+    if(live) live.textContent = (LIB.length+1) + "개 자료 · 항목별 확인일 표기";
+    const guide = document.getElementById("lbPermitGuide");
+    if(guide){
+      guide.hidden = LIB_CAT!=="전체" && LIB_CAT!=="인허가 절차";
+      guide.open = LIB_CAT==="인허가 절차";
+    }
     const list = LIB.filter(function(x){ return LIB_CAT==="전체" || x.cat===LIB_CAT; });
     const body = document.getElementById("lbBody");
     if(body) body.innerHTML = list.map(function(x){
